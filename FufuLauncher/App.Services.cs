@@ -1,4 +1,4 @@
-/*
+﻿/*
 Copyright (c) FufuLauncher Dev Team. All rights reserved.
 Licensed under the MIT License.
 */
@@ -52,7 +52,6 @@ public partial class App
                 services.AddSingleton<IBackgroundRenderer, BackgroundRenderer>();
 
                 services.AddSingleton<IActivationService, ActivationService>();
-                services.AddSingleton<IPageService, PageService>();
                 services.AddSingleton<INavigationService, NavigationService>();
                 services.AddSingleton<IFileService, FileService>();
 
@@ -64,9 +63,16 @@ public partial class App
                 services.AddTransient<DataViewModel>();
                 services.AddTransient<DataPage>();
 
+
+                services.AddSingleton<CycleChallengeRepository>();
+                services.AddSingleton<Services.CycleChallenge.GameRecordApiClient>();
+                services.AddSingleton<Services.CycleChallenge.CycleChallengeService>();
+                services.AddTransient<CycleChallengeViewModel>();
+                services.AddTransient<Views.CycleChallengePage>();
+
+                services.AddSingleton<LaunchConfigurationViewModel>();
                 services.AddTransient<SettingsViewModel>();
                 services.AddTransient<SettingsPage>();
-                services.AddTransient<BlankPage>();
 
                 services.AddTransient<NullToVisibilityConverter>();
                 services.AddTransient<BoolToVisibilityConverter>();
@@ -81,13 +87,14 @@ public partial class App
                 services.AddSingleton<Services.AuthTicket.IAuthTicketService, Services.AuthTicket.AuthTicketService>();
 
                 services.AddSingleton<IHoyoverseCheckinService, HoyoverseCheckinService>();
+                services.AddSingleton<MiyousheGameCheckinService>();
                 services.AddSingleton<ICommunityCheckinService, CommunityCheckinService>();
                 services.AddSingleton<ICloudGameCheckinService, CloudGameCheckinService>();
                 services.AddSingleton<IHoyolabRoleResolverService, HoyolabRoleResolverService>();
                 services.AddSingleton<IUnifiedCheckinService, UnifiedCheckinService>();
                 services.AddSingleton<Services.MiHoYo.DailyNote.DailyNoteCardService>();
-                services.AddSingleton<BlankViewModel>();
-                services.AddTransient<BlankPage>();
+                services.AddSingleton<GameSettingsViewModel>();
+                services.AddTransient<GameSettingsPage>();
                 services.AddSingleton<ILauncherService, LauncherService>();
                 services.AddTransient<OtherViewModel>();
                 services.AddTransient<OtherPage>();
@@ -99,8 +106,8 @@ public partial class App
                 services.AddTransient<AgreementPage>();
                 services.AddSingleton<IDevBuildDetectionService, DevBuildDetectionService>();
                 services.AddSingleton<IUpdateService, UpdateService>();
-                services.AddSingleton<ControlPanelModel>();
-                services.AddTransient<PanelPage>();
+                services.AddSingleton<ControlPanelViewModel>();
+                services.AddTransient<ControlPanelPage>();
                 services.AddSingleton<IUserInfoService, UserInfoService>();
                 services.AddSingleton<IUidLookupService, Services.UID.UidLookupService>();
                 services.AddSingleton<Services.UID.BanCheckService>();
@@ -142,7 +149,7 @@ public partial class App
                 services.AddSingleton<IGameAnnouncementImageService, GameAnnouncementImageService>();
                 services.AddTransient<GameAnnouncementViewModel>();
                 services.AddTransient<IPluginUpdateService, PluginUpdateService>();
-                services.AddTransient<GachaAnalysisModel>();
+                services.AddTransient<GachaAnalysisViewModel>();
                 services.AddSingleton<PluginStoreService>();
                 services.AddSingleton<LightweightPluginService>();
                 services.AddSingleton<ConstraintService>();

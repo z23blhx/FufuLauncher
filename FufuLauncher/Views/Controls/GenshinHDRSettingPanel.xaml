@@ -1,0 +1,219 @@
+<UserControl
+    x:Class="FufuLauncher.Views.GenshinHDRSettingPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="using:FufuLauncher.Helpers"
+    x:DefaultBindMode="OneWay">
+
+    <Grid Width="430">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" MaxHeight="480" VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled" Padding="0,0,0,8">
+            <StackPanel Spacing="12">
+
+                <Border CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" Padding="14,12">
+                    <StackPanel Spacing="10">
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <FontIcon Glyph="&#xE7F4;" FontSize="14"
+                                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                <TextBlock Text="{helpers:Loc Key=HDR_DisplayInfo}" FontSize="12" FontWeight="SemiBold" />
+                            </StackPanel>
+
+                            <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center"
+                                       Text="{x:Bind SystemHDRStatusText, Mode=OneWay}"
+                                       FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </Grid>
+
+                        <InfoBar IsOpen="{x:Bind HDRNotSupported}" Severity="Warning"
+                                 Title="{helpers:Loc Key=HDR_NotSupported}"
+                                 Message="{helpers:Loc Key=HDR_NotSupportedMsg}" IsClosable="False" Margin="0,2,0,2" />
+                        <InfoBar IsOpen="{x:Bind HDRNotEnabled}" Severity="Informational"
+                                 Title="{helpers:Loc Key=HDR_NotEnabled}"
+                                 Message="{helpers:Loc Key=HDR_NotEnabledMsg}" IsClosable="False" Margin="0,2,0,2" />
+
+                        <Grid ColumnSpacing="8" RowSpacing="6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="0" Grid.Column="0" CornerRadius="6"
+                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" Padding="10,8">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="{helpers:Loc Key=HDR_ColorSpace}" FontSize="10"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock Text="{x:Bind DisplayColorSpace, Mode=OneWay}" FontSize="12"
+                                               FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="0" Grid.Column="1" CornerRadius="6"
+                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" Padding="10,8">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="{helpers:Loc Key=HDR_PeakLuminance}" FontSize="10"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock Text="{x:Bind DisplayMaxLuminance, Mode=OneWay}" FontSize="12"
+                                               FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="1" Grid.Column="0" CornerRadius="6"
+                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" Padding="10,8">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="{helpers:Loc Key=HDR_FullFrameLuminance}" FontSize="10"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock Text="{x:Bind DisplayFullFrameLuminance, Mode=OneWay}" FontSize="12"
+                                               FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="1" Grid.Column="1" CornerRadius="6"
+                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" Padding="10,8">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="{helpers:Loc Key=HDR_SdrWhiteLevel}" FontSize="10"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock Text="{x:Bind DisplaySdrWhiteLevel, Mode=OneWay}" FontSize="12"
+                                               FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" Padding="14,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <FontIcon Glyph="&#xE7E8;" FontSize="13"
+                                      Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                      VerticalAlignment="Center" />
+                            <TextBlock Text="{helpers:Loc Key=HDR_SwitchSetting}" FontSize="13" FontWeight="SemiBold"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1" VerticalAlignment="Center"
+                                      IsOn="{x:Bind IsGenshinHDRForceEnabled, Mode=TwoWay}"
+                                      OnContent="{helpers:Loc Key=OnLabel}" OffContent="{helpers:Loc Key=OffLabel}"
+                                      MinWidth="0" />
+                    </Grid>
+                </Border>
+
+                <Border CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" Padding="14,12">
+                    <StackPanel Spacing="6">
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <FontIcon Glyph="&#xE706;" FontSize="13"
+                                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                <TextBlock Text="{helpers:Loc Key=HDR_MaxLuminance}" FontSize="13"
+                                           FontWeight="SemiBold" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="6"
+                                        VerticalAlignment="Center">
+                                <NumberBox Width="96" Value="{x:Bind MaxLuminance, Mode=TwoWay}"
+                                           Minimum="300" Maximum="2000" SpinButtonPlacementMode="Compact" />
+                                <TextBlock Text="nits" FontSize="11"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+                        <Slider Value="{x:Bind MaxLuminance, Mode=TwoWay}" Minimum="300" Maximum="2000"
+                                StepFrequency="10" Margin="0,2,0,0" />
+                        <TextBlock Text="{helpers:Loc Key=HDR_MaxLuminance_Desc}" FontSize="11"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <Border CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" Padding="14,12">
+                    <StackPanel Spacing="6">
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <FontIcon Glyph="&#xE8B7;" FontSize="13"
+                                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                <TextBlock Text="{helpers:Loc Key=HDR_SceneLuminance}" FontSize="13"
+                                           FontWeight="SemiBold" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="6"
+                                        VerticalAlignment="Center">
+                                <NumberBox Width="96" Value="{x:Bind SceneLuminance, Mode=TwoWay}"
+                                           Minimum="100" Maximum="500" SpinButtonPlacementMode="Compact" />
+                                <TextBlock Text="nits" FontSize="11"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+                        <Slider Value="{x:Bind SceneLuminance, Mode=TwoWay}" Minimum="100" Maximum="500"
+                                StepFrequency="5" Margin="0,2,0,0" />
+                        <TextBlock Text="{helpers:Loc Key=HDR_SceneLuminance_Desc}" FontSize="11"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <Border CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" Padding="14,12">
+                    <StackPanel Spacing="6">
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <FontIcon Glyph="&#xE771;" FontSize="13"
+                                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                <TextBlock Text="{helpers:Loc Key=HDR_UILuminance}" FontSize="13" FontWeight="SemiBold" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="6"
+                                        VerticalAlignment="Center">
+                                <NumberBox Width="96" Value="{x:Bind UILuminance, Mode=TwoWay}"
+                                           Minimum="150" Maximum="550" SpinButtonPlacementMode="Compact" />
+                                <TextBlock Text="nits" FontSize="11"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+                        <Slider Value="{x:Bind UILuminance, Mode=TwoWay}" Minimum="150" Maximum="550" StepFrequency="5"
+                                Margin="0,2,0,0" />
+                        <TextBlock Text="{helpers:Loc Key=HDR_UILuminance_Desc}" FontSize="11"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Row="1" Padding="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Command="{x:Bind ResetCommand}"
+                    HorizontalAlignment="Stretch" Margin="0,0,6,0"
+                    ToolTipService.ToolTip="{helpers:Loc Key=HDR_ResetDefault}">
+                <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                    <FontIcon Glyph="&#xE777;" FontSize="12" />
+                    <TextBlock Text="{helpers:Loc Key=HDR_ResetDefault}" FontSize="12" />
+                </StackPanel>
+            </Button>
+
+            <Button Grid.Column="1" Command="{x:Bind AutoAdjustCommand}"
+                    HorizontalAlignment="Stretch" Margin="6,0,0,0"
+                    ToolTipService.ToolTip="{helpers:Loc Key=HDR_AutoAdjustTooltip}">
+                <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                    <FontIcon Glyph="&#xE7F4;" FontSize="12" />
+                    <TextBlock Text="{helpers:Loc Key=HDR_AutoAdjust}" FontSize="12" />
+                </StackPanel>
+            </Button>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) FufuLauncher Dev Team. All rights reserved.
 Licensed under the MIT License.
 */
@@ -86,24 +86,21 @@ namespace Updater
             public int AnimationId;
         }
         
-        private const string AppVersion = "1.7.1.0";
+        private const string AppVersion = "1.7.1.2";
 
-        private static readonly HttpClient _httpClient = new(new HttpClientHandler
-        {
-            ServerCertificateCustomValidationCallback = (sender, cert, chain, sslPolicyErrors) => true
-        }) 
+        private static readonly HttpClient _httpClient = new() 
         { 
             Timeout = TimeSpan.FromSeconds(15) 
         };
         
-        private string _targetExeUrl;
-        private string _fileName;
-        private string _expectedSha256;
+        private string? _targetExeUrl;
+        private string? _fileName;
+        private string? _expectedSha256;
         private List<MirrorInfo> _mirrors = new();
-        private DownloadService _downloader;
+        private DownloadService? _downloader;
         private Stopwatch _uiUpdateTimer = new();
 
-        private DispatcherTimer _stuckTimer;
+        private DispatcherTimer? _stuckTimer;
         private long _currentReceivedBytes = 0;
         private long _lastReceivedBytes = 0;
         private int _stuckTicks = 0;
@@ -171,7 +168,7 @@ namespace Updater
             return Version.TryParse(StripPreReleaseSuffix(input), out version);
         }
 
-        private void StuckTimer_Tick(object sender, EventArgs e)
+        private void StuckTimer_Tick(object? sender, EventArgs e)
         {
             if (!_isDownloading || _downloader == null || _downloader.IsCancelled) return;
 
@@ -351,7 +348,7 @@ namespace Updater
             }
             else
             {
-                // Skip mirror testing, directly download from GitHub
+                
                 SubtitleText.Text = directSubtitle;
                 StartMultiThreadDownload(_targetExeUrl);
             }
@@ -513,7 +510,7 @@ namespace Updater
             var tagsResponse = await _httpClient.GetStringAsync(tagsUrl);
             JArray tags = JArray.Parse(tagsResponse);
 
-            // 服务器字段可能已带 Pre-release 后缀，先去掉再拼 tag，避免双重后缀
+            
             string previewTagName = $"{StripPreReleaseSuffix(previewVersionStr)}Pre-release";
             JToken matchedTag = tags.FirstOrDefault(t => string.Equals(t["name"]?.ToString(), previewTagName, StringComparison.OrdinalIgnoreCase));
 
@@ -540,7 +537,7 @@ namespace Updater
             _targetExeUrl = targetAsset["browser_download_url"]!.ToString();
             _fileName = targetAsset["name"]!.ToString();
 
-            // 从 GitHub API 的 asset 元数据中提取 SHA-256 哈希（格式: "sha256:xxxxx"）
+            
             string digest = targetAsset["digest"]?.ToString();
             if (!string.IsNullOrEmpty(digest) && digest.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase))
             {
@@ -582,7 +579,7 @@ namespace Updater
                     var result = await VerifyAndMeasureNodeAsync(domain, testProxyUrl, exeProxyUrl);
                     
                     int current = Interlocked.Increment(ref completed);
-                    Dispatcher.InvokeAsync(() =>
+                    _ = Dispatcher.InvokeAsync(() =>
                     {
                         if (TestStatusText != null)
                         {
@@ -728,29 +725,7 @@ namespace Updater
             }
         }
 
-        private bool ConfirmUntrustedInstaller(string filePath)
-        {
-            var firstWarning = MessageBox.Show(
-                "这个安装包看起来好像有问题，没有通过数字签名校验。\n\n" +
-                $"文件: {Path.GetFileName(filePath)}\n\n" +
-                "可能是下载过程中出了差错，也可能被人动过手脚，不是官方原版。\n\n" +
-                "继续安装意味着运行一个被篡改过的程序，可能导致系统被植入恶意代码、账号或数据被窃取。\n\n" +
-                "要不要继续安装？",
-                "安装包好像有问题", MessageBoxButton.YesNo, MessageBoxImage.Warning);
 
-            if (firstWarning != MessageBoxResult.Yes)
-            {
-                return false;
-            }
-
-            var secondWarning = MessageBox.Show(
-                "再确认一下：这个安装包没能通过数字签名校验，若擅自安装后果可能非常严重！！！\n\n" +
-                "继续安装可能运行被篡改的程序，造成系统被植入恶意代码、数据或账号信息泄露，甚至系统损坏且无法恢复。\n\n" +
-                "建议换个节点重新下载。还是继续安装吗？",
-                "再确认一下", MessageBoxButton.YesNo, MessageBoxImage.Warning);
-
-            return secondWarning == MessageBoxResult.Yes;
-        }
 
         private void CloseWindow_Click(object sender, RoutedEventArgs e)
         {
@@ -792,10 +767,7 @@ namespace Updater
                 ParallelDownload = true,
                 MaxTryAgainOnFailure = 9999,
                 ClearPackageOnCompletionWithFailure = false,
-                CustomHttpClientFactory = () => new HttpClient(new HttpClientHandler
-                {
-                    ServerCertificateCustomValidationCallback = (sender, cert, chain, sslPolicyErrors) => true
-                }) 
+                CustomHttpClientFactory = () => new HttpClient() 
                 { 
                     Timeout = TimeSpan.FromSeconds(30) 
                 }
@@ -889,8 +861,16 @@ namespace Updater
                             DownloadMainText.Text = "正在校验数字签名...";
 
                             uint trustResult = VerifyAuthenticodeSignature(savePath);
-                            if (trustResult != 0 && !ConfirmUntrustedInstaller(savePath))
+                            if (trustResult != 0)
                             {
+                                try { File.Delete(savePath); } catch { }
+
+                                MessageBox.Show(
+                                    "下载的文件未通过数字签名校验，文件可能已被损坏或篡改。\n\n出于安全考虑，已终止安装并自动删除该文件，请更换其他节点重新下载。",
+                                    "数字签名校验失败",
+                                    MessageBoxButton.OK,
+                                    MessageBoxImage.Error);
+
                                 ResetToSelectionUI();
                                 return;
                             }
@@ -942,10 +922,10 @@ namespace Updater
 
     public class MirrorInfo
     {
-        public string Domain { get; set; }
-        public string FullUrl { get; set; }
+        public string Domain { get; set; } = string.Empty;
+        public string FullUrl { get; set; } = string.Empty;
         public bool IsSuccess { get; set; }
         public long ResponseTimeMs { get; set; }
-        public string StatusDesc { get; set; }
+        public string StatusDesc { get; set; } = string.Empty;
     }
 }

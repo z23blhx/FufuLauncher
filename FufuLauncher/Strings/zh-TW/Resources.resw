@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -445,6 +445,27 @@
   <data name="BgImageOpacityTitle" xml:space="preserve">
     <value>背景圖片不透明度</value>
   </data>
+  <data name="BackgroundQualityTitle" xml:space="preserve">
+    <value>背景圖像品質</value>
+  </data>
+  <data name="BackgroundQualityCaption" xml:space="preserve">
+    <value>調整背景圖像的解碼解析度，降低可減少記憶體佔用</value>
+  </data>
+  <data name="BackgroundQualityUltraLow" xml:space="preserve">
+    <value>超低</value>
+  </data>
+  <data name="BackgroundQualityLow" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="BackgroundQualityMedium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="BackgroundQualityHigh" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="BackgroundQualityOriginal" xml:space="preserve">
+    <value>原圖</value>
+  </data>
   <data name="MinimizeToTrayTitle" xml:space="preserve">
     <value>關閉後最小化至系統匣</value>
   </data>
@@ -511,6 +532,12 @@
   <data name="LangDefault" xml:space="preserve">
     <value>使用系統預設語言</value>
   </data>
+  <data name="EnableLaunchArgsTitle" xml:space="preserve">
+    <value>啟用遊戲啟動參數</value>
+  </data>
+  <data name="EnableLaunchArgsCaption" xml:space="preserve">
+    <value>關閉後啟動遊戲時將不傳遞視窗模式、解析度等自訂啟動參數</value>
+  </data>
   <data name="LaunchWindowModeTitle" xml:space="preserve">
     <value>啟動視窗模式</value>
   </data>
@@ -519,6 +546,9 @@
   </data>
   <data name="WindowModePopup" xml:space="preserve">
     <value>快顯視窗（無邊框）</value>
+  </data>
+  <data name="WindowModeFullScreen" xml:space="preserve">
+    <value>全螢幕視窗</value>
   </data>
   <data name="ResolutionTitle" xml:space="preserve">
     <value>遊戲解析度</value>
@@ -536,13 +566,13 @@
     <value>快速預設</value>
   </data>
   <data name="HdrTitle" xml:space="preserve">
-    <value>HDR 亮度設定</value>
+    <value>HDR亮度設定</value>
   </data>
   <data name="HdrCaption" xml:space="preserve">
-    <value>調整遊戲內的 HDR 峰值亮度與 UI 亮度</value>
+    <value>調整遊戲內的 HDR峰值亮度與 UI 亮度</value>
   </data>
   <data name="OpenHdrSettings" xml:space="preserve">
-    <value>開啟 HDR 設定</value>
+    <value>開啟 HDR設定</value>
   </data>
   <data name="TargetMonitorTitle" xml:space="preserve">
     <value>目標顯示器</value>
@@ -826,6 +856,12 @@
   <data name="EnableCpuWarning" xml:space="preserve">
     <value>啟用 CPU 使用率異常警告</value>
   </data>
+  <data name="MemoryReleaseTitle" xml:space="preserve">
+    <value>啟用定時記憶體釋放</value>
+  </data>
+  <data name="MemoryReleaseCaption" xml:space="preserve">
+    <value>關閉後將停止常規清理和遊戲期間的動態記憶體釋放</value>
+  </data>
   <data name="CpuWarningThreshold" xml:space="preserve">
     <value>警告閾值 (%)</value>
   </data>
@@ -864,6 +900,15 @@
   </data>
   <data name="VersionUpdateCaption" xml:space="preserve">
     <value>檢查並取得最新版本。點擊後將啟動更新程式</value>
+  </data>
+  <data name="UpdateAnnouncementTitle" xml:space="preserve">
+    <value>更新公告</value>
+  </data>
+  <data name="UpdateAnnouncementCaption" xml:space="preserve">
+    <value>重新查看目前版本的更新公告</value>
+  </data>
+  <data name="UpdateAnnouncementViewButton" xml:space="preserve">
+    <value>查看公告</value>
   </data>
   <data name="AboutUsBtn" xml:space="preserve">
     <value>關於我們</value>
@@ -1631,7 +1676,7 @@
   <data name="Home_CheckinCard" xml:space="preserve">
     <value>原神簽到</value>
   </data>
-  <data name="Home_RefreshToken" xml:space="preserve">
+  <data name="Home_RefreshCookie" xml:space="preserve">
     <value>重新整理 Token</value>
   </data>
   <data name="Home_GoToCheckinConfig" xml:space="preserve">
@@ -2701,7 +2746,7 @@
     <value>儲存並生效</value>
   </data>
   <data name="HDR_BrightnessConfig" xml:space="preserve">
-    <value>HDR 亮度設定</value>
+    <value>HDR亮度設定</value>
   </data>
   <data name="HDR_NotSupported" xml:space="preserve">
     <value>不支援 HDR</value>
@@ -2710,22 +2755,22 @@
     <value>目前顯示器回報不支援 HDR。</value>
   </data>
   <data name="HDR_NotEnabled" xml:space="preserve">
-    <value>HDR 未開啟</value>
+    <value>HDR未開啟</value>
   </data>
   <data name="HDR_NotEnabledMsg" xml:space="preserve">
-    <value>Windows HDR 模式未開啟，自動調整可能不準確。</value>
+    <value>Windows HDR模式未開啟，自動調整可能不準確。</value>
   </data>
   <data name="HDR_DisplayInfo" xml:space="preserve">
     <value>顯示器資訊</value>
   </data>
   <data name="HDR_SwitchSetting" xml:space="preserve">
-    <value>HDR 開關設定 (每次啟動時強制套用)</value>
+    <value>HDR開關設定 (每次啟動時強制套用)</value>
   </data>
   <data name="HDR_OffContent" xml:space="preserve">
-    <value>關閉 HDR (登錄檔值為 0)</value>
+    <value>關閉 HDR(登錄檔值為 0)</value>
   </data>
   <data name="HDR_OnContent" xml:space="preserve">
-    <value>開啟 HDR (登錄檔值為 1)</value>
+    <value>開啟 HDR(登錄檔值為 1)</value>
   </data>
   <data name="HDR_RegistryNote" xml:space="preserve">
     <value>注意：儲存後會立即修改登錄檔，且下次啟動遊戲時會自動重新套用此設定。</value>
@@ -3044,6 +3089,63 @@
   </data>
   <data name="GachaAnalysis_WishAnalysis" xml:space="preserve">
     <value>祈願分析</value>
+  </data>
+  <data name="GachaAnalysis_WishHistory" xml:space="preserve">
+    <value>歷史卡池</value>
+  </data>
+  <data name="GachaHistory_Loading" xml:space="preserve">
+    <value>正在整理歷史卡池…</value>
+  </data>
+  <data name="GachaHistory_Description" xml:space="preserve">
+    <value>按版本分塊載入，選擇卡池以查看該期間的祈願結果</value>
+  </data>
+  <data name="GachaHistory_HideEmpty" xml:space="preserve">
+    <value>隱藏無物品卡池</value>
+  </data>
+  <data name="GachaHistory_NewerVersion" xml:space="preserve">
+    <value>較新版本</value>
+  </data>
+  <data name="GachaHistory_OlderVersion" xml:space="preserve">
+    <value>較舊版本</value>
+  </data>
+  <data name="GachaHistory_FiveStarItems" xml:space="preserve">
+    <value>五星物品</value>
+  </data>
+  <data name="GachaHistory_FourStarItems" xml:space="preserve">
+    <value>四星物品</value>
+  </data>
+  <data name="GachaHistory_ThreeStarItems" xml:space="preserve">
+    <value>三星物品</value>
+  </data>
+  <data name="GachaHistory_EmptyFilteredTitle" xml:space="preserve">
+    <value>暫無包含祈願物品的歷史卡池</value>
+  </data>
+  <data name="GachaHistory_EmptyTitle" xml:space="preserve">
+    <value>暫無歷史卡池中繼資料</value>
+  </data>
+  <data name="GachaHistory_EmptyFilteredDescription" xml:space="preserve">
+    <value>關閉「隱藏無物品卡池」後可查看完整歷史。</value>
+  </data>
+  <data name="GachaHistory_EmptyDescription" xml:space="preserve">
+    <value>更新祈願記錄或物品中繼資料後將自動產生。</value>
+  </data>
+  <data name="GachaHistory_PeriodFormat" xml:space="preserve">
+    <value>{0:yyyy-MM-dd HH:mm} 至 {1:yyyy-MM-dd HH:mm}</value>
+  </data>
+  <data name="GachaHistory_TotalPullsFormat" xml:space="preserve">
+    <value>{0} 抽</value>
+  </data>
+  <data name="GachaHistory_CharacterEvent" xml:space="preserve">
+    <value>角色活動祈願</value>
+  </data>
+  <data name="GachaHistory_WeaponEvent" xml:space="preserve">
+    <value>武器活動祈願</value>
+  </data>
+  <data name="GachaHistory_Chronicled" xml:space="preserve">
+    <value>集錄祈願</value>
+  </data>
+  <data name="GachaHistory_Limited" xml:space="preserve">
+    <value>限定祈願</value>
   </data>
   <data name="GachaAnalysis_GetRecords" xml:space="preserve">
     <value>取得祈願記錄</value>
@@ -4823,32 +4925,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="DataPage_ExportFailedTitle" xml:space="preserve">
     <value>PDF 匯出失敗</value>
   </data>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   <data name="Backpack_ErrNoProcessPath" xml:space="preserve">
     <value>無法取得目前處理程序路徑</value>
   </data>
@@ -4870,44 +4946,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="Backpack_ErrHelperExitCode" xml:space="preserve">
     <value>注入處理程序異常退出 ({0})</value>
   </data>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   <data name="Backpack_ErrX64Required" xml:space="preserve">
     <value>背包同步僅支援 x64 版本。</value>
   </data>
@@ -5187,7 +5225,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="PluginStoreInstallVerifyFailed" xml:space="preserve">
     <value>安裝後未偵測到插件檔案，可能未成功安裝</value>
   </data>
-
   <data name="PluginStoreUninstalling" xml:space="preserve">
     <value>解除安裝中...</value>
   </data>
@@ -5325,110 +5362,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="PluginStoreCategoryVisuals" xml:space="preserve">
     <value>視覺美化</value>
   </data>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   <data name="RemoveCloudCredentialTooltip" xml:space="preserve">
     <value>移除雲端遊戲憑證</value>
   </data>
@@ -5879,7 +5812,9 @@ UIGF v4.x/3.0/2.x</value>
     <value>下載/安裝錯誤</value>
   </data>
   <data name="PluginPage_DownloadErrorContentFormat" xml:space="preserve">
-    <value>自動下載失敗：{0}&#10;&#10;建議點擊下方按鈕開啟瀏覽器手動下載。</value>
+    <value>自動下載失敗：{0}
+
+建議點擊下方按鈕開啟瀏覽器手動下載。</value>
   </data>
   <data name="PluginPage_ManualDownloadBtn" xml:space="preserve">
     <value>手動下載</value>
@@ -6196,21 +6131,2475 @@ UIGF v4.x/3.0/2.x</value>
   <data name="PluginDllConflict_Resolved" xml:space="preserve">
     <value>同名 DLL 衝突已處理完畢，可以重新啟動遊戲了。</value>
   </data>
-  <data name="PluginConfigPage_AutoSaveHint" xml:space="preserve"><value>變更將自動儲存</value></data>
-  <data name="PluginConfigPage_Saving" xml:space="preserve"><value>正在儲存…</value></data>
-  <data name="PluginConfigPage_SaveFailed" xml:space="preserve"><value>設定儲存失敗</value></data>
-  <data name="PluginConfigPage_SaveFailedMessage" xml:space="preserve"><value>無法寫入設定檔，請檢查檔案權限後重試。錯誤詳細資訊：{0}</value></data>
-  <data name="PluginConfigPage_LoadFailed" xml:space="preserve"><value>設定載入失敗</value></data>
-  <data name="PluginConfigPage_LoadFailedMessage" xml:space="preserve"><value>無法讀取外掛設定檔。錯誤詳細資訊：{0}</value></data>
-  <data name="PluginConfigPage_LoadFailedHint" xml:space="preserve"><value>請確認設定檔存在且可讀取，然後重新載入。</value></data>
-  <data name="PluginConfigPage_MissingFile" xml:space="preserve"><value>設定檔不存在：{0}</value></data>
-  <data name="PluginConfigPage_NoOptions" xml:space="preserve"><value>目前沒有可設定的參數</value></data>
-  <data name="PluginConfigPage_NoOptionsHint" xml:space="preserve"><value>此外掛尚未提供可調整的設定參數。</value></data>
-  <data name="PluginConfigPage_NoResults" xml:space="preserve"><value>找不到符合的設定項目</value></data>
-  <data name="PluginConfigPage_NoResultsHint" xml:space="preserve"><value>請嘗試其他關鍵字，或清除搜尋條件。</value></data>
-  <data name="PluginConfigPage_ClearSearch" xml:space="preserve"><value>清除搜尋</value></data>
-  <data name="PluginConfigPage_OptionCount" xml:space="preserve"><value>{0} 個設定項目</value></data>
-  <data name="PluginConfigPage_FilteredOptionCount" xml:space="preserve"><value>{0} / {1} 個設定項目</value></data>
-  <data name="PluginConfigPage_ConfigFile" xml:space="preserve"><value>設定檔</value></data>
-  <data name="PluginConfigPage_ValuePlaceholder" xml:space="preserve"><value>請輸入設定值…</value></data>
+  <data name="PluginConfigPage_AutoSaveHint" xml:space="preserve">
+    <value>變更將自動儲存</value>
+  </data>
+  <data name="PluginConfigPage_Saving" xml:space="preserve">
+    <value>正在儲存…</value>
+  </data>
+  <data name="PluginConfigPage_SaveFailed" xml:space="preserve">
+    <value>設定儲存失敗</value>
+  </data>
+  <data name="PluginConfigPage_SaveFailedMessage" xml:space="preserve">
+    <value>無法寫入設定檔，請檢查檔案權限後重試。錯誤詳細資訊：{0}</value>
+  </data>
+  <data name="PluginConfigPage_LoadFailed" xml:space="preserve">
+    <value>設定載入失敗</value>
+  </data>
+  <data name="PluginConfigPage_LoadFailedMessage" xml:space="preserve">
+    <value>無法讀取外掛設定檔。錯誤詳細資訊：{0}</value>
+  </data>
+  <data name="PluginConfigPage_LoadFailedHint" xml:space="preserve">
+    <value>請確認設定檔存在且可讀取，然後重新載入。</value>
+  </data>
+  <data name="PluginConfigPage_MissingFile" xml:space="preserve">
+    <value>設定檔不存在：{0}</value>
+  </data>
+  <data name="PluginConfigPage_NoOptions" xml:space="preserve">
+    <value>目前沒有可設定的參數</value>
+  </data>
+  <data name="PluginConfigPage_NoOptionsHint" xml:space="preserve">
+    <value>此外掛尚未提供可調整的設定參數。</value>
+  </data>
+  <data name="PluginConfigPage_NoResults" xml:space="preserve">
+    <value>找不到符合的設定項目</value>
+  </data>
+  <data name="PluginConfigPage_NoResultsHint" xml:space="preserve">
+    <value>請嘗試其他關鍵字，或清除搜尋條件。</value>
+  </data>
+  <data name="PluginConfigPage_ClearSearch" xml:space="preserve">
+    <value>清除搜尋</value>
+  </data>
+  <data name="PluginConfigPage_OptionCount" xml:space="preserve">
+    <value>{0} 個設定項目</value>
+  </data>
+  <data name="PluginConfigPage_FilteredOptionCount" xml:space="preserve">
+    <value>{0} / {1} 個設定項目</value>
+  </data>
+  <data name="PluginConfigPage_ConfigFile" xml:space="preserve">
+    <value>設定檔</value>
+  </data>
+  <data name="PluginConfigPage_ValuePlaceholder" xml:space="preserve">
+    <value>請輸入設定值…</value>
+  </data>
+  <data name="PluginSettings_CollapseHeader" xml:space="preserve">
+    <value>收合頂欄</value>
+  </data>
+  <data name="PluginSettings_ExpandHeader" xml:space="preserve">
+    <value>展開頂欄</value>
+  </data>
+  <data name="AchievementWindow_DataActions" xml:space="preserve">
+    <value>資料操作</value>
+  </data>
+  <data name="AchievementWindow_DataTransfer" xml:space="preserve">
+    <value>匯入與匯出</value>
+  </data>
+  <data name="AchievementWindow_SaveManagement" xml:space="preserve">
+    <value>存檔與資料庫</value>
+  </data>
+  <data name="ModTrust_LaunchVerificationTitle" xml:space="preserve">
+    <value>啟動時驗證外掛簽章</value>
+  </data>
+  <data name="ModTrust_LaunchVerificationCaption" xml:space="preserve">
+    <value>預設關閉；開啟後依下方策略驗證外掛簽章，關閉時略過驗證。</value>
+  </data>
+  <data name="ModTrust_ModeOff" xml:space="preserve">
+    <value>關閉驗證</value>
+  </data>
+  <data name="ModTrust_ModeCaption" xml:space="preserve">
+    <value>關閉驗證：略過簽章驗證；僅提示：驗證並提醒，但允許載入；攔截：阻止未通過驗證的外掛載入。</value>
+  </data>
+  <data name="SectionServiceStatus" xml:space="preserve">
+    <value>服務狀態</value>
+  </data>
+  <data name="ServiceStatus_WindowTitle" xml:space="preserve">
+    <value>服務狀態</value>
+  </data>
+  <data name="ServiceStatus_OpenTitle" xml:space="preserve">
+    <value>可用性監控</value>
+  </data>
+  <data name="ServiceStatus_OpenCaption" xml:space="preserve">
+    <value>檢視各服務的可用性記錄</value>
+  </data>
+  <data name="ServiceStatus_OpenButton" xml:space="preserve">
+    <value>檢視</value>
+  </data>
+  <data name="ServiceStatus_AllOperational" xml:space="preserve">
+    <value>所有服務運作正常</value>
+  </data>
+  <data name="ServiceStatus_SomeIssues" xml:space="preserve">
+    <value>部分服務異常</value>
+  </data>
+  <data name="ServiceStatus_Operational" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="ServiceStatus_Degraded" xml:space="preserve">
+    <value>降級</value>
+  </data>
+  <data name="ServiceStatus_Outage" xml:space="preserve">
+    <value>中斷</value>
+  </data>
+  <data name="ServiceStatus_Paused" xml:space="preserve">
+    <value>暫停</value>
+  </data>
+  <data name="ServiceStatus_Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="ServiceStatus_Uptime90" xml:space="preserve">
+    <value>90 天可用率</value>
+  </data>
+  <data name="ServiceStatus_Updated" xml:space="preserve">
+    <value>更新於 {0}</value>
+  </data>
+  <data name="ServiceStatus_Refresh" xml:space="preserve">
+    <value>重新整理</value>
+  </data>
+  <data name="ServiceStatus_LoadMore" xml:space="preserve">
+    <value>載入更多</value>
+  </data>
+  <data name="ServiceStatus_Loading" xml:space="preserve">
+    <value>正在取得服務狀態</value>
+  </data>
+  <data name="ServiceStatus_LoadFailed" xml:space="preserve">
+    <value>無法取得服務狀態</value>
+  </data>
+  <data name="ServiceStatus_ErrorHint" xml:space="preserve">
+    <value>請稍後重試</value>
+  </data>
+  <data name="ServiceStatus_Retry" xml:space="preserve">
+    <value>重試</value>
+  </data>
+  <data name="ServiceStatus_Services" xml:space="preserve">
+    <value>服務</value>
+  </data>
+  <data name="ServiceStatus_Last90Days" xml:space="preserve">
+    <value>最近 90 天</value>
+  </data>
+  <data name="ServiceStatus_Days90Short" xml:space="preserve">
+    <value>90 天</value>
+  </data>
+  <data name="ServiceStatus_LastIncident" xml:space="preserve">
+    <value>上次中斷 {0}</value>
+  </data>
+  <data name="ServiceStatus_NoIncidents" xml:space="preserve">
+    <value>90 天內無中斷</value>
+  </data>
+  <data name="ServiceStatus_CountFormat" xml:space="preserve">
+    <value>{0} 個服務</value>
+  </data>
+  <data name="ServiceStatus_CountOperational" xml:space="preserve">
+    <value>正常 {0}</value>
+  </data>
+  <data name="ServiceStatus_CountOutage" xml:space="preserve">
+    <value>中斷 {0}</value>
+  </data>
+  <data name="ServiceStatus_CountPaused" xml:space="preserve">
+    <value>暫停 {0}</value>
+  </data>
+  <data name="ServiceStatus_NoData" xml:space="preserve">
+    <value>無資料</value>
+  </data>
+  <data name="ServiceDetail_ViewDetails" xml:space="preserve">
+    <value>檢視詳情</value>
+  </data>
+  <data name="ServiceDetail_BackToStatus" xml:space="preserve">
+    <value>返回服務狀態</value>
+  </data>
+  <data name="ServiceDetail_LoadFailed" xml:space="preserve">
+    <value>無法取得監控詳情</value>
+  </data>
+  <data name="ServiceDetail_ErrorHint" xml:space="preserve">
+    <value>請稍後重試</value>
+  </data>
+  <data name="ServiceDetail_Loading" xml:space="preserve">
+    <value>正在取得監控詳情</value>
+  </data>
+  <data name="ServiceDetail_Uptime" xml:space="preserve">
+    <value>可用率</value>
+  </data>
+  <data name="ServiceDetail_OverallUptime" xml:space="preserve">
+    <value>整體可用率</value>
+  </data>
+  <data name="ServiceDetail_Last24Hours" xml:space="preserve">
+    <value>最近 24 小時</value>
+  </data>
+  <data name="ServiceDetail_Last7Days" xml:space="preserve">
+    <value>最近 7 天</value>
+  </data>
+  <data name="ServiceDetail_Last30Days" xml:space="preserve">
+    <value>最近 30 天</value>
+  </data>
+  <data name="ServiceDetail_ResponseTime" xml:space="preserve">
+    <value>回應時間</value>
+  </data>
+  <data name="ServiceDetail_Last2Days" xml:space="preserve">
+    <value>最近 2 天</value>
+  </data>
+  <data name="ServiceDetail_AverageResponseTime" xml:space="preserve">
+    <value>平均回應時間</value>
+  </data>
+  <data name="ServiceDetail_MaxResponseTime" xml:space="preserve">
+    <value>最大回應時間</value>
+  </data>
+  <data name="ServiceDetail_MinResponseTime" xml:space="preserve">
+    <value>最小回應時間</value>
+  </data>
+  <data name="ServiceDetail_TotalChecks" xml:space="preserve">
+    <value>檢測次數</value>
+  </data>
+  <data name="ServiceDetail_RecentEvents" xml:space="preserve">
+    <value>最近事件</value>
+  </data>
+  <data name="ServiceDetail_ShowMoreEvents" xml:space="preserve">
+    <value>顯示更多</value>
+  </data>
+  <data name="ServiceDetail_NoEvents" xml:space="preserve">
+    <value>尚無事件</value>
+  </data>
+  <data name="ServiceDetail_NoResponseTime" xml:space="preserve">
+    <value>尚無回應時間資料</value>
+  </data>
+  <data name="ServiceDetail_DurationSeconds" xml:space="preserve">
+    <value>持續 {0} 秒</value>
+  </data>
+  <data name="ServiceDetail_DurationMinutes" xml:space="preserve">
+    <value>持續 {0} 分鐘</value>
+  </data>
+  <data name="ServiceDetail_DurationHours" xml:space="preserve">
+    <value>持續 {0} 小時</value>
+  </data>
+  <data name="ServiceDetail_DurationHoursMinutes" xml:space="preserve">
+    <value>持續 {0} 小時 {1} 分鐘</value>
+  </data>
+  <data name="ServiceDetail_DurationDays" xml:space="preserve">
+    <value>持續 {0} 天 {1} 小時</value>
+  </data>
+  <data name="Restart_FailedTitle" xml:space="preserve">
+    <value>無法自動重新啟動</value>
+  </data>
+  <data name="Restart_FailedMessage" xml:space="preserve">
+    <value>自動重新啟動失敗，設定已儲存。請手動關閉並重新開啟軟體以使變更生效。</value>
+  </data>
+  <data name="LangHi" xml:space="preserve">
+    <value>印地語</value>
+  </data>
+  <data name="Checkin_ConfiguringAccount" xml:space="preserve">
+    <value>正在設定：{0}（{1}）</value>
+  </data>
+  <data name="Checkin_SelectAccount" xml:space="preserve">
+    <value>請選擇下方帳號以設定簽到選項</value>
+  </data>
+  <data name="Checkin_AccountListCaption" xml:space="preserve">
+    <value>勾選參與批次簽到的帳號，點擊帳號編輯選項；拖曳帳號可調整簽到順序</value>
+  </data>
+  <data name="Checkin_DragToReorder" xml:space="preserve">
+    <value>拖曳調整簽到順序</value>
+  </data>
+  <data name="Label_ShortcutName" xml:space="preserve">
+    <value>捷徑名稱</value>
+  </data>
+  <data name="Placeholder_ShortcutName" xml:space="preserve">
+    <value>自訂名稱(不含 .lnk,留空用預設)</value>
+  </data>
+  <data name="LoginQR_ServerCn" xml:space="preserve">
+    <value>國服</value>
+  </data>
+  <data name="LoginQR_ServerOs" xml:space="preserve">
+    <value>國際服</value>
+  </data>
+  <data name="LoginQR_MobileCaptcha" xml:space="preserve">
+    <value>手機驗證碼登入</value>
+  </data>
+  <data name="LoginQR_OverseaPassword" xml:space="preserve">
+    <value>帳號密碼登入</value>
+  </data>
+  <data name="LoginQR_ThirdPartyLoginTitle" xml:space="preserve">
+    <value>第三方登入</value>
+  </data>
+  <data name="LoginQR_ThirdPartyGoogle" xml:space="preserve">
+    <value>Google 登入</value>
+  </data>
+  <data name="LoginQR_ThirdPartyApple" xml:space="preserve">
+    <value>Apple 登入</value>
+  </data>
+  <data name="LoginQR_ThirdPartyFacebook" xml:space="preserve">
+    <value>Facebook 登入</value>
+  </data>
+  <data name="LoginQR_ThirdPartyTwitter" xml:space="preserve">
+    <value>X (Twitter) 登入</value>
+  </data>
+  <data name="LoginQR_OverseaRiskHint" xml:space="preserve">
+    <value>提示：HoYoVerse 可能要求透過信箱驗證碼完成安全驗證。</value>
+  </data>
+  <data name="LoginQR_LoginButton" xml:space="preserve">
+    <value>登入</value>
+  </data>
+  <data name="LoginQR_SendCaptcha" xml:space="preserve">
+    <value>發送驗證碼</value>
+  </data>
+  <data name="LoginQR_MobileHeader" xml:space="preserve">
+    <value>手機號碼</value>
+  </data>
+  <data name="LoginQR_MobilePlaceholder" xml:space="preserve">
+    <value>請輸入11位手機號碼</value>
+  </data>
+  <data name="LoginQR_CaptchaHeader" xml:space="preserve">
+    <value>驗證碼</value>
+  </data>
+  <data name="LoginQR_CaptchaPlaceholder" xml:space="preserve">
+    <value>6位簡訊驗證碼</value>
+  </data>
+  <data name="LoginQR_AccountHeader" xml:space="preserve">
+    <value>帳號</value>
+  </data>
+  <data name="LoginQR_AccountPlaceholder" xml:space="preserve">
+    <value>信箱或使用者名稱</value>
+  </data>
+  <data name="LoginQR_PasswordHeader" xml:space="preserve">
+    <value>密碼</value>
+  </data>
+  <data name="LoginQR_PasswordPlaceholder" xml:space="preserve">
+    <value>請輸入密碼</value>
+  </data>
+  <data name="LoginQR_OverseaVerifyTitle" xml:space="preserve">
+    <value>安全驗證</value>
+  </data>
+  <data name="LoginQR_EmailCaptchaHeader" xml:space="preserve">
+    <value>信箱驗證碼</value>
+  </data>
+  <data name="LoginQR_EmailCaptchaPlaceholder" xml:space="preserve">
+    <value>6位信箱驗證碼</value>
+  </data>
+  <data name="LoginQR_SendEmailCaptcha" xml:space="preserve">
+    <value>發送信箱驗證碼</value>
+  </data>
+  <data name="LoginQR_EmailCaptchaSent" xml:space="preserve">
+    <value>信箱驗證碼已發送，請查收</value>
+  </data>
+  <data name="LoginQR_UnknownEmail" xml:space="preserve">
+    <value>未知信箱</value>
+  </data>
+  <data name="Checkin_ResignTitle" xml:space="preserve">
+    <value>補簽</value>
+  </data>
+  <data name="Checkin_ResignConfirmFormat" xml:space="preserve">
+    <value>本月剩餘可補簽 {0} 次，補簽卡剩餘 {1} 張。確定要補簽嗎？</value>
+  </data>
+  <data name="Checkin_ResignConfirmFormatCn" xml:space="preserve">
+    <value>本月剩餘可補簽 {0} 次，消耗米遊幣 {1}。確定要補簽嗎？</value>
+  </data>
+  <data name="Checkin_ResignInsufficientCoinCn" xml:space="preserve">
+    <value>米遊幣不足</value>
+  </data>
+  <data name="Checkin_ResignSuccess" xml:space="preserve">
+    <value>補簽成功</value>
+  </data>
+  <data name="Checkin_ResignFailed" xml:space="preserve">
+    <value>補簽失敗 [{0}] {1}</value>
+  </data>
+  <data name="Checkin_ResignLimitExceeded" xml:space="preserve">
+    <value>補簽次數已用完</value>
+  </data>
+  <data name="Checkin_ResignNotSigned" xml:space="preserve">
+    <value>需先完成今日簽到</value>
+  </data>
+  <data name="Checkin_ResignNoDate" xml:space="preserve">
+    <value>沒有可補簽的日期</value>
+  </data>
+  <data name="Checkin_ResignInsufficientCoin" xml:space="preserve">
+    <value>補簽卡不足</value>
+  </data>
+  <data name="Checkin_ResignQueryFailed" xml:space="preserve">
+    <value>查詢補簽資格失敗: {0}</value>
+  </data>
+  <data name="Checkin_ResignUnsupported" xml:space="preserve">
+    <value>目前伺服器暫不支援補簽</value>
+  </data>
+  <data name="LaunchBtn_Launching" xml:space="preserve">
+    <value>點擊取消啟動</value>
+  </data>
+  <data name="LaunchCancelled_Title" xml:space="preserve">
+    <value>啟動已取消</value>
+  </data>
+  <data name="LaunchCancelled_Msg" xml:space="preserve">
+    <value>已終止遊戲啟動流程</value>
+  </data>
+  <data name="GameUpdate_PredownloadTitle" xml:space="preserve">
+    <value>預下載</value>
+  </data>
+  <data name="GameUpdate_PredownloadCaption" xml:space="preserve">
+    <value>提前下載更新資源</value>
+  </data>
+  <data name="GameUpdate_UpdateBtnTitle" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="GameUpdate_UpdateBtnCaption" xml:space="preserve">
+    <value>合併更新資源到遊戲</value>
+  </data>
+  <data name="GameUpdate_ApplyBtnTitle" xml:space="preserve">
+    <value>合併預下載</value>
+  </data>
+  <data name="GameUpdate_ApplyBtnCaption" xml:space="preserve">
+    <value>立即合併已預下載資源（開發者）</value>
+  </data>
+  <data name="GameUpdate_PredownloadFinishedBadge" xml:space="preserve">
+    <value>已預下載</value>
+  </data>
+  <data name="GameUpdate_UpdateTitle" xml:space="preserve">
+    <value>遊戲更新</value>
+  </data>
+  <data name="GameUpdate_UpdateDescription" xml:space="preserve">
+    <value>把遊戲更新到最新版本，已預下載的資源會自動重複使用。</value>
+  </data>
+  <data name="GameUpdate_UpdateStart" xml:space="preserve">
+    <value>開始更新</value>
+  </data>
+  <data name="GameUpdate_ApplyPredownloadTitle" xml:space="preserve">
+    <value>合併預下載</value>
+  </data>
+  <data name="GameUpdate_ApplyPredownloadDescription" xml:space="preserve">
+    <value>立即把已預下載的資源合併進遊戲，遊戲版本將提前到預下載版本。開發者專屬功能。</value>
+  </data>
+  <data name="GameUpdate_ApplyPredownloadStart" xml:space="preserve">
+    <value>開始合併</value>
+  </data>
+  <data name="GameUpdate_UpdateSuccess" xml:space="preserve">
+    <value>遊戲已更新到最新版本。</value>
+  </data>
+  <data name="GameUpdate_ApplyPredownloadSuccess" xml:space="preserve">
+    <value>預下載資源已合併完成。</value>
+  </data>
+  <data name="GameUpdate_UpdateFailed" xml:space="preserve">
+    <value>更新失敗</value>
+  </data>
+  <data name="GameUpdate_ConfirmPredownloadTitle" xml:space="preserve">
+    <value>確認預下載</value>
+  </data>
+  <data name="GameUpdate_ConfirmUpdateTitle" xml:space="preserve">
+    <value>確認更新</value>
+  </data>
+  <data name="GameUpdate_ConfirmApplyPredownloadTitle" xml:space="preserve">
+    <value>確認合併預下載</value>
+  </data>
+  <data name="GameUpdate_ConfirmMessage" xml:space="preserve">
+    <value>需下載：{0}\n需安裝：{1}\n目標版本：{2}\n\n確定開始？</value>
+  </data>
+  <data name="GameUpdate_PlanSummary" xml:space="preserve">
+    <value>計畫：下載 {0}，目標版本 {1}</value>
+  </data>
+  <data name="GameUpdate_StageMerge" xml:space="preserve">
+    <value>正在合併檔案…</value>
+  </data>
+  <data name="GameUpdate_StageApplyPatches" xml:space="preserve">
+    <value>正在套用修補程式…</value>
+  </data>
+  <data name="GameUpdate_MergingFile" xml:space="preserve">
+    <value>正在合併 {0}/{1}：{2}</value>
+  </data>
+  <data name="GameUpdate_SkipAsset" xml:space="preserve">
+    <value>略過資產（稍後自動修復）：{0}</value>
+  </data>
+  <data name="GameUpdate_PredownloadDone" xml:space="preserve">
+    <value>預下載完成，等待正式更新。</value>
+  </data>
+  <data name="GameUpdate_NoPredownloadNeeded" xml:space="preserve">
+    <value>目前版本沒有可預下載的內容。</value>
+  </data>
+  <data name="GameUpdate_AlreadyLatest" xml:space="preserve">
+    <value>遊戲已經是最新版本。</value>
+  </data>
+  <data name="GameUpdate_UnknownLocalVersion" xml:space="preserve">
+    <value>無法辨識本機遊戲版本，請檢查 config.ini。</value>
+  </data>
+  <data name="GameUpdate_NoFreeSpace" xml:space="preserve">
+    <value>磁碟空間不足：需要 {0}，可用 {1}。</value>
+  </data>
+  <data name="GameUpdate_DevOnly" xml:space="preserve">
+    <value>該功能僅對開發者認證使用者開放。</value>
+  </data>
+  <data name="Patch_ReadHeaderFailed" xml:space="preserve">
+    <value>修補檔標頭解析失敗：修補檔案已損壞或遭截斷。</value>
+  </data>
+  <data name="Patch_DiffNotSeekable" xml:space="preserve">
+    <value>修補檔串流必須支援隨機存取。</value>
+  </data>
+  <data name="DownloadWindow_DownloadSpeed" xml:space="preserve">
+    <value>下載速度</value>
+  </data>
+  <data name="HDR_ColorSpace" xml:space="preserve">
+    <value>色彩空間</value>
+  </data>
+  <data name="HDR_PeakLuminance" xml:space="preserve">
+    <value>峰值亮度</value>
+  </data>
+  <data name="HDR_FullFrameLuminance" xml:space="preserve">
+    <value>全螢幕最大亮度</value>
+  </data>
+  <data name="HDR_SdrWhiteLevel" xml:space="preserve">
+    <value>SDR白點亮度</value>
+  </data>
+  <data name="HDR_MaxLuminance_Desc" xml:space="preserve">
+    <value>調節高光與極端亮部細節的亮度上限 (建議與顯示器峰值一致)</value>
+  </data>
+  <data name="HDR_SceneLuminance_Desc" xml:space="preserve">
+    <value>調節遊戲世界環境場景的基礎參考白點亮度</value>
+  </data>
+  <data name="HDR_UILuminance_Desc" xml:space="preserve">
+    <value>調節小地圖、血條、文字等介面元素的亮度</value>
+  </data>
+  <data name="HDR_Status_Enabled" xml:space="preserve">
+    <value>HDR已啟用</value>
+  </data>
+  <data name="HDR_Status_NotEnabled" xml:space="preserve">
+    <value>HDR未啟用</value>
+  </data>
+  <data name="HDR_Status_NotSupported" xml:space="preserve">
+    <value>HDR不支援</value>
+  </data>
+  <data name="HDR_Status_Unavailable" xml:space="preserve">
+    <value>HDR無法取得</value>
+  </data>
+  <data name="HDR_Status_Detecting" xml:space="preserve">
+    <value>HDR偵測中...</value>
+  </data>
+  <data name="HDR_ColorSpace_SDR" xml:space="preserve">
+    <value>SDR(標準動態範圍)</value>
+  </data>
+  <data name="HDR_ColorSpace_WCG" xml:space="preserve">
+    <value>WCG(廣色域)</value>
+  </data>
+  <data name="HDR_ColorSpace_HDR" xml:space="preserve">
+    <value>HDR(高動態範圍)</value>
+  </data>
+  <data name="HDR_ColorSpace_Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="HDR_UnableToRead" xml:space="preserve">
+    <value>無法讀取</value>
+  </data>
+  <data name="AchievementWindow_YaeRead" xml:space="preserve">
+    <value>透過 Embedded Yae 從遊戲內匯入</value>
+  </data>
+  <data name="AchievementWindow_YaeReadTooltip" xml:space="preserve">
+    <value>啟動遊戲並透過 Embedded Yae 元件從遊戲內匯入成就進度</value>
+  </data>
+  <data name="AchievementWindow_YaeNoGamePath" xml:space="preserve">
+    <value>未找到遊戲安裝目錄，請先在設定中設定遊戲路徑。</value>
+  </data>
+  <data name="AchievementWindow_ReadingFromGame" xml:space="preserve">
+    <value>正在等待遊戲資料</value>
+  </data>
+  <data name="AchievementWindow_YaeEmptyResult" xml:space="preserve">
+    <value>未取得任何成就資料。</value>
+  </data>
+  <data name="AchievementWindow_YaeReadDone" xml:space="preserve">
+    <value>已從遊戲內匯入 {0} 筆成就資料，同步了 {1} 個成就進度。</value>
+  </data>
+  <data name="AchievementWindow_YaeReadFailed" xml:space="preserve">
+    <value>從遊戲內匯入成就失敗。</value>
+  </data>
+  <data name="GachaAnalysis_GetViaGame" xml:space="preserve">
+    <value>從遊戲取得</value>
+  </data>
+  <data name="GachaAnalysis_GameDesc" xml:space="preserve">
+    <value>進入遊戲並打開祈願歷史
+支援 B 服，無需登入米遊社</value>
+  </data>
+  <data name="GachaAnalysis_CacheInstructions" xml:space="preserve">
+    <value>請先進入要匯出的遊戲帳號，開啟「祈願歷史紀錄」，等待紀錄載入完成，再點擊「開始取得」。
+
+支援天空島、世界樹和國際服，無需登入米遊社。請確認遊戲中的帳號是本次希望匯出的帳號。</value>
+  </data>
+  <data name="GachaAnalysis_CacheStart" xml:space="preserve">
+    <value>開始取得</value>
+  </data>
+  <data name="GachaAnalysis_CacheReading" xml:space="preserve">
+    <value>正在讀取遊戲中的祈願連結...</value>
+  </data>
+  <data name="GachaAnalysis_CacheMissingPath" xml:space="preserve">
+    <value>請先在啟動器中設定正確的遊戲路徑，再進入遊戲開啟祈願歷史紀錄。</value>
+  </data>
+  <data name="GachaAnalysis_CacheNoLink" xml:space="preserve">
+    <value>未找到祈願連結。請進入目標遊戲帳號，開啟祈願歷史紀錄並等待載入完成後重試。</value>
+  </data>
+  <data name="GachaAnalysis_CacheReadFailed" xml:space="preserve">
+    <value>無法讀取遊戲中的祈願連結，請重新開啟祈願歷史紀錄後重試。</value>
+  </data>
+  <data name="Checkin_UnsupportedGame" xml:space="preserve">
+    <value>此遊戲尚未設定每日獎勵簽到</value>
+  </data>
+  <data name="Checkin_LoginExpired" xml:space="preserve">
+    <value>登入憑證失效，自動重新整理未成功，請重新登入米遊社後再簽到</value>
+  </data>
+  <data name="Checkin_GameCaptcha" xml:space="preserve">
+    <value>簽到需要安全驗證，請在米遊社官方頁面完成驗證</value>
+  </data>
+  <data name="Checkin_SignNotConfirmed" xml:space="preserve">
+    <value>簽到狀態尚未確認，請稍後重試</value>
+  </data>
+  <data name="Settings_ConfigSaveFailedPathHint" xml:space="preserve">
+    <value>資料庫路徑: {0}，請檢查該目錄是否可寫入、磁碟是否可用。</value>
+  </data>
+  <data name="Launcher_DllNotFound" xml:space="preserve">
+    <value>注入暫停模組缺失，注入功能不可用。請重新安裝啟動器。</value>
+  </data>
+  <data name="AdvancedServerSwitch_TargetServer" xml:space="preserve">
+    <value>目標伺服器</value>
+  </data>
+  <data name="AdvancedServerSwitch_CurrentServer" xml:space="preserve">
+    <value>目前伺服器：{0}</value>
+  </data>
+  <data name="AdvancedServerSwitch_UnknownCurrent" xml:space="preserve">
+    <value>無法辨識目前伺服器，請確認遊戲目錄有效</value>
+  </data>
+  <data name="AdvancedServerSwitch_SelectTarget" xml:space="preserve">
+    <value>請先選擇目標伺服器</value>
+  </data>
+  <data name="AdvancedServerSwitch_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="AdvancedServerSwitch_Cancelled" xml:space="preserve">
+    <value>操作已取消</value>
+  </data>
+  <data name="AdvancedServerSwitch_Done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="AdvancedServerSwitch_DoneMsg" xml:space="preserve">
+    <value>目前已切換至：{0}</value>
+  </data>
+  <data name="AdvancedServerSwitch_Progress" xml:space="preserve">
+    <value>正在下載分片 {0}/{1} - {2}</value>
+  </data>
+  <data name="AdvancedServerSwitch_PluginCleanFailed" xml:space="preserve">
+    <value>清理插件資料夾失敗: {0}</value>
+  </data>
+  <data name="AdvancedServerSwitch_FailedTitle" xml:space="preserve">
+    <value>轉換失敗</value>
+  </data>
+  <data name="AdvancedServerSwitch_FailedMsg" xml:space="preserve">
+    <value>切換失敗，檔案可能被佔用
+錯誤訊息: {0}</value>
+  </data>
+  <data name="ServerBili" xml:space="preserve">
+    <value>B服 (Bilibili)</value>
+  </data>
+  <data name="DownloadWindow_Server" xml:space="preserve">
+    <value>伺服器</value>
+  </data>
+  <data name="Download_FileFailed" xml:space="preserve">
+    <value>有 {0} 個檔案下載失敗，請重試或更換伺服器後重新下載</value>
+  </data>
+  <data name="PreDownload_Failed" xml:space="preserve">
+    <value>預下載失敗</value>
+  </data>
+  <data name="PreDownload_Success" xml:space="preserve">
+    <value>預下載檔案已下載並成功安裝覆寫。</value>
+  </data>
+  <data name="VerifyGame_Success" xml:space="preserve">
+    <value>遊戲檔案完整性驗證並修復完成</value>
+  </data>
+  <data name="VerifyGame_Failed" xml:space="preserve">
+    <value>驗證失敗</value>
+  </data>
+  <data name="GameServer_StageFetchBranches" xml:space="preserve">
+    <value>正在請求網路分支</value>
+  </data>
+  <data name="GameServer_StageDecodeManifests" xml:space="preserve">
+    <value>正在下載並解析清單</value>
+  </data>
+  <data name="GameServer_StageDiff" xml:space="preserve">
+    <value>正在比對</value>
+  </data>
+  <data name="GameServer_StageDownloadChunks" xml:space="preserve">
+    <value>正在下載所需的資料區塊</value>
+  </data>
+  <data name="GameServer_StageReplace" xml:space="preserve">
+    <value>正在替換檔案</value>
+  </data>
+  <data name="GameServer_ReplacingFile" xml:space="preserve">
+    <value>正在替換檔案 {0}/{1} - {2}</value>
+  </data>
+  <data name="GameServer_StageCleanup" xml:space="preserve">
+    <value>清理暫存資料</value>
+  </data>
+  <data name="GameServer_StageVerify" xml:space="preserve">
+    <value>正在驗證遊戲檔案完整性，該程序可能需要較長時間</value>
+  </data>
+  <data name="GameServer_VerifyOk" xml:space="preserve">
+    <value>檔案驗證通過，遊戲資料完整</value>
+  </data>
+  <data name="GameServer_VerifyProgress" xml:space="preserve">
+    <value>驗證中: {0}/{1}</value>
+  </data>
+  <data name="GameServer_RepairFound" xml:space="preserve">
+    <value>發現 {0} 個異常或缺失檔案，正在修復</value>
+  </data>
+  <data name="GameServer_RepairDone" xml:space="preserve">
+    <value>異常檔案修復完成</value>
+  </data>
+  <data name="GameServer_InstallingPredownload" xml:space="preserve">
+    <value>正在安裝預下載檔案</value>
+  </data>
+  <data name="GameServer_BranchDataNull" xml:space="preserve">
+    <value>API 回傳 data 為空，取得分支資料失敗</value>
+  </data>
+  <data name="GameServer_NoMainBranch" xml:space="preserve">
+    <value>無法取得 main 分支資料</value>
+  </data>
+  <data name="GameServer_NoPredownload" xml:space="preserve">
+    <value>目前未開啟預下載</value>
+  </data>
+  <data name="GameServer_NoPackageId" xml:space="preserve">
+    <value>分支資料缺少 package_id</value>
+  </data>
+  <data name="GameServer_NoPassword" xml:space="preserve">
+    <value>分支資料缺少 password</value>
+  </data>
+  <data name="GameServer_NoManifests" xml:space="preserve">
+    <value>取得清單 (manifests) 失敗。</value>
+  </data>
+  <data name="GameServer_ManifestChecksumMismatch" xml:space="preserve">
+    <value>清單驗證失敗: {0}</value>
+  </data>
+  <data name="GameServer_ApiRequestFailed" xml:space="preserve">
+    <value>請求 API 失敗: {0}，錯誤訊息: {1}</value>
+  </data>
+  <data name="GameServer_ChunkDownloadFailed" xml:space="preserve">
+    <value>資料區塊 {0} 下載失敗或驗證不通過。</value>
+  </data>
+  <data name="GameServer_FileChecksumMismatch" xml:space="preserve">
+    <value>檔案驗證不通過: {0}</value>
+  </data>
+  <data name="GameServer_FileSizeMismatch" xml:space="preserve">
+    <value>檔案大小不符: {0}，實際 {1} 位元組，預期 {2} 位元組</value>
+  </data>
+  <data name="GameServer_SkipAssetNoCache" xml:space="preserve">
+    <value>快取缺失，略過檔案: {0}（稍後可透過驗證修復）</value>
+  </data>
+  <data name="GameServer_AssembleVerifyFailed" xml:space="preserve">
+    <value>檔案組裝驗證不通過（本機舊檔案可能損壞），已略過: {0}（稍後可透過驗證修復）</value>
+  </data>
+  <data name="GameServer_ChunkCleanupFailed" xml:space="preserve">
+    <value>暫存分片清理失敗: {0}</value>
+  </data>
+  <data name="GameServer_CleaningLegacySdk" xml:space="preserve">
+    <value>清理舊版 SDK 檔案...</value>
+  </data>
+  <data name="GameServer_FetchingChannelSdk" xml:space="preserve">
+    <value>取得渠道 SDK 設定...</value>
+  </data>
+  <data name="GameServer_ChannelSdkConfigFailed" xml:space="preserve">
+    <value>取得渠道 SDK 設定失敗</value>
+  </data>
+  <data name="GameServer_DownloadingChannelSdk" xml:space="preserve">
+    <value>正在下載渠道 SDK...</value>
+  </data>
+  <data name="GameServer_ExtractingChannelSdk" xml:space="preserve">
+    <value>正在解壓縮渠道 SDK...</value>
+  </data>
+  <data name="GameServer_CleanedPlugins" xml:space="preserve">
+    <value>已清理 Plugins 資料夾</value>
+  </data>
+  <data name="GameServer_InsufficientPermission" xml:space="preserve">
+    <value>遊戲目錄權限不足，無法寫入檔案: {0}，請以系統管理員身分執行或檢查目錄權限</value>
+  </data>
+  <data name="GameServer_ChannelSdkConflict" xml:space="preserve">
+    <value>渠道 SDK 檔案缺失或損壞，正在重新取得...</value>
+  </data>
+  <data name="GameServer_ProcessingDeprecatedFiles" xml:space="preserve">
+    <value>正在處理廢棄檔案...</value>
+  </data>
+  <data name="GameServer_DeprecatedFileFetchFailed" xml:space="preserve">
+    <value>取得廢棄檔案設定失敗: {0}</value>
+  </data>
+  <data name="GameServer_SchemePrefixOfficial" xml:space="preserve">
+    <value>官方服</value>
+  </data>
+  <data name="GameServer_SchemePrefixBilibili" xml:space="preserve">
+    <value>渠道服</value>
+  </data>
+  <data name="GameServer_SchemePrefixOversea" xml:space="preserve">
+    <value>國際服</value>
+  </data>
+  <data name="AdvancedServerSwitch_DownloadSpeed" xml:space="preserve">
+    <value>下載速度</value>
+  </data>
+  <data name="AdvancedServerSwitch_RemainingChunks" xml:space="preserve">
+    <value>剩餘分片：{0}</value>
+  </data>
+  <data name="SpeedGraph_NoData" xml:space="preserve">
+    <value>暫無速度資料</value>
+  </data>
+  <data name="SectionGameAnnouncement" xml:space="preserve">
+    <value>遊戲公告</value>
+  </data>
+  <data name="GameAnnouncementViewModeTitle" xml:space="preserve">
+    <value>公告檢視模式</value>
+  </data>
+  <data name="GameAnnouncementViewModeCaption" xml:space="preserve">
+    <value>選擇開啟遊戲公告時使用的顯示方式</value>
+  </data>
+  <data name="GameAnnouncementViewModeNew" xml:space="preserve">
+    <value>新版公告中心</value>
+  </data>
+  <data name="GameAnnouncementViewModeClassic" xml:space="preserve">
+    <value>舊版官方網頁</value>
+  </data>
+  <data name="GameAnnouncement_Title" xml:space="preserve">
+    <value>遊戲公告</value>
+  </data>
+  <data name="GameAnnouncement_Loading" xml:space="preserve">
+    <value>正在載入公告…</value>
+  </data>
+  <data name="GameAnnouncement_LoadFailed" xml:space="preserve">
+    <value>公告載入失敗，請檢查網路後重試</value>
+  </data>
+  <data name="GameAnnouncement_Retry" xml:space="preserve">
+    <value>重試</value>
+  </data>
+  <data name="GameAnnouncement_Empty" xml:space="preserve">
+    <value>暫無公告</value>
+  </data>
+  <data name="GameAnnouncement_SearchPlaceholder" xml:space="preserve">
+    <value>搜尋公告標題…</value>
+  </data>
+  <data name="GameAnnouncement_Refresh" xml:space="preserve">
+    <value>重新整理</value>
+  </data>
+  <data name="GameAnnouncement_ClassicMode" xml:space="preserve">
+    <value>舊版網頁</value>
+  </data>
+  <data name="GameAnnouncement_Back" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="GameAnnouncement_NoContent" xml:space="preserve">
+    <value>該公告暫無內文</value>
+  </data>
+  <data name="GameAnnouncement_Region_CNGF01" xml:space="preserve">
+    <value>天空島</value>
+  </data>
+  <data name="GameAnnouncement_Region_CNQD01" xml:space="preserve">
+    <value>世界樹</value>
+  </data>
+  <data name="GameAnnouncement_Region_OSUSA" xml:space="preserve">
+    <value>美洲</value>
+  </data>
+  <data name="GameAnnouncement_Region_OSEURO" xml:space="preserve">
+    <value>歐洲</value>
+  </data>
+  <data name="GameAnnouncement_Region_OSASIA" xml:space="preserve">
+    <value>亞洲</value>
+  </data>
+  <data name="GameAnnouncement_Region_OSCHT" xml:space="preserve">
+    <value>港澳台</value>
+  </data>
+  <data name="GameAnnouncement_TimeHoursBegin" xml:space="preserve">
+    <value>將在 {0} 小時後開始</value>
+  </data>
+  <data name="GameAnnouncement_TimeHoursEnd" xml:space="preserve">
+    <value>將在 {0} 小時後結束</value>
+  </data>
+  <data name="GameAnnouncement_TimeDaysBegin" xml:space="preserve">
+    <value>將在 {0} 天後開始</value>
+  </data>
+  <data name="GameAnnouncement_TimeDaysEnd" xml:space="preserve">
+    <value>將在 {0} 天後結束</value>
+  </data>
+  <data name="DeviceInfo_Device" xml:space="preserve">
+    <value>裝置</value>
+  </data>
+  <data name="DeviceInfo_SeedIdInvalid" xml:space="preserve">
+    <value>seed_id 必須是有效的 GUID</value>
+  </data>
+  <data name="DeviceInfo_SeedTimeInvalid" xml:space="preserve">
+    <value>seed_time 必須是有效的 Unix 毫秒時間戳記</value>
+  </data>
+  <data name="Miyoushe_Title" xml:space="preserve">
+    <value>米遊社</value>
+  </data>
+  <data name="Miyoushe_CardHint" xml:space="preserve">
+    <value>瀏覽官方資訊、社群貼文與關注動態</value>
+  </data>
+  <data name="Miyoushe_Explore" xml:space="preserve">
+    <value>探索</value>
+  </data>
+  <data name="Miyoushe_Forum" xml:space="preserve">
+    <value>社群主頁</value>
+  </data>
+  <data name="Miyoushe_News" xml:space="preserve">
+    <value>官方資訊</value>
+  </data>
+  <data name="Miyoushe_Following" xml:space="preserve">
+    <value>關注動態</value>
+  </data>
+  <data name="Miyoushe_Favorites" xml:space="preserve">
+    <value>米遊社收藏</value>
+  </data>
+  <data name="Miyoushe_Library" xml:space="preserve">
+    <value>我的內容</value>
+  </data>
+  <data name="Miyoushe_Bookmarks" xml:space="preserve">
+    <value>本機收藏</value>
+  </data>
+  <data name="Miyoushe_History" xml:space="preserve">
+    <value>瀏覽歷史</value>
+  </data>
+  <data name="Miyoushe_MyProfile" xml:space="preserve">
+    <value>我的主頁</value>
+  </data>
+  <data name="Miyoushe_User" xml:space="preserve">
+    <value>作者主頁</value>
+  </data>
+  <data name="Miyoushe_Topic" xml:space="preserve">
+    <value>話題</value>
+  </data>
+  <data name="Miyoushe_Collection" xml:space="preserve">
+    <value>合集</value>
+  </data>
+  <data name="Miyoushe_Search" xml:space="preserve">
+    <value>搜尋結果</value>
+  </data>
+  <data name="Miyoushe_SearchHint" xml:space="preserve">
+    <value>搜尋貼文或貼上貼文 ID / 米遊社連結</value>
+  </data>
+  <data name="Miyoushe_Guest" xml:space="preserve">
+    <value>訪客瀏覽</value>
+  </data>
+  <data name="Miyoushe_GuestHint" xml:space="preserve">
+    <value>公開內容無需登入。個人動態與收藏需選擇啟動器中的國服帳號。</value>
+  </data>
+  <data name="Miyoushe_AccountHint" xml:space="preserve">
+    <value>切換僅影響此視窗</value>
+  </data>
+  <data name="Miyoushe_LoginHint" xml:space="preserve">
+    <value>請在啟動器帳號管理中登入米遊社國服帳號，再選擇該帳號。登入過期時請重新登入。</value>
+  </data>
+  <data name="Miyoushe_IdentityError" xml:space="preserve">
+    <value>帳號的裝置指紋無法使用，已切換為訪客。請在帳號管理中重新登入後重試。</value>
+  </data>
+  <data name="Miyoushe_Refresh" xml:space="preserve">
+    <value>重新整理</value>
+  </data>
+  <data name="Miyoushe_RefreshHint" xml:space="preserve">
+    <value>重新整理目前頁面 (F5)</value>
+  </data>
+  <data name="Miyoushe_Refreshed" xml:space="preserve">
+    <value>已重新整理（{0}）</value>
+  </data>
+  <data name="Miyoushe_Empty" xml:space="preserve">
+    <value>這裡還沒有貼文</value>
+  </data>
+  <data name="Miyoushe_More" xml:space="preserve">
+    <value>載入更多</value>
+  </data>
+  <data name="Miyoushe_SelectPost" xml:space="preserve">
+    <value>選擇一篇貼文，開始閱讀</value>
+  </data>
+  <data name="Miyoushe_Save" xml:space="preserve">
+    <value>本機收藏</value>
+  </data>
+  <data name="Miyoushe_CopyLink" xml:space="preserve">
+    <value>複製連結</value>
+  </data>
+  <data name="Miyoushe_Original" xml:space="preserve">
+    <value>開啟原貼文</value>
+  </data>
+  <data name="Miyoushe_Article" xml:space="preserve">
+    <value>正文</value>
+  </data>
+  <data name="Miyoushe_Comments" xml:space="preserve">
+    <value>評論</value>
+  </data>
+  <data name="Miyoushe_HotReplies" xml:space="preserve">
+    <value>熱門評論</value>
+  </data>
+  <data name="Miyoushe_LatestReplies" xml:space="preserve">
+    <value>最新評論</value>
+  </data>
+  <data name="Miyoushe_OldestReplies" xml:space="preserve">
+    <value>最早評論</value>
+  </data>
+  <data name="Miyoushe_OnlyAuthor" xml:space="preserve">
+    <value>只看樓主</value>
+  </data>
+  <data name="Miyoushe_Hot" xml:space="preserve">
+    <value>熱門</value>
+  </data>
+  <data name="Miyoushe_Latest" xml:space="preserve">
+    <value>最新發布</value>
+  </data>
+  <data name="Miyoushe_Featured" xml:space="preserve">
+    <value>精選</value>
+  </data>
+  <data name="Miyoushe_Notices" xml:space="preserve">
+    <value>公告</value>
+  </data>
+  <data name="Miyoushe_Events" xml:space="preserve">
+    <value>活動</value>
+  </data>
+  <data name="Miyoushe_NoComments" xml:space="preserve">
+    <value>暫無評論</value>
+  </data>
+  <data name="Miyoushe_SubReplies" xml:space="preserve">
+    <value>查看 {0} 則樓中樓回覆</value>
+  </data>
+  <data name="Miyoushe_Close" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="Miyoushe_Image" xml:space="preserve">
+    <value>檢視圖片</value>
+  </data>
+  <data name="Miyoushe_OpenImage" xml:space="preserve">
+    <value>開啟原圖</value>
+  </data>
+  <data name="Miyoushe_LinkCopied" xml:space="preserve">
+    <value>已複製貼文連結</value>
+  </data>
+  <data name="Miyoushe_SearchTooLong" xml:space="preserve">
+    <value>搜尋內容最多 200 個字元</value>
+  </data>
+  <data name="Miyoushe_Retry" xml:space="preserve">
+    <value>重試</value>
+  </data>
+  <data name="Miyoushe_Timeout" xml:space="preserve">
+    <value>請求逾時，請稍後重試</value>
+  </data>
+  <data name="Miyoushe_Verify" xml:space="preserve">
+    <value>完成安全驗證</value>
+  </data>
+  <data name="Miyoushe_RiskHint" xml:space="preserve">
+    <value>米遊社要求安全驗證，已暫停後續請求。完成官方驗證碼後，將重試剛才的操作。</value>
+  </data>
+  <data name="Miyoushe_VerifyHint" xml:space="preserve">
+    <value>請完成米遊社提供的官方驗證碼。關閉此視窗可取消驗證。</value>
+  </data>
+  <data name="Miyoushe_VerifyLoadError" xml:space="preserve">
+    <value>驗證碼載入失敗，請檢查網路後重試，或在米遊社官方頁面驗證。</value>
+  </data>
+  <data name="Miyoushe_VerifyCancelled" xml:space="preserve">
+    <value>已取消驗證，瀏覽請求仍處於暫停狀態。點擊重試可再次驗證。</value>
+  </data>
+  <data name="Miyoushe_LibraryError" xml:space="preserve">
+    <value>本機收藏或歷史記錄讀取失敗，已有檔案會保留。</value>
+  </data>
+  <data name="Miyoushe_Back" xml:space="preserve">
+    <value>返回上一層</value>
+  </data>
+  <data name="Miyoushe_RightComments" xml:space="preserve">
+    <value>右側評論</value>
+  </data>
+  <data name="Miyoushe_CommentsLayoutHint" xml:space="preserve">
+    <value>開啟後評論顯示在右側欄；關閉後接在正文下方</value>
+  </data>
+  <data name="Miyoushe_LoadingComments" xml:space="preserve">
+    <value>正在載入評論…</value>
+  </data>
+  <data name="Miyoushe_CommentsUnavailable" xml:space="preserve">
+    <value>評論暫未載入，請使用上方提示重試</value>
+  </data>
+  <data name="Miyoushe_Like" xml:space="preserve">
+    <value>讚</value>
+  </data>
+  <data name="Miyoushe_Liked" xml:space="preserve">
+    <value>已按讚</value>
+  </data>
+  <data name="Miyoushe_PublishComment" xml:space="preserve">
+    <value>評論</value>
+  </data>
+  <data name="Miyoushe_Reply" xml:space="preserve">
+    <value>回覆</value>
+  </data>
+  <data name="Miyoushe_ReplyTo" xml:space="preserve">
+    <value>回覆 @{0}</value>
+  </data>
+  <data name="Miyoushe_CommentHint" xml:space="preserve">
+    <value>寫下你的評論（最多 1000 字）</value>
+  </data>
+  <data name="Miyoushe_SendComment" xml:space="preserve">
+    <value>發布到米遊社</value>
+  </data>
+  <data name="Miyoushe_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Miyoushe_VerifyAndSend" xml:space="preserve">
+    <value>驗證並發布</value>
+  </data>
+  <data name="Miyoushe_Resubmit" xml:space="preserve">
+    <value>重新發布</value>
+  </data>
+  <data name="Miyoushe_CommentSent" xml:space="preserve">
+    <value>評論已提交，已切換至最新評論</value>
+  </data>
+  <data name="Miyoushe_SubmissionUncertain" xml:space="preserve">
+    <value>提交結果無法確認，草稿已保留。請先開啟原貼文檢查，確認沒有發布成功後再重新發布。</value>
+  </data>
+  <data name="Miyoushe_CommentRiskHint" xml:space="preserve">
+    <value>米遊社要求安全驗證。點擊「驗證並發布」完成官方驗證碼後提交本次評論。</value>
+  </data>
+  <data name="ModTrust_Title" xml:space="preserve">
+    <value>程式碼簽署信任（FufuLauncher CA）</value>
+  </data>
+  <data name="ModTrust_Loading" xml:space="preserve">
+    <value>正在讀取信任狀態…</value>
+  </data>
+  <data name="ModTrust_RefreshBtn" xml:space="preserve">
+    <value>重新整理</value>
+  </data>
+  <data name="ModTrust_PackageMissing" xml:space="preserve">
+    <value>尚未部署信任套件：請在 Assets\Trust 放置憑證與清單檔案，或點擊「立即更新」從官方端點同步。</value>
+  </data>
+  <data name="ModTrust_StatusFormat" xml:space="preserve">
+    <value>目前狀態：{0}</value>
+  </data>
+  <data name="ModTrust_InstalledUser" xml:space="preserve">
+    <value>已安裝（目前使用者）</value>
+  </data>
+  <data name="ModTrust_InstalledMachine" xml:space="preserve">
+    <value>已安裝（本機）</value>
+  </data>
+  <data name="ModTrust_NotInstalled" xml:space="preserve">
+    <value>未安裝</value>
+  </data>
+  <data name="ModTrust_InstallTitle" xml:space="preserve">
+    <value>憑證安裝 / 解除安裝</value>
+  </data>
+  <data name="ModTrust_InstallCaption" xml:space="preserve">
+    <value>安裝後，我們簽發的程式碼簽章會被系統與本啟動器辨識；可隨時解除安裝，不影響其他憑證。</value>
+  </data>
+  <data name="ModTrust_InstallUserBtn" xml:space="preserve">
+    <value>安裝（目前使用者）</value>
+  </data>
+  <data name="ModTrust_UninstallUserBtn" xml:space="preserve">
+    <value>解除安裝（目前使用者）</value>
+  </data>
+  <data name="ModTrust_InstallMachineBtn" xml:space="preserve">
+    <value>安裝（本機，需系統管理員）</value>
+  </data>
+  <data name="ModTrust_UninstallMachineBtn" xml:space="preserve">
+    <value>解除安裝（本機，需系統管理員）</value>
+  </data>
+  <data name="ModTrust_ScopeUser" xml:space="preserve">
+    <value>目前使用者</value>
+  </data>
+  <data name="ModTrust_ScopeMachine" xml:space="preserve">
+    <value>本機</value>
+  </data>
+  <data name="ModTrust_InstallConfirm" xml:space="preserve">
+    <value>即將為「{0}」安裝平台憑證，安裝後可辨識我們簽發的程式碼簽章。是否繼續？</value>
+  </data>
+  <data name="ModTrust_UninstallConfirm" xml:space="preserve">
+    <value>即將為「{0}」解除安裝平台憑證，解除安裝後將不再信任我們簽發的程式碼簽章。是否繼續？</value>
+  </data>
+  <data name="ModTrust_SyncTitle" xml:space="preserve">
+    <value>信任資訊更新</value>
+  </data>
+  <data name="ModTrust_SyncCaption" xml:space="preserve">
+    <value>從官方端點更新程式碼簽署信任資訊。</value>
+  </data>
+  <data name="ModTrust_SyncBtn" xml:space="preserve">
+    <value>立即更新</value>
+  </data>
+  <data name="ModTrust_SyncConfirm" xml:space="preserve">
+    <value>將從官方端點下載並驗證信任資訊，驗證不通過不會套用。是否繼續？</value>
+  </data>
+  <data name="ModTrust_StrictTitle" xml:space="preserve">
+    <value>啟用攔截</value>
+  </data>
+  <data name="ModTrust_StrictConfirm" xml:space="preserve">
+    <value>啟用後，未通過簽章驗證的檔案將停止載入，可能影響你正在使用的第三方插件。是否繼續？</value>
+  </data>
+  <data name="ModTrust_BlockedTitle" xml:space="preserve">
+    <value>程式碼簽章驗證未通過</value>
+  </data>
+  <data name="ModTrust_BlockedMsg" xml:space="preserve">
+    <value>該檔案未通過簽章驗證，已阻止載入：</value>
+  </data>
+  <data name="ModTrust_WarnTitle" xml:space="preserve">
+    <value>程式碼簽署提示</value>
+  </data>
+  <data name="ModTrust_InstalledMachineEffective" xml:space="preserve">
+    <value>已安裝（本機，對所有使用者生效）</value>
+  </data>
+  <data name="ModTrust_InstalledBoth" xml:space="preserve">
+    <value>已安裝（目前使用者 + 本機）</value>
+  </data>
+  <data name="ModTrust_MachineHint" xml:space="preserve">
+    <value>目前使用者範圍由本機安裝提供；安裝與解除安裝請在本機範圍操作。</value>
+  </data>
+  <data name="ModTrust_ModeTitle" xml:space="preserve">
+    <value>簽章無效時的處理</value>
+  </data>
+  <data name="ModTrust_ModeWarn" xml:space="preserve">
+    <value>僅提示</value>
+  </data>
+  <data name="ModTrust_ModeEnforce" xml:space="preserve">
+    <value>攔截</value>
+  </data>
+  <data name="BanCheck_KilledTitle" xml:space="preserve">
+    <value>拒絕存取</value>
+  </data>
+  <data name="BanCheck_KilledMessage" xml:space="preserve">
+    <value>此裝置已被禁止使用芙芙啟動器。{0}{0}UID：{1}{0}原因：{2}{0}{0}如果你認為這是誤判，可以前往以下網址提交申訴（若 UID 顯示為「-」，申訴時可不填）：{0}{3}{0}{0}是否立即開啟申訴頁面？選擇「否」將直接關閉啟動器。</value>
+  </data>
+  <data name="BanCheck_RevokedReason" xml:space="preserve">
+    <value>存取已被伺服器端撤銷</value>
+  </data>
+  <data name="BanCheck_BannedReason" xml:space="preserve">
+    <value>該 UID 位於伺服器端封禁名單中</value>
+  </data>
+  <data name="GachaAnalysis_ReadingBoundRoles" xml:space="preserve">
+    <value>正在查詢米遊社綁定的遊戲角色...</value>
+  </data>
+  <data name="GachaAnalysis_SelectRole" xml:space="preserve">
+    <value>選擇遊戲角色</value>
+  </data>
+  <data name="GachaAnalysis_SelectRoleHint" xml:space="preserve">
+    <value>請選擇本次要取得祈願紀錄的角色。B服角色顯示為「世界樹」。未看到目標角色時請取消，檢查米遊社綁定，或使用「從遊戲取得」。</value>
+  </data>
+  <data name="GachaAnalysis_SkyIsland" xml:space="preserve">
+    <value>天空島（官服）</value>
+  </data>
+  <data name="GachaAnalysis_WorldTree" xml:space="preserve">
+    <value>世界樹（B服）</value>
+  </data>
+  <data name="GachaAnalysis_SkyIslandShort" xml:space="preserve">
+    <value>天空島</value>
+  </data>
+  <data name="GachaAnalysis_WorldTreeShort" xml:space="preserve">
+    <value>世界樹</value>
+  </data>
+  <data name="GameRole_Select" xml:space="preserve">
+    <value>切換遊戲角色</value>
+  </data>
+  <data name="GameRole_Hint" xml:space="preserve">
+    <value>綁定角色頁設定預設角色；各功能可獨立切換伺服器，互不影響。</value>
+  </data>
+  <data name="GameRole_Refresh" xml:space="preserve">
+    <value>重新整理綁定角色</value>
+  </data>
+  <data name="GameRole_Unavailable" xml:space="preserve">
+    <value>所選角色不在綁定清單中，請重新選擇角色或重新整理。</value>
+  </data>
+  <data name="GameRole_WidgetMismatch" xml:space="preserve">
+    <value>備用便箋 API 未確認所選角色，已停止顯示。請開啟該角色的便箋權限後重試。</value>
+  </data>
+  <data name="GameRole_SkyIsland" xml:space="preserve">
+    <value>天空島</value>
+  </data>
+  <data name="GameRole_WorldTree" xml:space="preserve">
+    <value>世界樹</value>
+  </data>
+  <data name="MiyousheQr_Title" xml:space="preserve">
+    <value>螢幕辨識掃碼</value>
+  </data>
+  <data name="MiyousheQr_Instructions" xml:space="preserve">
+    <value>「一般掃碼」僅讀取選取區域一次；「持續掃碼」反覆讀取選取區域內的新 QR Code。辨識後將使用目前米遊社帳號登入。Esc 或滑鼠右鍵取消框選。</value>
+  </data>
+  <data name="MiyousheQr_CurrentAccount" xml:space="preserve">
+    <value>目前米遊社帳號</value>
+  </data>
+  <data name="MiyousheQr_Target" xml:space="preserve">
+    <value>登入目標</value>
+  </data>
+  <data name="MiyousheQr_ConfirmHint" xml:space="preserve">
+    <value>確認後，顯示該 QR Code 的裝置將登入上方帳號。</value>
+  </data>
+  <data name="MiyousheQr_Capture" xml:space="preserve">
+    <value>一般掃碼</value>
+  </data>
+  <data name="MiyousheQr_Confirm" xml:space="preserve">
+    <value>確認登入</value>
+  </data>
+  <data name="MiyousheQr_SelectionHint" xml:space="preserve">
+    <value>拖曳滑鼠框選 QR Code · Esc 或滑鼠右鍵取消</value>
+  </data>
+  <data name="MiyousheQr_Genshin" xml:space="preserve">
+    <value>原神</value>
+  </data>
+  <data name="MiyousheQr_StarRail" xml:space="preserve">
+    <value>崩壞：星穹鐵道</value>
+  </data>
+  <data name="MiyousheQr_Zzz" xml:space="preserve">
+    <value>絕區零</value>
+  </data>
+  <data name="MiyousheQr_Honkai3" xml:space="preserve">
+    <value>崩壞3</value>
+  </data>
+  <data name="MiyousheQr_Passport" xml:space="preserve">
+    <value>米哈遊通行證</value>
+  </data>
+  <data name="MiyousheQr_NoAccount" xml:space="preserve">
+    <value>請先在啟動器中登入米遊社帳號。</value>
+  </data>
+  <data name="MiyousheQr_CnOnly" xml:space="preserve">
+    <value>請切換到米遊社國服帳號後掃碼。</value>
+  </data>
+  <data name="MiyousheQr_CredentialsMissing" xml:space="preserve">
+    <value>目前帳號缺少掃碼所需的憑證，請使用米遊社 App 重新掃碼登入啟動器。</value>
+  </data>
+  <data name="MiyousheQr_AccountChanged" xml:space="preserve">
+    <value>目前米遊社帳號已變更，請重新框選 QR Code。</value>
+  </data>
+  <data name="MiyousheQr_Expired" xml:space="preserve">
+    <value>QR Code 已過期，請在目標裝置上重新整理後重新框選。</value>
+  </data>
+  <data name="MiyousheQr_Unsupported" xml:space="preserve">
+    <value>這不是支援的米哈遊登入 QR Code。支援通行證及原神、星穹鐵道、絕區零、崩壞3國服的登入 QR Code。</value>
+  </data>
+  <data name="MiyousheQr_NotFound" xml:space="preserve">
+    <value>選取區域內未辨識到 QR Code，請完整框選 QR Code 並留出四周空白。</value>
+  </data>
+  <data name="MiyousheQr_Multiple" xml:space="preserve">
+    <value>辨識到多個 QR Code，請點擊選擇需要登入的一個。</value>
+  </data>
+  <data name="MiyousheQr_Cancelled" xml:space="preserve">
+    <value>已取消框選。</value>
+  </data>
+  <data name="MiyousheQr_Recognizing" xml:space="preserve">
+    <value>正在辨識 QR Code…</value>
+  </data>
+  <data name="MiyousheQr_Ready" xml:space="preserve">
+    <value>已辨識 QR Code，請核對帳號和登入目標後確認。</value>
+  </data>
+  <data name="MiyousheQr_Confirming" xml:space="preserve">
+    <value>正在確認登入…</value>
+  </data>
+  <data name="MiyousheQr_Success" xml:space="preserve">
+    <value>已確認登入，請查看目標裝置。</value>
+  </data>
+  <data name="MiyousheQr_ResultUnknown" xml:space="preserve">
+    <value>未能確定登入結果，請先查看目標裝置。若未登入，請重新整理 QR Code 後重新框選。</value>
+  </data>
+  <data name="MiyousheQr_CaptureFailed" xml:space="preserve">
+    <value>螢幕框選或 QR Code 讀取失敗，請重試。</value>
+  </data>
+  <data name="MiyousheQr_HttpError" xml:space="preserve">
+    <value>掃碼服務網路請求失敗，請重新整理 QR Code 後重試。</value>
+  </data>
+  <data name="MiyousheQr_ResponseError" xml:space="preserve">
+    <value>掃碼服務傳回了無法辨識的結果，請重新整理 QR Code 後重試。</value>
+  </data>
+  <data name="MiyousheQr_Rejected" xml:space="preserve">
+    <value>掃碼請求被拒絕，QR Code 可能已過期或憑證已失效。請重新整理 QR Code；若仍失敗請重新登入米遊社帳號。</value>
+  </data>
+  <data name="MiyousheQr_Continuous" xml:space="preserve">
+    <value>持續掃碼</value>
+  </data>
+  <data name="MiyousheQr_Stop" xml:space="preserve">
+    <value>停止掃描</value>
+  </data>
+  <data name="MiyousheQr_AutoConfirm" xml:space="preserve">
+    <value>自動確認登入</value>
+  </data>
+  <data name="MiyousheQr_AutoConfirmHint" xml:space="preserve">
+    <value>掃描前勾選後，辨識到支援的新 QR Code 會立即以目前米遊社帳號確認登入。</value>
+  </data>
+  <data name="MiyousheQr_Scanning" xml:space="preserve">
+    <value>正在等待區域內的新 QR Code，已確認 {0} 次。可點擊「停止掃描」結束。</value>
+  </data>
+  <data name="MiyousheQr_StopAfterLogin" xml:space="preserve">
+    <value>登入成功後停止掃描</value>
+  </data>
+  <data name="MiyousheQr_StopAfterLoginHint" xml:space="preserve">
+    <value>勾選後，登入成功會停止持續掃描並移除掃描範圍。取消勾選可繼續掃描後續 QR Code。</value>
+  </data>
+  <data name="MiyousheQr_Stopped" xml:space="preserve">
+    <value>已停止掃描。</value>
+  </data>
+  <data name="MiyousheQr_RegionUnavailable" xml:space="preserve">
+    <value>選取區域已無法使用，請重新框選 QR Code 區域。</value>
+  </data>
+  <data name="MiyousheQr_SessionLimit" xml:space="preserve">
+    <value>本次持續掃描已達到上限，請重新開始掃描。</value>
+  </data>
+  <data name="Checkin_Game_hkrpg_cn" xml:space="preserve">
+    <value>崩壞：星穹鐵道</value>
+  </data>
+  <data name="Checkin_Game_nap_cn" xml:space="preserve">
+    <value>絕區零</value>
+  </data>
+  <data name="Checkin_Game_bh3_cn" xml:space="preserve">
+    <value>崩壞3</value>
+  </data>
+  <data name="Checkin_Game_bh2_cn" xml:space="preserve">
+    <value>崩壞學園2</value>
+  </data>
+  <data name="Checkin_Game_nxx_cn" xml:space="preserve">
+    <value>未定事件簿</value>
+  </data>
+  <data name="Checkin_RequestTooFrequent" xml:space="preserve">
+    <value>請求過於頻繁，請稍後重試</value>
+  </data>
+  <data name="Plugin_ResinRewardDisable_Title" xml:space="preserve">
+    <value>關閉獎勵領取方式</value>
+  </data>
+  <data name="Plugin_ResinRewardDisable_Content" xml:space="preserve">
+    <value>使用{0}領取獎勵關閉就意味著{0}就不會出現在你的獎勵領取清單中了，你無法透過該方式領取獎勵。</value>
+  </data>
+  <data name="Plugin_ResinRewardDisable_Confirm" xml:space="preserve">
+    <value>仍要關閉</value>
+  </data>
+  <data name="Plugin_PreventDetectionPopupDisable_Title" xml:space="preserve">
+    <value>關閉功能警告</value>
+  </data>
+  <data name="Plugin_PreventDetectionPopupDisable_Content" xml:space="preserve">
+    <value>關閉「{0}」可能在部分特殊場景中會被踢出遊戲。</value>
+  </data>
+  <data name="Plugin_SettingDisableRestore_Title" xml:space="preserve">
+    <value>設定項目已自動復原</value>
+  </data>
+  <data name="Plugin_SettingDisableRestore_Content" xml:space="preserve">
+    <value>以下設定項目未經關閉警告確認，已自動復原為開啟狀態：
+{0}</value>
+  </data>
+  <data name="Gacha_Kpi_FourStarPulls" xml:space="preserve">
+    <value>四星出貨</value>
+  </data>
+  <data name="Common_Confirm" xml:space="preserve">
+    <value>確定</value>
+  </data>
+  <data name="Common_CopyFailed_Format" xml:space="preserve">
+    <value>複製失敗: {0}</value>
+  </data>
+  <data name="Common_Loading" xml:space="preserve">
+    <value>載入中...</value>
+  </data>
+  <data name="PluginSettings_DefaultPreset" xml:space="preserve">
+    <value>預設設定</value>
+  </data>
+  <data name="LaunchConfig_PostLaunch_None" xml:space="preserve">
+    <value>無</value>
+  </data>
+  <data name="Gacha_Pool_Weapon_FullName" xml:space="preserve">
+    <value>武器活動祈願</value>
+  </data>
+  <data name="AdditionalProgram_SelectFailed_Format" xml:space="preserve">
+    <value>選擇失敗: {0}</value>
+  </data>
+  <data name="Common_Disabled" xml:space="preserve">
+    <value>停用</value>
+  </data>
+  <data name="PluginStore_AccessKey" xml:space="preserve">
+    <value>存取金鑰</value>
+  </data>
+  <data name="Account_LoggedInNoRole" xml:space="preserve">
+    <value>帳戶已登入（未綁定角色）</value>
+  </data>
+  <data name="Account_CookieRefreshFailed" xml:space="preserve">
+    <value>Cookie 重新整理失敗</value>
+  </data>
+  <data name="PluginSettings_ConfigReadFailedTitle" xml:space="preserve">
+    <value>設定讀取失敗</value>
+  </data>
+  <data name="PluginSettings_FpsUnlockNotInstalled" xml:space="preserve">
+    <value>未安裝 FPS 解鎖</value>
+  </data>
+  <data name="Gacha_Kpi_MonthlyAvg_Format" xml:space="preserve">
+    <value>月均 {0} 抽</value>
+  </data>
+  <data name="Account_DefaultSignature" xml:space="preserve">
+    <value>這個人很懶，什麼都沒寫...</value>
+  </data>
+  <data name="Common_None" xml:space="preserve">
+    <value>暫無</value>
+  </data>
+  <data name="Gacha_NoRecordsFetched" xml:space="preserve">
+    <value>未取得任何記錄，記錄已備份。</value>
+  </data>
+  <data name="Gacha_Pool_Character2_FullName" xml:space="preserve">
+    <value>角色活動祈願-2</value>
+  </data>
+  <data name="Gacha_Pool_Novice" xml:space="preserve">
+    <value>新手祈願</value>
+  </data>
+  <data name="Help_InitFailed" xml:space="preserve">
+    <value>初始化失敗</value>
+  </data>
+  <data name="PluginStore_InstallPrivatePluginFailed_Format" xml:space="preserve">
+    <value>安裝私密外掛程式失敗: {0}</value>
+  </data>
+  <data name="Account_LoggedIn" xml:space="preserve">
+    <value>帳戶已登入</value>
+  </data>
+  <data name="PluginSettings_PresetNoHashHint" xml:space="preserve">
+    <value>該預設沒有記錄外掛程式 Hash，無法確認是否完全相符當前外掛程式版本</value>
+  </data>
+  <data name="Account_Server_Global" xml:space="preserve">
+    <value>國際服</value>
+  </data>
+  <data name="Account_LoginMiyoushe" xml:space="preserve">
+    <value>登入米遊社</value>
+  </data>
+  <data name="PluginSettings_ParsePresetFailedDetail_Format" xml:space="preserve">
+    <value>無法剖析預設檔案
+詳細資訊: {0}</value>
+  </data>
+  <data name="Common_JsonFile" xml:space="preserve">
+    <value>JSON 檔案</value>
+  </data>
+  <data name="Gacha_LocalDataLoaded" xml:space="preserve">
+    <value>已載入本機資料和圖片資源。</value>
+  </data>
+  <data name="Plugin_AddFailed_Format" xml:space="preserve">
+    <value>新增失敗: {0}</value>
+  </data>
+  <data name="Account_CookieCopySuccessDetail" xml:space="preserve">
+    <value>Cookie 已成功複製到剪貼簿</value>
+  </data>
+  <data name="Common_Waiting" xml:space="preserve">
+    <value>請稍候...</value>
+  </data>
+  <data name="PluginSettings_UnknownPropertyValue_Format" xml:space="preserve">
+    <value>當前未知屬性值 {0}</value>
+  </data>
+  <data name="Gacha_CaptureFailed" xml:space="preserve">
+    <value>取得連結失敗</value>
+  </data>
+  <data name="Common_DeleteFailed_Format" xml:space="preserve">
+    <value>刪除失敗: {0}</value>
+  </data>
+  <data name="PluginSettings_ConfigApplyFailedTitle" xml:space="preserve">
+    <value>設定套用失敗</value>
+  </data>
+  <data name="Common_SaveFailed_Format" xml:space="preserve">
+    <value>儲存失敗: {0}</value>
+  </data>
+  <data name="FilePicker_COMFailure" xml:space="preserve">
+    <value>檔案選擇器呼叫失敗，若以系統管理員權限執行請嘗試切換為普通使用者模式</value>
+  </data>
+  <data name="PluginSettings_DevPermissionRequired" xml:space="preserve">
+    <value>當前未具備開發者權限，無法使用此功能</value>
+  </data>
+  <data name="Plugin_AddPlugin_Format" xml:space="preserve">
+    <value>新增外掛程式: {0}</value>
+  </data>
+  <data name="Common_CopySuccess" xml:space="preserve">
+    <value>複製成功</value>
+  </data>
+  <data name="Common_Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Gacha_Pool_Standard" xml:space="preserve">
+    <value>常駐祈願</value>
+  </data>
+  <data name="Plugin_PluginFiles" xml:space="preserve">
+    <value>外掛程式檔案</value>
+  </data>
+  <data name="Gacha_NoHistoryFoundTryCapture" xml:space="preserve">
+    <value>未找到歷史記錄檔案，請嘗試抓取</value>
+  </data>
+  <data name="Common_UnknownSize" xml:space="preserve">
+    <value>未知大小</value>
+  </data>
+  <data name="PluginStore_EnterPrivateIdAndKey" xml:space="preserve">
+    <value>請輸入私密外掛程式 ID 和存取金鑰：</value>
+  </data>
+  <data name="Gacha_CaptureAppNotFound" xml:space="preserve">
+    <value>未找到 CaptureApp.exe</value>
+  </data>
+  <data name="Account_RefreshInfoFailed_Format" xml:space="preserve">
+    <value>帳戶資訊重新整理失敗: {0}</value>
+  </data>
+  <data name="Gacha_RoleNoRecords" xml:space="preserve">
+    <value>該角色暫無抽卡記錄</value>
+  </data>
+  <data name="Common_OperationFailed" xml:space="preserve">
+    <value>操作失敗</value>
+  </data>
+  <data name="Gacha_UrlObtainedAutoLoading" xml:space="preserve">
+    <value>已取得連結，正在自動開始載入...</value>
+  </data>
+  <data name="Common_Done" xml:space="preserve">
+    <value>完成！</value>
+  </data>
+  <data name="Account_LoginSuccess" xml:space="preserve">
+    <value>登入成功</value>
+  </data>
+  <data name="Common_Install" xml:space="preserve">
+    <value>安裝</value>
+  </data>
+  <data name="PluginSettings_StateSaveFailedTitle" xml:space="preserve">
+    <value>狀態儲存失敗</value>
+  </data>
+  <data name="PluginSettings_StateSaveFailedDetail_Format" xml:space="preserve">
+    <value>無法儲存啟用狀態記錄，缺少寫入權限
+詳細資訊: {0}</value>
+  </data>
+  <data name="PluginSettings_SwitchPresetWriteFailedDetail_Format" xml:space="preserve">
+    <value>切換預設時無法寫入設定檔案
+詳細資訊: {0}</value>
+  </data>
+  <data name="Gacha_Kpi_PerPullCost" xml:space="preserve">
+    <value>按每抽 160 原石</value>
+  </data>
+  <data name="Help_DocDownloadException_Format" xml:space="preserve">
+    <value>文件下載異常: {0}</value>
+  </data>
+  <data name="Gacha_Bucket_Pity" xml:space="preserve">
+    <value>保底區間</value>
+  </data>
+  <data name="Gacha_Kpi_DeepestPity" xml:space="preserve">
+    <value>當前最深墊數</value>
+  </data>
+  <data name="PluginStore_InstallingPrivatePlugin_Format" xml:space="preserve">
+    <value>安裝私密外掛程式: {0}</value>
+  </data>
+  <data name="Account_DataReadFailed" xml:space="preserve">
+    <value>帳戶資料讀取失敗</value>
+  </data>
+  <data name="Account_LoginCancelled" xml:space="preserve">
+    <value>登入已取消</value>
+  </data>
+  <data name="Gacha_Pool_Character_FullName" xml:space="preserve">
+    <value>角色活動祈願</value>
+  </data>
+  <data name="PluginStore_VersionTooLowMessage_Format" xml:space="preserve">
+    <value>外掛程式 "{0}" 需要啟動器版本 ≥ {1}，當前版本為 {2}
+
+請先更新啟動器後再安裝此外掛程式。</value>
+  </data>
+  <data name="Common_Error_Format" xml:space="preserve">
+    <value>錯誤: {0}</value>
+  </data>
+  <data name="Gacha_DeletedUidRecordsDetail_Format" xml:space="preserve">
+    <value>已刪除 UID: {0} 的抽卡記錄</value>
+  </data>
+  <data name="PluginSettings_UnknownPlugin" xml:space="preserve">
+    <value>未知外掛程式</value>
+  </data>
+  <data name="Gacha_Pool_Character" xml:space="preserve">
+    <value>角色活動</value>
+  </data>
+  <data name="Common_CopyFailed" xml:space="preserve">
+    <value>複製失敗</value>
+  </data>
+  <data name="Gacha_FetchingData" xml:space="preserve">
+    <value>正在取得資料...</value>
+  </data>
+  <data name="PluginSettings_ReadConfigFailedDetail_Format" xml:space="preserve">
+    <value>無法讀取設定檔案
+詳細資訊: {0}</value>
+  </data>
+  <data name="Gacha_ImportingProgress_Format" xml:space="preserve">
+    <value>正在匯入第 {0} 筆記錄...</value>
+  </data>
+  <data name="Common_UnknownError" xml:space="preserve">
+    <value>未知錯誤</value>
+  </data>
+  <data name="Common_OperationFailed_Format" xml:space="preserve">
+    <value>操作失敗: {0}</value>
+  </data>
+  <data name="Gacha_FourStarPull" xml:space="preserve">
+    <value>四星出貨</value>
+  </data>
+  <data name="Gacha_Kpi_AllPoolFiveStar" xml:space="preserve">
+    <value>全部卡池五星</value>
+  </data>
+  <data name="PluginSettings_ImportFailedTitle" xml:space="preserve">
+    <value>匯入失敗</value>
+  </data>
+  <data name="Plugin_StateChanged_Format" xml:space="preserve">
+    <value>已{0}: {1}</value>
+  </data>
+  <data name="Gacha_Items_Format" xml:space="preserve">
+    <value>{0} 個</value>
+  </data>
+  <data name="Help_NoDocumentSelected" xml:space="preserve">
+    <value>未選擇文件</value>
+  </data>
+  <data name="Gacha_InvalidUrlFormat" xml:space="preserve">
+    <value>連結格式不正確，無法擷取 API 位址</value>
+  </data>
+  <data name="AutoClicker_AdminRequiredMessage" xml:space="preserve">
+    <value>使用全域連點器需要系統管理員權限以註冊熱鍵和傳送按鍵事件。請以系統管理員身分重新執行程式。</value>
+  </data>
+  <data name="FilePicker_Filter_ImageOrVideo" xml:space="preserve">
+    <value>圖片或影片</value>
+  </data>
+  <data name="Account_LoadingUserInfo" xml:space="preserve">
+    <value>正在載入使用者資訊...</value>
+  </data>
+  <data name="PluginSettings_FpsUnlockEnabled" xml:space="preserve">
+    <value>已啟用，FPS解鎖功能生效</value>
+  </data>
+  <data name="Gacha_ExportSuccess_Format" xml:space="preserve">
+    <value>匯出成功，檔案已儲存至：{0}</value>
+  </data>
+  <data name="Gacha_Pool_Chronicled" xml:space="preserve">
+    <value>集錄祈願</value>
+  </data>
+  <data name="PluginSettings_StateSwitchFailedTitle" xml:space="preserve">
+    <value>狀態切換失敗</value>
+  </data>
+  <data name="PluginSettings_ApplyFailedDetail_Format" xml:space="preserve">
+    <value>無法套用當前修改
+詳細資訊: {0}</value>
+  </data>
+  <data name="PluginSettings_EnsurePluginDirConfigHint" xml:space="preserve">
+    <value>請確保Plugins目錄下存在對應的資料夾及config.ini檔案</value>
+  </data>
+  <data name="Gacha_Bucket_Lucky" xml:space="preserve">
+    <value>歐氣區間</value>
+  </data>
+  <data name="Blank_DefaultAccountName_Format" xml:space="preserve">
+    <value>帳戶_{0}_{1}</value>
+  </data>
+  <data name="PluginStore_ForceExecuteNotRecommended" xml:space="preserve">
+    <value>強制執行（不推薦）</value>
+  </data>
+  <data name="Gacha_CapturingReadingData" xml:space="preserve">
+    <value>抓取程式正在讀取資料...</value>
+  </data>
+  <data name="Account_MaxAccounts_Format" xml:space="preserve">
+    <value>最多只能新增 {0} 個帳戶</value>
+  </data>
+  <data name="Genshin_DiaryFailed_Format" xml:space="preserve">
+    <value>請求失敗（{0}）：{1}</value>
+  </data>
+  <data name="PluginSettings_AuthFailedTitle" xml:space="preserve">
+    <value>權限驗證失敗</value>
+  </data>
+  <data name="Blank_CurrentLoggedInAccount" xml:space="preserve">
+    <value>當前登入帳戶</value>
+  </data>
+  <data name="PluginStore_CaptchaTitle" xml:space="preserve">
+    <value>人機驗證</value>
+  </data>
+  <data name="Gacha_Pool_Novice_FullName" xml:space="preserve">
+    <value>新手祈願</value>
+  </data>
+  <data name="Account_OpeningLoginWindow" xml:space="preserve">
+    <value>正在開啟登入視窗...</value>
+  </data>
+  <data name="Gacha_Kpi_PrimogemsEstimate_Format" xml:space="preserve">
+    <value>約 {0:N0} 原石</value>
+  </data>
+  <data name="Gacha_UnknownFourStar" xml:space="preserve">
+    <value>未知四星</value>
+  </data>
+  <data name="Main_GenshinCheckinDone" xml:space="preserve">
+    <value>原神日常簽到已完成</value>
+  </data>
+  <data name="PluginStore_LuaTestFailed_Format" xml:space="preserve">
+    <value>Lua 指令碼測試失敗: {0}</value>
+  </data>
+  <data name="Main_LiveWallpaper" xml:space="preserve">
+    <value>動態桌布</value>
+  </data>
+  <data name="Gacha_NoDateRecords" xml:space="preserve">
+    <value>暫無時間記錄</value>
+  </data>
+  <data name="Gacha_Times_Format" xml:space="preserve">
+    <value>{0} 次</value>
+  </data>
+  <data name="Account_AddAccount" xml:space="preserve">
+    <value>新增帳戶</value>
+  </data>
+  <data name="Gacha_NoRecordsInFile" xml:space="preserve">
+    <value>檔案中未找到抽卡記錄</value>
+  </data>
+  <data name="PluginSettings_PresetDeleteFailedDetail_Format" xml:space="preserve">
+    <value>無法刪除指定的預設檔案，檔案可能被占用或沒有權限
+詳細資訊: {0}</value>
+  </data>
+  <data name="Gacha_Kpi_FiveStarPulls" xml:space="preserve">
+    <value>五星出貨</value>
+  </data>
+  <data name="PluginStore_LogWriteFailed_Format" xml:space="preserve">
+    <value>記錄寫入失敗: {0}</value>
+  </data>
+  <data name="PluginStore_VersionTooLowTitle" xml:space="preserve">
+    <value>版本過低</value>
+  </data>
+  <data name="AutoClicker_MissingAdminError" xml:space="preserve">
+    <value>錯誤: 缺少系統管理員權限，無法啟動連點器</value>
+  </data>
+  <data name="Common_Notice" xml:space="preserve">
+    <value>提示</value>
+  </data>
+  <data name="PluginSettings_NoDescription" xml:space="preserve">
+    <value>無描述</value>
+  </data>
+  <data name="LaunchConfig_Monitor_Default" xml:space="preserve">
+    <value>預設 (未指定)</value>
+  </data>
+  <data name="PluginStore_LuaSecurityFailed_Format" xml:space="preserve">
+    <value>Lua 安全檢查未通過: {0}。</value>
+  </data>
+  <data name="PluginSettings_FuFuPluginNotInstalled" xml:space="preserve">
+    <value>未安裝 FuFuPlugin</value>
+  </data>
+  <data name="Gacha_Bucket_NearSoft" xml:space="preserve">
+    <value>接近軟保底</value>
+  </data>
+  <data name="Gacha_Kpi_ActiveMonths" xml:space="preserve">
+    <value>活躍月份</value>
+  </data>
+  <data name="PluginSettings_CurrentPresetDetail_Format" xml:space="preserve">
+    <value>當前預設: {0}</value>
+  </data>
+  <data name="Account_LoginError_Format" xml:space="preserve">
+    <value>登入出錯: {0}</value>
+  </data>
+  <data name="AutoClicker_PleaseSetStopKey" xml:space="preserve">
+    <value>請設定停止快速鍵</value>
+  </data>
+  <data name="PluginStore_UnexpectedError_Format" xml:space="preserve">
+    <value>未預期的錯誤: {0}</value>
+  </data>
+  <data name="Account_RefreshingCookie" xml:space="preserve">
+    <value>正在重新整理 Cookie...</value>
+  </data>
+  <data name="Common_LoadFailed_Format" xml:space="preserve">
+    <value>載入失敗: {0}</value>
+  </data>
+  <data name="LaunchConfig_PostLaunch_MinimizeToTray" xml:space="preserve">
+    <value>最小化至匣</value>
+  </data>
+  <data name="Gacha_Pool_Weapon" xml:space="preserve">
+    <value>武器活動</value>
+  </data>
+  <data name="PluginSettings_PresetMismatchResetDefault" xml:space="preserve">
+    <value>當前預設與外掛程式版本不相符，已自動重設為預設設定</value>
+  </data>
+  <data name="Gacha_StartCapture" xml:space="preserve">
+    <value>開始抓取</value>
+  </data>
+  <data name="PluginStore_PrivatePluginTitle" xml:space="preserve">
+    <value>私密外掛程式</value>
+  </data>
+  <data name="Account_NoAccount" xml:space="preserve">
+    <value>沒有帳戶</value>
+  </data>
+  <data name="Gacha_UnsupportedUigfVersion_Format" xml:space="preserve">
+    <value>不支援的 UIGF 版本：{0}</value>
+  </data>
+  <data name="Gacha_Pulls_Format" xml:space="preserve">
+    <value>{0} 抽</value>
+  </data>
+  <data name="AdditionalProgram_FileNotFoundOrInaccessible" xml:space="preserve">
+    <value>檔案不存在或無法存取</value>
+  </data>
+  <data name="Account_DeleteFailed_Format" xml:space="preserve">
+    <value>刪除失敗: {0}</value>
+  </data>
+  <data name="PluginStore_ScriptTimeout" xml:space="preserve">
+    <value>指令碼執行逾時（超過 5 秒）</value>
+  </data>
+  <data name="AdditionalProgram_ApplyFailed_Format" xml:space="preserve">
+    <value>套用失敗: {0}</value>
+  </data>
+  <data name="Plugin_OperationFailedFileExists" xml:space="preserve">
+    <value>操作失敗：檔案已存在</value>
+  </data>
+  <data name="Gacha_SwitchedToUid_Format" xml:space="preserve">
+    <value>切換至 UID: {0}</value>
+  </data>
+  <data name="AutoClicker_SecurityWarningMessage" xml:space="preserve">
+    <value>開啟全域連點器將安裝全域鍵盤和滑鼠攔截勾點，並可能被部分安全軟體攔截。是否確認開啟？</value>
+  </data>
+  <data name="Main_WallpaperSwitch" xml:space="preserve">
+    <value>桌布切換</value>
+  </data>
+  <data name="Plugin_UnrecognizedFile" xml:space="preserve">
+    <value>無法識別的檔案</value>
+  </data>
+  <data name="Plugin_Deleted_Format" xml:space="preserve">
+    <value>已刪除: {0}</value>
+  </data>
+  <data name="Account_CookieRefreshSuccess" xml:space="preserve">
+    <value>Cookie 重新整理成功</value>
+  </data>
+  <data name="PluginSettings_PresetMatchWellHint" xml:space="preserve">
+    <value>該預設與當前外掛程式相符良好</value>
+  </data>
+  <data name="Gacha_SelectRolePrompt" xml:space="preserve">
+    <value>請在角色下拉式選單中選擇遊戲角色。</value>
+  </data>
+  <data name="Plugin_AddFailedAlreadyExists" xml:space="preserve">
+    <value>新增失敗：目標外掛程式已存在</value>
+  </data>
+  <data name="Common_Enabled" xml:space="preserve">
+    <value>啟用</value>
+  </data>
+  <data name="Account_AddAccountFailed_Format" xml:space="preserve">
+    <value>新增帳戶失敗: {0}</value>
+  </data>
+  <data name="Gacha_Pool_Chronicled_FullName" xml:space="preserve">
+    <value>集錄祈願</value>
+  </data>
+  <data name="Common_ExecutableFiles" xml:space="preserve">
+    <value>可執行檔案</value>
+  </data>
+  <data name="Gacha_NoFiveStarPity" xml:space="preserve">
+    <value>暫無五星墊數</value>
+  </data>
+  <data name="Gacha_ExportSuccessDetail_Format" xml:space="preserve">
+    <value>已成功匯出 {0} 筆記錄到 {1} ({2})</value>
+  </data>
+  <data name="Gacha_ImportFailed_Format" xml:space="preserve">
+    <value>匯入失敗: [{0}] {1}</value>
+  </data>
+  <data name="Genshin_RoleMismatch" xml:space="preserve">
+    <value>請求返回的角色與當前選取的不一致，停止顯示。</value>
+  </data>
+  <data name="Main_GenshinCheckinTitle" xml:space="preserve">
+    <value>原神簽到</value>
+  </data>
+  <data name="PluginSettings_PresetSwitchedTitle" xml:space="preserve">
+    <value>預設已切換</value>
+  </data>
+  <data name="PluginSettings_PartialEnabled" xml:space="preserve">
+    <value>已啟用，部分功能生效</value>
+  </data>
+  <data name="Gacha_ReadingUigf" xml:space="preserve">
+    <value>正在讀取 UIGF 檔案...</value>
+  </data>
+  <data name="Common_NotFound" xml:space="preserve">
+    <value>未找到</value>
+  </data>
+  <data name="Gacha_CurrentDeepest_Format" xml:space="preserve">
+    <value>當前最深：{0}</value>
+  </data>
+  <data name="Account_CookieCopied" xml:space="preserve">
+    <value>Cookie 已複製到剪貼簿</value>
+  </data>
+  <data name="Account_LoggedInTo_Format" xml:space="preserve">
+    <value>已登入至 {0}</value>
+  </data>
+  <data name="Gacha_AllRarityRecords" xml:space="preserve">
+    <value>1-5星全部記錄</value>
+  </data>
+  <data name="Blank_CannotReadRegistry" xml:space="preserve">
+    <value>無法讀取登錄檔</value>
+  </data>
+  <data name="PluginSettings_ConfigApplyFailedDetail_Format" xml:space="preserve">
+    <value>無法將預設寫入設定檔案，缺少權限
+詳細資訊: {0}</value>
+  </data>
+  <data name="Blank_PermissionOrOccupied_GamePath" xml:space="preserve">
+    <value>權限不足或已被其他程式占用，請以普通使用者身分重新選擇遊戲路徑</value>
+  </data>
+  <data name="PluginSettings_SaveFailedTitle" xml:space="preserve">
+    <value>設定儲存失敗</value>
+  </data>
+  <data name="Account_OpeningFreezePage" xml:space="preserve">
+    <value>正在開啟帳號凍結頁面...</value>
+  </data>
+  <data name="AutoClicker_StoppedByHotkey" xml:space="preserve">
+    <value>已透過停止快速鍵關閉</value>
+  </data>
+  <data name="Common_DeleteSuccess" xml:space="preserve">
+    <value>刪除成功</value>
+  </data>
+  <data name="Blank_CurrentAccount" xml:space="preserve">
+    <value>當前帳戶</value>
+  </data>
+  <data name="AdditionalProgram_PathInvalid" xml:space="preserve">
+    <value>路徑無效</value>
+  </data>
+  <data name="Gacha_Rarity_3Star" xml:space="preserve">
+    <value>三星</value>
+  </data>
+  <data name="Gacha_Kpi_TotalPulls" xml:space="preserve">
+    <value>總抽數</value>
+  </data>
+  <data name="Account_NoValidCookie" xml:space="preserve">
+    <value>未找到有效的 Cookie</value>
+  </data>
+  <data name="Gacha_ImportDone_Format" xml:space="preserve">
+    <value>匯入完成，共 {0} 筆記錄，正在載入圖片資源...</value>
+  </data>
+  <data name="Account_NoLoginInfo" xml:space="preserve">
+    <value>未找到登入資訊</value>
+  </data>
+  <data name="Diagnostics_LaunchGameSuggestion" xml:space="preserve">
+    <value>先啟動一次遊戲後再試</value>
+  </data>
+  <data name="Gacha_FetchingMetadata" xml:space="preserve">
+    <value>正在取得物品元資料與卡池...</value>
+  </data>
+  <data name="LaunchConfig_Monitor_Format" xml:space="preserve">
+    <value>顯示器 {0}{1} ({2}x{3})</value>
+  </data>
+  <data name="AutoClicker_StopBeforeStart" xml:space="preserve">
+    <value>請先停止連點器後再開啟</value>
+  </data>
+  <data name="Gacha_CapturingOpenRecordInGame" xml:space="preserve">
+    <value>正在抓取... 請在遊戲中開啟歷史記錄頁面</value>
+  </data>
+  <data name="Gacha_Kpi_WorstFiveStar" xml:space="preserve">
+    <value>最非五星</value>
+  </data>
+  <data name="AdditionalProgram_InvalidPathCheckExe" xml:space="preserve">
+    <value>無效的路徑，請檢查檔案是否存在且為 .exe 格式</value>
+  </data>
+  <data name="Plugin_RefreshList" xml:space="preserve">
+    <value>重新整理清單</value>
+  </data>
+  <data name="AdditionalProgram_PathEmpty" xml:space="preserve">
+    <value>路徑為空</value>
+  </data>
+  <data name="Main_InitViewFailed_Format" xml:space="preserve">
+    <value>無法初始化檢視: {0}</value>
+  </data>
+  <data name="Blank_SelectPathFailed_Format" xml:space="preserve">
+    <value>選擇路徑失敗: {0}</value>
+  </data>
+  <data name="PluginSettings_PresetSaveFailedDetail_Format" xml:space="preserve">
+    <value>無法儲存預設檔案，缺少寫入權限
+詳細資訊: {0}</value>
+  </data>
+  <data name="Account_SwitchSuccess" xml:space="preserve">
+    <value>切換帳戶登入成功</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Gacha_ExportFailed_Format" xml:space="preserve">
+    <value>匯出失敗: {0}</value>
+  </data>
+  <data name="Gacha_StopCapture" xml:space="preserve">
+    <value>停止抓取</value>
+  </data>
+  <data name="Gacha_ReadHistoryFailed_Format" xml:space="preserve">
+    <value>讀取歷史記錄失敗: {0}</value>
+  </data>
+  <data name="PluginSettings_ModifyExtensionFailedDetail_Format" xml:space="preserve">
+    <value>無法修改外掛程式檔案副檔名
+詳細資訊: {0}</value>
+  </data>
+  <data name="AdditionalProgram_PermissionOrOccupied" xml:space="preserve">
+    <value>權限不足或已被其他程式占用，請以普通使用者身分重新選擇檔案</value>
+  </data>
+  <data name="PluginSettings_ConfigUpdateFailedTitle" xml:space="preserve">
+    <value>設定更新失敗</value>
+  </data>
+  <data name="Common_DeleteFailed" xml:space="preserve">
+    <value>刪除失敗</value>
+  </data>
+  <data name="Help_FetchDocHttpError_Format" xml:space="preserve">
+    <value>無法取得文件 (HTTP {0})</value>
+  </data>
+  <data name="AdditionalProgram_PathApplied" xml:space="preserve">
+    <value>路徑已套用</value>
+  </data>
+  <data name="PluginStore_PrivatePluginKeyPrompt_Format" xml:space="preserve">
+    <value>外掛程式 "{0}"（ID: {1}）為私密外掛程式，請輸入存取金鑰以繼續安裝：</value>
+  </data>
+  <data name="Help_LoadTreeFailed_Format" xml:space="preserve">
+    <value>無法載入目錄樹: {0}</value>
+  </data>
+  <data name="Common_OpenFailed_Format" xml:space="preserve">
+    <value>開啟失敗: {0}</value>
+  </data>
+  <data name="PluginStore_LuaTestSuccess" xml:space="preserve">
+    <value>Lua 指令碼測試成功</value>
+  </data>
+  <data name="Plugin_SwitchStateFailed_Format" xml:space="preserve">
+    <value>切換狀態失敗: {0}</value>
+  </data>
+  <data name="Gacha_NoDataToExport" xml:space="preserve">
+    <value>沒有可匯出的資料</value>
+  </data>
+  <data name="Account_OpeningDailyNote" xml:space="preserve">
+    <value>正在開啟原神便箋...</value>
+  </data>
+  <data name="Gacha_HistoryLoadedAutoFetching" xml:space="preserve">
+    <value>已載入歷史連結，準備自動抓取...</value>
+  </data>
+  <data name="FilePicker_Filter_Audio" xml:space="preserve">
+    <value>音訊檔案</value>
+  </data>
+  <data name="Common_OperationSuccess" xml:space="preserve">
+    <value>操作成功</value>
+  </data>
+  <data name="PluginSettings_PresetSaveFailedTitle" xml:space="preserve">
+    <value>預設儲存失敗</value>
+  </data>
+  <data name="Gacha_DeletedUidRecords_Format" xml:space="preserve">
+    <value>已刪除 UID: {0} 的記錄</value>
+  </data>
+  <data name="Gacha_FetchingPoolMetadata" xml:space="preserve">
+    <value>正在取得卡池元資料...</value>
+  </data>
+  <data name="PluginStore_LuaExecutionError_Format" xml:space="preserve">
+    <value>Lua 執行出錯: {0}</value>
+  </data>
+  <data name="PluginSettings_PresetDeleteFailedTitle" xml:space="preserve">
+    <value>預設刪除失敗</value>
+  </data>
+  <data name="Account_PleaseLogin" xml:space="preserve">
+    <value>請先登入</value>
+  </data>
+  <data name="Gacha_UnrecognizedUigfVersion" xml:space="preserve">
+    <value>無法識別此 UIGF 版本，請確認檔案格式正確</value>
+  </data>
+  <data name="PluginStore_VerifyingPrivatePlugin" xml:space="preserve">
+    <value>正在驗證私密外掛程式...</value>
+  </data>
+  <data name="Gacha_NoFiveStarRecords" xml:space="preserve">
+    <value>暫無五星記錄</value>
+  </data>
+  <data name="Common_GotIt" xml:space="preserve">
+    <value>我知道了</value>
+  </data>
+  <data name="Gacha_NoAccountSelected" xml:space="preserve">
+    <value>當前未選擇任何帳戶</value>
+  </data>
+  <data name="Gacha_Pool_Standard_FullName" xml:space="preserve">
+    <value>常駐祈願</value>
+  </data>
+  <data name="PluginStore_InstallPrivatePluginTitle" xml:space="preserve">
+    <value>安裝私密外掛程式</value>
+  </data>
+  <data name="Gacha_Rarity_5Star" xml:space="preserve">
+    <value>五星</value>
+  </data>
+  <data name="Common_Opened" xml:space="preserve">
+    <value>已開啟</value>
+  </data>
+  <data name="Account_ReLogin" xml:space="preserve">
+    <value>重新登入</value>
+  </data>
+  <data name="AdditionalProgram_ExeNotFoundOrInvalid" xml:space="preserve">
+    <value>檔案不存在或不是有效的 .exe 檔案</value>
+  </data>
+  <data name="Account_OpeningSecurityCenter" xml:space="preserve">
+    <value>正在開啟帳號安全中心...</value>
+  </data>
+  <data name="Common_DetailInfo_Format" xml:space="preserve">
+    <value>詳細資訊: {0}</value>
+  </data>
+  <data name="Gacha_CaptureStoppedByUser" xml:space="preserve">
+    <value>抓取已被手動停止</value>
+  </data>
+  <data name="PluginStore_CaptchaDone" xml:space="preserve">
+    <value>完成驗證</value>
+  </data>
+  <data name="PluginSettings_PresetHashMismatchHint" xml:space="preserve">
+    <value>該預設記錄的外掛程式 Hash 與當前外掛程式 Hash 不一致，可能來自舊版本或不同版本的外掛程式</value>
+  </data>
+  <data name="Gacha_Kpi_FiveStarAvg" xml:space="preserve">
+    <value>五星均抽</value>
+  </data>
+  <data name="Main_GameTerminateFailed" xml:space="preserve">
+    <value>終止失敗</value>
+  </data>
+  <data name="Gacha_InvalidUrl" xml:space="preserve">
+    <value>無效的抽卡連結</value>
+  </data>
+  <data name="Gacha_AccountNoRecords" xml:space="preserve">
+    <value>該帳戶無抽卡記錄</value>
+  </data>
+  <data name="Main_LiveWallpaperNotSupported" xml:space="preserve">
+    <value>預覽格式版本不支援動態桌布。</value>
+  </data>
+  <data name="AutoClicker_ConfirmEnable" xml:space="preserve">
+    <value>確認開啟</value>
+  </data>
+  <data name="Common_Ready" xml:space="preserve">
+    <value>準備就緒</value>
+  </data>
+  <data name="Gacha_Kpi_PrimogemsCost" xml:space="preserve">
+    <value>原石估算</value>
+  </data>
+  <data name="PluginSettings_RefreshingView" xml:space="preserve">
+    <value>檢視重新整理中...</value>
+  </data>
+  <data name="PluginSettings_UnknownDeveloper" xml:space="preserve">
+    <value>未知開發者</value>
+  </data>
+  <data name="Gacha_ExportingUigf" xml:space="preserve">
+    <value>正在匯出 UIGF 檔案...</value>
+  </data>
+  <data name="FilePicker_CannotOpen" xml:space="preserve">
+    <value>無法開啟檔案選擇器</value>
+  </data>
+  <data name="Account_Server_CN" xml:space="preserve">
+    <value>國服</value>
+  </data>
+  <data name="Account_LogoutFailed_Format" xml:space="preserve">
+    <value>登出失敗: {0}</value>
+  </data>
+  <data name="Gacha_FetchingType_Format" xml:space="preserve">
+    <value>正在取得{0}...</value>
+  </data>
+  <data name="Gacha_Rarity_4Star" xml:space="preserve">
+    <value>四星</value>
+  </data>
+  <data name="Gacha_Bucket_Middle" xml:space="preserve">
+    <value>中段出貨</value>
+  </data>
+  <data name="Gacha_Kpi_BestFiveStar" xml:space="preserve">
+    <value>最歐五星</value>
+  </data>
+  <data name="Help_SelectTopicHint" xml:space="preserve">
+    <value>從目錄選擇一個項目以檢視詳細內容</value>
+  </data>
+  <data name="PluginStore_SecurityViolation_Format" xml:space="preserve">
+    <value>安全原則違規: {0}</value>
+  </data>
+  <data name="PluginStore_PluginId" xml:space="preserve">
+    <value>外掛程式ID</value>
+  </data>
+  <data name="LaunchConfig_PostLaunch_Exit" xml:space="preserve">
+    <value>關閉啟動器</value>
+  </data>
+  <data name="Gacha_UnknownFiveStar" xml:space="preserve">
+    <value>未知五星</value>
+  </data>
+  <data name="AutoClicker_AdminRequiredTitle" xml:space="preserve">
+    <value>需要系統管理員權限</value>
+  </data>
+  <data name="PluginSettings_PresetNoPluginHashHint" xml:space="preserve">
+    <value>當前外掛程式檔案不存在或無法計算 Hash，無法確認該預設是否完全相符當前版本</value>
+  </data>
+  <data name="Gacha_IncompleteRecordsInFile" xml:space="preserve">
+    <value>檔案中存在不完整的記錄，缺少 id/item_id/time/gacha_type，請檢查檔案格式</value>
+  </data>
+  <data name="Gacha_StopFailed_Format" xml:space="preserve">
+    <value>停止失敗: {0}</value>
+  </data>
+  <data name="Gacha_Kpi_FiveStarCharAvg" xml:space="preserve">
+    <value>五星角色均耗</value>
+  </data>
+  <data name="Plugin_LoadDoneCount_Format" xml:space="preserve">
+    <value>載入完成，共 {0} 個外掛程式</value>
+  </data>
+  <data name="Account_CookieRefreshFailed_Format" xml:space="preserve">
+    <value>Cookie 重新整理失敗: {0}</value>
+  </data>
+  <data name="Gacha_NoValidRecordsInFile" xml:space="preserve">
+    <value>檔案中未找到有效的抽卡記錄</value>
+  </data>
+  <data name="Gacha_Bucket_Anomaly" xml:space="preserve">
+    <value>異常記錄</value>
+  </data>
+  <data name="Common_Initializing" xml:space="preserve">
+    <value>正在初始化...</value>
+  </data>
+  <data name="Account_User_Format" xml:space="preserve">
+    <value>使用者 {0}</value>
+  </data>
+  <data name="Gacha_AuthCode1016" xml:space="preserve">
+    <value>米遊社未授權此帳號獲取所選遊戲角色的祈願記錄（返回碼 1016）。請檢查綁定關係，或使用「從遊戲獲取」。</value>
+  </data>
+  <data name="Gacha_NoBoundRoleFound" xml:space="preserve">
+    <value>未找到可用於祈願獲取的原神綁定角色。請登入綁定了目標角色的米遊社帳號，或使用「從遊戲獲取」。</value>
+  </data>
+  <data name="Gacha_NoNewRecordsKeptExisting_Format" xml:space="preserve">
+    <value>UID {0} 未取得新記錄，已保留現有資料。</value>
+  </data>
+  <data name="Gacha_LocalHistoryLoaded" xml:space="preserve">
+    <value>已載入本機歷史記錄</value>
+  </data>
+  <data name="Gacha_ImportCancelledExistingUnchanged" xml:space="preserve">
+    <value>已取消匯入，現有資料未更改。</value>
+  </data>
+  <data name="Gacha_FetchDoneCheckingImages_Format" xml:space="preserve">
+    <value>取得完成，UID {0}，共 {1} 筆記錄，正在檢查圖片資源...</value>
+  </data>
+  <data name="Gacha_AuthCode1002" xml:space="preserve">
+    <value>米遊社未接受所選角色的認證參數（返回碼 1002）。可使用「從遊戲獲取」讀取遊戲產生的連結。</value>
+  </data>
+  <data name="Gacha_NoRecordsKeptExisting" xml:space="preserve">
+    <value>未取得祈願記錄，已保留現有資料。請確認遊戲內祈願歷史中有可查詢的記錄。</value>
+  </data>
+  <data name="Gacha_ReadConfigFailed_Format" xml:space="preserve">
+    <value>讀取設定失敗: {0}</value>
+  </data>
+  <data name="Gacha_FetchPoolRecordsProgress_Format" xml:space="preserve">
+    <value>正在取得{0}記錄... (已取得 {1} 筆)</value>
+  </data>
+  <data name="Gacha_PleaseEnterValidUrl" xml:space="preserve">
+    <value>請輸入有效的抽卡連結</value>
+  </data>
+  <data name="Gacha_GenAuthKeyFull" xml:space="preserve">
+    <value>正在產生認證金鑰（全量更新）...</value>
+  </data>
+  <data name="Gacha_MultiAccountMismatchError" xml:space="preserve">
+    <value>不同卡池返回了不同帳號的資料，已停止匯入。</value>
+  </data>
+  <data name="Gacha_WaitingForData" xml:space="preserve">
+    <value>等待取得資料...</value>
+  </data>
+  <data name="Diagnostics_InitServiceFailed" xml:space="preserve">
+    <value>初始化診斷服務失敗</value>
+  </data>
+  <data name="Account_OpeningGenshinData" xml:space="preserve">
+    <value>正在開啟原神資料視窗...</value>
+  </data>
+  <data name="Gacha_AddNewUser" xml:space="preserve">
+    <value>＋ 新增使用者</value>
+  </data>
+  <data name="Common_Unnamed" xml:space="preserve">
+    <value>未命名</value>
+  </data>
+  <data name="Gacha_PoolCountNextPool_Format" xml:space="preserve">
+    <value>{0} {1} 筆，正在取得{2}記錄...</value>
+  </data>
+  <data name="Gacha_RefreshingMetadata" xml:space="preserve">
+    <value>正在重新整理角色、武器與卡池元資料...</value>
+  </data>
+  <data name="Gacha_InvalidClipboardContent" xml:space="preserve">
+    <value>剪貼簿內容無效</value>
+  </data>
+  <data name="Gacha_RoleUidMismatchError" xml:space="preserve">
+    <value>返回記錄的 UID 與所選遊戲角色不一致，已停止匯入。</value>
+  </data>
+  <data name="Gacha_AuthCheckLoginSuffix" xml:space="preserve">
+    <value> 請檢查米遊社登入狀態，或使用「從遊戲獲取」。</value>
+  </data>
+  <data name="Account_LoadAccountFailed_Format" xml:space="preserve">
+    <value>載入帳戶資訊失敗: {0}</value>
+  </data>
+  <data name="Common_ExportSuccess" xml:space="preserve">
+    <value>匯出成功</value>
+  </data>
+  <data name="Gacha_AnalysisCompleted" xml:space="preserve">
+    <value>分析完成！</value>
+  </data>
+  <data name="Gacha_GenAuthKeyIncremental" xml:space="preserve">
+    <value>正在產生認證金鑰（增量更新）...</value>
+  </data>
+  <data name="Gacha_SelectRoleInSwitch" xml:space="preserve">
+    <value>請先在角色切換開關中選擇遊戲角色。</value>
+  </data>
+  <data name="Gacha_ReadClipboardFailed" xml:space="preserve">
+    <value>讀取剪貼簿失敗</value>
+  </data>
+  <data name="Common_ExportFailed" xml:space="preserve">
+    <value>匯出失敗</value>
+  </data>
+  <data name="Gacha_NoAccountBoundToUid_Format" xml:space="preserve">
+    <value>未找到綁定 UID {0} 的米遊社帳號。請確認目標角色已綁定到已登入的米遊社帳號，或使用「從遊戲獲取」。</value>
+  </data>
+  <data name="Gacha_RoleSwitchedDiscardOld" xml:space="preserve">
+    <value>角色已切換，已丟棄舊角色的取得結果。</value>
+  </data>
+  <data name="Gacha_StartCaptureApp" xml:space="preserve">
+    <value>啟動抓包工具</value>
+  </data>
+  <data name="Plugin_RenameFailedExists" xml:space="preserve">
+    <value>重新命名失敗：資料夾名稱已存在</value>
+  </data>
+  <data name="PluginStore_DownloadVerification" xml:space="preserve">
+    <value>下載驗證</value>
+  </data>
+  <data name="Plugin_RenameFailed_Format" xml:space="preserve">
+    <value>重新命名失敗: {0}</value>
+  </data>
+  <data name="Plugin_ListSorted" xml:space="preserve">
+    <value>清單已排序</value>
+  </data>
+  <data name="Plugin_RenameSuccess" xml:space="preserve">
+    <value>重新命名成功</value>
+  </data>
+  <data name="Main_CheckinStateLoading" xml:space="preserve">
+    <value>遊戲簽到狀態載入中</value>
+  </data>
+  <data name="Main_PresetSwitchFailed" xml:space="preserve">
+    <value>預設切換失敗</value>
+  </data>
+  <data name="Other_OpenBrowserFailed_Format" xml:space="preserve">
+    <value>開啟瀏覽器失敗: {0}</value>
+  </data>
+  <data name="AutoClicker_SetStopKeyBeforeMouse" xml:space="preserve">
+    <value>請先設定鍵盤停止快速鍵，再開啟滑鼠連點</value>
+  </data>
+  <data name="AutoClicker_MouseRequiresStopKey" xml:space="preserve">
+    <value>滑鼠連點必須先設定鍵盤停止快速鍵</value>
+  </data>
+  <data name="Gacha_Pool_Unknown" xml:space="preserve">
+    <value>未知卡池</value>
+  </data>
+  <data name="Main_PresetNotFound" xml:space="preserve">
+    <value>未找到對應的預設設定</value>
+  </data>
+  <data name="Gacha_ParsingApiUrl" xml:space="preserve">
+    <value>正在解析 API 連結...</value>
+  </data>
+  <data name="AdditionalProgram_PathValid" xml:space="preserve">
+    <value>路徑有效</value>
+  </data>
+  <data name="PluginSettings_MainPluginDisabledOverlay" xml:space="preserve">
+    <value>已被禁用，請啟用主外掛程式才能調試設定</value>
+  </data>
+  <data name="PluginSettings_FpsPluginDisabledOverlay" xml:space="preserve">
+    <value>已被禁用，請啟用FPS外掛程式才能調試外掛程式設定</value>
+  </data>
+  <data name="PluginSettings_PluginChangedTitle" xml:space="preserve">
+    <value>外掛程式變更</value>
+  </data>
+  <data name="PluginSettings_PluginChangedPresetAutoCreated" xml:space="preserve">
+    <value>目前預設與最新外掛程式版本不符，已自動生成新預設</value>
+  </data>
+  <data name="PluginSettings_PresetLockedHint" xml:space="preserve">
+    <value>此預設目前被標記為鎖定。</value>
+  </data>
+  <data name="PluginSettings_ClearFailedTitle" xml:space="preserve">
+    <value>清除失敗</value>
+  </data>
+  <data name="PluginSettings_ClearPresetFailedDetail_Format" xml:space="preserve">
+    <value>無法清除預設檔案
+詳細資訊: {0}</value>
+  </data>
+  <data name="PluginSettings_InternalViewRefreshed" xml:space="preserve">
+    <value>內部檢視已重新整理</value>
+  </data>
+  <data name="PluginSettings_AddedUnknownKey_Format" xml:space="preserve">
+    <value>新增未知索引鍵值 {0}</value>
+  </data>
+  <data name="GenshinData_WaitingForData" xml:space="preserve">
+    <value>等待載入資料...</value>
+  </data>
+  <data name="GenshinData_ConnectingMiyoushe" xml:space="preserve">
+    <value>正在連線米遊社...</value>
+  </data>
+  <data name="GenshinData_LoginRequired" xml:space="preserve">
+    <value>需先登入帳號</value>
+  </data>
+  <data name="GenshinData_AnalyzingDiary" xml:space="preserve">
+    <value>分析旅行札記...</value>
+  </data>
+  <data name="GenshinData_DiaryRequestFailed_Format" xml:space="preserve">
+    <value>旅行札記請求失敗（{0}）：{1}</value>
+  </data>
+  <data name="GenshinData_DiaryRoleMismatch" xml:space="preserve">
+    <value>旅行札記返回的角色與目前選擇不一致，已停止顯示。</value>
+  </data>
+  <data name="GenshinData_LoadFailed_Format" xml:space="preserve">
+    <value>載入失敗: {0}</value>
+  </data>
+  <data name="Help_DocPreloadingSnippet" xml:space="preserve">
+    <value>內文仍在此後台預先載入，符合項目來自標題或路徑</value>
+  </data>
+  <data name="Help_LoadingDoc" xml:space="preserve">
+    <value>載入中...</value>
+  </data>
+  <data name="Settings_LiveWallpaperDevOnly" xml:space="preserve">
+    <value>動態背景僅開發版本可用，預覽版與正式版本請選擇圖片作為自訂背景</value>
+  </data>
+  <data name="Gacha_CrawlerStatus_FetchingMetaApi" xml:space="preserve">
+    <value>正在透過 API 獲取角色與武器元資料...</value>
+  </data>
+  <data name="Gacha_CrawlerStatus_MetaRetry_Format" xml:space="preserve">
+    <value>{0}元資料獲取失敗，{1} 秒後重試（{2}/{3}）…</value>
+  </data>
+  <data name="Gacha_CrawlerStatus_NoNewImages" xml:space="preserve">
+    <value>未找到新圖片資源，將使用現有快取或預設圖示</value>
+  </data>
+  <data name="Gacha_CrawlerStatus_ImagesUpdated_Format" xml:space="preserve">
+    <value>已更新 {0} 個圖片資源並存入資料庫</value>
+  </data>
+  <data name="Gacha_CrawlerStatus_PoolMetaComplete_Format" xml:space="preserve">
+    <value>祈願卡池元資料更新完成（共 {0} 個歷史祈願：角色 {1}、武器 {2}、集錄 {3}）</value>
+  </data>
+  <data name="Gacha_ItemType_Character" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="Gacha_ItemType_Weapon" xml:space="preserve">
+    <value>武器</value>
+  </data>
 </root>

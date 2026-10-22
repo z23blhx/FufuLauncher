@@ -51,8 +51,7 @@ namespace FufuLauncher
 
             SentrySdk.Init(options =>
             {
-                options.Dsn =
-                    "https://9c8e89f029c240e3dba227979a26759a@o4511497397272576.ingest.de.sentry.io/4511497409265745";
+                options.Dsn = ApiEndpoints.SentryDsn;
                 options.Debug = false;
                 options.AutoSessionTracking = true;
                 options.TracesSampleRate = 1.0;
@@ -117,6 +116,8 @@ namespace FufuLauncher
             var exitCode = 1;
             try
             {
+                AppPaths.EnsureDirectories();
+
                 if (args.Length < 2)
                 {
                     return;
@@ -158,7 +159,7 @@ namespace FufuLauncher
 
                     dllPath = ResolveInjectDllPath(launcher);
 
-                    // Without an explicit preset, keep the config.ini prepared by the current in-app preset.
+
                     for (var i = 2; i < separatorIndex; i++)
                     {
                         if (string.Equals(args[i], "--preset", StringComparison.OrdinalIgnoreCase))
@@ -264,7 +265,6 @@ namespace FufuLauncher
             }
             catch
             {
-                // ignored
             }
 
             return defaultDllPath;
@@ -291,10 +291,16 @@ namespace FufuLauncher
         {
             try
             {
-                var presetsDir = AppPaths.PluginPresetsDir;
-                var presetFile = Path.Combine(presetsDir, $"{presetId}.json");
+                var folder = string.IsNullOrWhiteSpace(pluginDirectory)
+                    ? LightweightPluginService.MainPluginFolderName
+                    : Path.GetFileName(Path.TrimEndingDirectorySeparator(pluginDirectory));
+                var presetsDir = PluginPresetStorage.GetDirectory(folder);
+                var includeLegacyMain = folder.Equals(LightweightPluginService.MainPluginFolderName,
+                    StringComparison.OrdinalIgnoreCase);
+                var presetFile = PluginPresetStorage.ReadPresets(presetsDir, includeLegacyMain)
+                    .FirstOrDefault(preset => preset.Id == presetId)?.FilePath;
 
-                if (File.Exists(presetFile))
+                if (!string.IsNullOrEmpty(presetFile) && File.Exists(presetFile))
                 {
                     var content = File.ReadAllText(presetFile);
                     using var doc = JsonDocument.Parse(content);
@@ -322,7 +328,6 @@ namespace FufuLauncher
             }
             catch
             {
-                // ignored
             }
         }
     }

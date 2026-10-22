@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -445,6 +445,27 @@ Si vous continuez, cet avertissement sera ignoré et le Hash de ce préréglage 
   <data name="BgImageOpacityTitle" xml:space="preserve">
     <value>Opacité de l'image d'arrière-plan</value>
   </data>
+  <data name="BackgroundQualityTitle" xml:space="preserve">
+    <value>Qualité de l'image de fond</value>
+  </data>
+  <data name="BackgroundQualityCaption" xml:space="preserve">
+    <value>Ajuste la résolution de décodage des images de fond ; les niveaux bas réduisent l'utilisation de la mémoire</value>
+  </data>
+  <data name="BackgroundQualityUltraLow" xml:space="preserve">
+    <value>Très basse</value>
+  </data>
+  <data name="BackgroundQualityLow" xml:space="preserve">
+    <value>Basse</value>
+  </data>
+  <data name="BackgroundQualityMedium" xml:space="preserve">
+    <value>Moyenne</value>
+  </data>
+  <data name="BackgroundQualityHigh" xml:space="preserve">
+    <value>Haute</value>
+  </data>
+  <data name="BackgroundQualityOriginal" xml:space="preserve">
+    <value>Originale</value>
+  </data>
   <data name="MinimizeToTrayTitle" xml:space="preserve">
     <value>Réduire dans la barre d'état système à la fermeture</value>
   </data>
@@ -511,6 +532,12 @@ Si vous continuez, cet avertissement sera ignoré et le Hash de ce préréglage 
   <data name="LangDefault" xml:space="preserve">
     <value>Utiliser la langue par défaut du système</value>
   </data>
+  <data name="EnableLaunchArgsTitle" xml:space="preserve">
+    <value>Activer les arguments de lancement du jeu</value>
+  </data>
+  <data name="EnableLaunchArgsCaption" xml:space="preserve">
+    <value>Lorsqu'il est désactivé, aucun argument personnalisé tel que le mode fenêtre ou la résolution ne sera transmis</value>
+  </data>
   <data name="LaunchWindowModeTitle" xml:space="preserve">
     <value>Mode de fenêtre au lancement</value>
   </data>
@@ -519,6 +546,9 @@ Si vous continuez, cet avertissement sera ignoré et le Hash de ce préréglage 
   </data>
   <data name="WindowModePopup" xml:space="preserve">
     <value>Fenêtre popup (sans bordure)</value>
+  </data>
+  <data name="WindowModeFullScreen" xml:space="preserve">
+    <value>Fenêtre plein écran</value>
   </data>
   <data name="ResolutionTitle" xml:space="preserve">
     <value>Résolution du jeu</value>
@@ -539,7 +569,7 @@ Si vous continuez, cet avertissement sera ignoré et le Hash de ce préréglage 
     <value>Configuration de la luminosité HDR</value>
   </data>
   <data name="HdrCaption" xml:space="preserve">
-    <value>Ajuster la luminosité maximale HDR et la luminosité de l'interface en jeu</value>
+    <value>Ajuster la luminosité maximale HDRet la luminosité de l'interface en jeu</value>
   </data>
   <data name="OpenHdrSettings" xml:space="preserve">
     <value>Ouvrir les paramètres HDR</value>
@@ -826,6 +856,12 @@ Si vous continuez, cet avertissement sera ignoré et le Hash de ce préréglage 
   <data name="EnableCpuWarning" xml:space="preserve">
     <value>Activer l'alerte d'utilisation anormale du CPU</value>
   </data>
+  <data name="MemoryReleaseTitle" xml:space="preserve">
+    <value>Activer la libération de mémoire planifiée</value>
+  </data>
+  <data name="MemoryReleaseCaption" xml:space="preserve">
+    <value>Désactivez pour arrêter le nettoyage périodique et la libération dynamique pendant les jeux</value>
+  </data>
   <data name="CpuWarningThreshold" xml:space="preserve">
     <value>Seuil d'alerte (%)</value>
   </data>
@@ -864,6 +900,15 @@ Si vous continuez, cet avertissement sera ignoré et le Hash de ce préréglage 
   </data>
   <data name="VersionUpdateCaption" xml:space="preserve">
     <value>Vérifier et obtenir la dernière version. Un clic lancera le programme de mise à jour.</value>
+  </data>
+  <data name="UpdateAnnouncementTitle" xml:space="preserve">
+    <value>Annonce de mise à jour</value>
+  </data>
+  <data name="UpdateAnnouncementCaption" xml:space="preserve">
+    <value>Revoir l'annonce de mise à jour actuelle</value>
+  </data>
+  <data name="UpdateAnnouncementViewButton" xml:space="preserve">
+    <value>Voir</value>
   </data>
   <data name="AboutUsBtn" xml:space="preserve">
     <value>À propos de nous</value>
@@ -1631,7 +1676,7 @@ Voulez-vous accéder au site officiel de Microsoft pour la télécharger et l'in
   <data name="Home_CheckinCard" xml:space="preserve">
     <value>Check-in Genshin</value>
   </data>
-  <data name="Home_RefreshToken" xml:space="preserve">
+  <data name="Home_RefreshCookie" xml:space="preserve">
     <value>Actualiser le Token</value>
   </data>
   <data name="Home_GoToCheckinConfig" xml:space="preserve">
@@ -2704,28 +2749,28 @@ Voulez-vous accéder au site officiel de Microsoft pour la télécharger et l'in
     <value>Configuration de la luminosité HDR</value>
   </data>
   <data name="HDR_NotSupported" xml:space="preserve">
-    <value>HDR non pris en charge</value>
+    <value>HDRnon pris en charge</value>
   </data>
   <data name="HDR_NotSupportedMsg" xml:space="preserve">
     <value>Le moniteur actuel ne supporte pas le HDR.</value>
   </data>
   <data name="HDR_NotEnabled" xml:space="preserve">
-    <value>HDR non activé</value>
+    <value>HDRnon activé</value>
   </data>
   <data name="HDR_NotEnabledMsg" xml:space="preserve">
-    <value>Le mode HDR Windows n'est pas activé, l'ajustement automatique peut être imprécis.</value>
+    <value>Le mode HDRWindows n'est pas activé, l'ajustement automatique peut être imprécis.</value>
   </data>
   <data name="HDR_DisplayInfo" xml:space="preserve">
     <value>Informations sur le moniteur</value>
   </data>
   <data name="HDR_SwitchSetting" xml:space="preserve">
-    <value>Paramètre de basculement HDR (appliqué à chaque lancement)</value>
+    <value>Paramètre de basculement HDR(appliqué à chaque lancement)</value>
   </data>
   <data name="HDR_OffContent" xml:space="preserve">
-    <value>Désactiver le HDR (valeur registre 0)</value>
+    <value>Désactiver le HDR(valeur registre 0)</value>
   </data>
   <data name="HDR_OnContent" xml:space="preserve">
-    <value>Activer le HDR (valeur registre 1)</value>
+    <value>Activer le HDR(valeur registre 1)</value>
   </data>
   <data name="HDR_RegistryNote" xml:space="preserve">
     <value>Note : la sauvegarde modifie immédiatement le registre et sera réappliquée automatiquement au prochain lancement du jeu.</value>
@@ -3044,6 +3089,63 @@ Voulez-vous accéder au site officiel de Microsoft pour la télécharger et l'in
   </data>
   <data name="GachaAnalysis_WishAnalysis" xml:space="preserve">
     <value>Analyse des vœux</value>
+  </data>
+  <data name="GachaAnalysis_WishHistory" xml:space="preserve">
+    <value>Historique des vœux</value>
+  </data>
+  <data name="GachaHistory_Loading" xml:space="preserve">
+    <value>Organisation de l’historique des vœux…</value>
+  </data>
+  <data name="GachaHistory_Description" xml:space="preserve">
+    <value>Chargement par version. Sélectionnez une bannière pour voir les vœux effectués pendant sa période.</value>
+  </data>
+  <data name="GachaHistory_HideEmpty" xml:space="preserve">
+    <value>Masquer les bannières sans objet obtenu</value>
+  </data>
+  <data name="GachaHistory_NewerVersion" xml:space="preserve">
+    <value>Version plus récente</value>
+  </data>
+  <data name="GachaHistory_OlderVersion" xml:space="preserve">
+    <value>Version plus ancienne</value>
+  </data>
+  <data name="GachaHistory_FiveStarItems" xml:space="preserve">
+    <value>Objets 5 étoiles</value>
+  </data>
+  <data name="GachaHistory_FourStarItems" xml:space="preserve">
+    <value>Objets 4 étoiles</value>
+  </data>
+  <data name="GachaHistory_ThreeStarItems" xml:space="preserve">
+    <value>Objets 3 étoiles</value>
+  </data>
+  <data name="GachaHistory_EmptyFilteredTitle" xml:space="preserve">
+    <value>Aucune bannière avec des objets obtenus</value>
+  </data>
+  <data name="GachaHistory_EmptyTitle" xml:space="preserve">
+    <value>Aucune métadonnée de bannière historique</value>
+  </data>
+  <data name="GachaHistory_EmptyFilteredDescription" xml:space="preserve">
+    <value>Désactivez « Masquer les bannières sans objet obtenu » pour afficher tout l’historique.</value>
+  </data>
+  <data name="GachaHistory_EmptyDescription" xml:space="preserve">
+    <value>Mettez à jour les vœux ou les métadonnées des objets pour générer automatiquement l’historique.</value>
+  </data>
+  <data name="GachaHistory_PeriodFormat" xml:space="preserve">
+    <value>{0:yyyy-MM-dd HH:mm} au {1:yyyy-MM-dd HH:mm}</value>
+  </data>
+  <data name="GachaHistory_TotalPullsFormat" xml:space="preserve">
+    <value>{0} vœux</value>
+  </data>
+  <data name="GachaHistory_CharacterEvent" xml:space="preserve">
+    <value>Vœux événement de personnage</value>
+  </data>
+  <data name="GachaHistory_WeaponEvent" xml:space="preserve">
+    <value>Vœux événement d’arme</value>
+  </data>
+  <data name="GachaHistory_Chronicled" xml:space="preserve">
+    <value>Vœux chroniqués</value>
+  </data>
+  <data name="GachaHistory_Limited" xml:space="preserve">
+    <value>Vœux limités</value>
   </data>
   <data name="GachaAnalysis_GetRecords" xml:space="preserve">
     <value>Obtenir l'historique des vœux</value>
@@ -4822,32 +4924,6 @@ Rapport : {0}</value>
   <data name="DataPage_ExportFailedTitle" xml:space="preserve">
     <value>Échec de l’exportation du PDF</value>
   </data>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   <data name="Backpack_ErrNoProcessPath" xml:space="preserve">
     <value>Impossible d'obtenir le chemin du processus actuel</value>
   </data>
@@ -4869,44 +4945,6 @@ Rapport : {0}</value>
   <data name="Backpack_ErrHelperExitCode" xml:space="preserve">
     <value>Le processus d'injection s'est terminé anormalement ({0})</value>
   </data>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   <data name="Backpack_ErrX64Required" xml:space="preserve">
     <value>La synchronisation du sac nécessite la version x64.</value>
   </data>
@@ -5186,7 +5224,6 @@ Rapport : {0}</value>
   <data name="PluginStoreInstallVerifyFailed" xml:space="preserve">
     <value>Fichiers du plugin introuvables après l'installation ; le plugin n'a peut-être pas été installé</value>
   </data>
-
   <data name="PluginStoreUninstalling" xml:space="preserve">
     <value>Désinstallation en cours...</value>
   </data>
@@ -5324,110 +5361,6 @@ Voulez-vous quand même l'exécuter ? (Déconseillé)</value>
   <data name="PluginStoreCategoryVisuals" xml:space="preserve">
     <value>Personnalisation visuelle</value>
   </data>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   <data name="RemoveCloudCredentialTooltip" xml:space="preserve">
     <value>Supprimer les identifiants cloud gaming</value>
   </data>
@@ -5557,7 +5490,7 @@ Réessayez avec un autre nœud ou utilisez la source officielle directe.</value>
     <value>Suspendre les annonces du lanceur pendant le jeu</value>
   </data>
   <data name="SuppressAnnouncementInGameCaption" xml:space="preserve">
-    <value>Lorsque cette option est activée, les annonces du lanceur ne s&apos;affichent pas automatiquement pendant le jeu. Elles réapparaissent normalement après la fermeture du jeu ou le redémarrage du lanceur.</value>
+    <value>Lorsque cette option est activée, les annonces du lanceur ne s'affichent pas automatiquement pendant le jeu. Elles réapparaissent normalement après la fermeture du jeu ou le redémarrage du lanceur.</value>
   </data>
   <data name="UpdateNotification_PreviewBanner" xml:space="preserve">
     <value>This is a pre-release update and may be unstable. Please update with caution.</value>
@@ -5878,7 +5811,9 @@ Réessayez avec un autre nœud ou utilisez la source officielle directe.</value>
     <value>Download / Install Error</value>
   </data>
   <data name="PluginPage_DownloadErrorContentFormat" xml:space="preserve">
-    <value>Automatic download failed: {0}&#10;&#10;Click the button below to open your browser and download manually.</value>
+    <value>Automatic download failed: {0}
+
+Click the button below to open your browser and download manually.</value>
   </data>
   <data name="PluginPage_ManualDownloadBtn" xml:space="preserve">
     <value>Manual Download</value>
@@ -6195,21 +6130,2479 @@ Réessayez avec un autre nœud ou utilisez la source officielle directe.</value>
   <data name="PluginDllConflict_Resolved" xml:space="preserve">
     <value>Le conflit de DLL en double a été résolu. Vous pouvez redémarrer le jeu.</value>
   </data>
-  <data name="PluginConfigPage_AutoSaveHint" xml:space="preserve"><value>Les modifications sont enregistrées automatiquement</value></data>
-  <data name="PluginConfigPage_Saving" xml:space="preserve"><value>Enregistrement…</value></data>
-  <data name="PluginConfigPage_SaveFailed" xml:space="preserve"><value>Échec de l’enregistrement de la configuration</value></data>
-  <data name="PluginConfigPage_SaveFailedMessage" xml:space="preserve"><value>Impossible d’écrire le fichier de configuration. Vérifiez les autorisations du fichier et réessayez. Détails : {0}</value></data>
-  <data name="PluginConfigPage_LoadFailed" xml:space="preserve"><value>Échec du chargement de la configuration</value></data>
-  <data name="PluginConfigPage_LoadFailedMessage" xml:space="preserve"><value>Impossible de lire le fichier de configuration du plugin. Détails : {0}</value></data>
-  <data name="PluginConfigPage_LoadFailedHint" xml:space="preserve"><value>Vérifiez que le fichier de configuration existe et est lisible, puis rechargez-le.</value></data>
-  <data name="PluginConfigPage_MissingFile" xml:space="preserve"><value>Le fichier de configuration n’existe pas : {0}</value></data>
-  <data name="PluginConfigPage_NoOptions" xml:space="preserve"><value>Aucun paramètre configurable</value></data>
-  <data name="PluginConfigPage_NoOptionsHint" xml:space="preserve"><value>Ce plugin ne propose aucun paramètre modifiable.</value></data>
-  <data name="PluginConfigPage_NoResults" xml:space="preserve"><value>Aucun paramètre correspondant</value></data>
-  <data name="PluginConfigPage_NoResultsHint" xml:space="preserve"><value>Essayez un autre mot-clé ou effacez la recherche.</value></data>
-  <data name="PluginConfigPage_ClearSearch" xml:space="preserve"><value>Effacer la recherche</value></data>
-  <data name="PluginConfigPage_OptionCount" xml:space="preserve"><value>{0} paramètres</value></data>
-  <data name="PluginConfigPage_FilteredOptionCount" xml:space="preserve"><value>{0} / {1} paramètres</value></data>
-  <data name="PluginConfigPage_ConfigFile" xml:space="preserve"><value>Fichier de configuration</value></data>
-  <data name="PluginConfigPage_ValuePlaceholder" xml:space="preserve"><value>Saisissez une valeur…</value></data>
+  <data name="PluginConfigPage_AutoSaveHint" xml:space="preserve">
+    <value>Les modifications sont enregistrées automatiquement</value>
+  </data>
+  <data name="PluginConfigPage_Saving" xml:space="preserve">
+    <value>Enregistrement…</value>
+  </data>
+  <data name="PluginConfigPage_SaveFailed" xml:space="preserve">
+    <value>Échec de l’enregistrement de la configuration</value>
+  </data>
+  <data name="PluginConfigPage_SaveFailedMessage" xml:space="preserve">
+    <value>Impossible d’écrire le fichier de configuration. Vérifiez les autorisations du fichier et réessayez. Détails : {0}</value>
+  </data>
+  <data name="PluginConfigPage_LoadFailed" xml:space="preserve">
+    <value>Échec du chargement de la configuration</value>
+  </data>
+  <data name="PluginConfigPage_LoadFailedMessage" xml:space="preserve">
+    <value>Impossible de lire le fichier de configuration du plugin. Détails : {0}</value>
+  </data>
+  <data name="PluginConfigPage_LoadFailedHint" xml:space="preserve">
+    <value>Vérifiez que le fichier de configuration existe et est lisible, puis rechargez-le.</value>
+  </data>
+  <data name="PluginConfigPage_MissingFile" xml:space="preserve">
+    <value>Le fichier de configuration n’existe pas : {0}</value>
+  </data>
+  <data name="PluginConfigPage_NoOptions" xml:space="preserve">
+    <value>Aucun paramètre configurable</value>
+  </data>
+  <data name="PluginConfigPage_NoOptionsHint" xml:space="preserve">
+    <value>Ce plugin ne propose aucun paramètre modifiable.</value>
+  </data>
+  <data name="PluginConfigPage_NoResults" xml:space="preserve">
+    <value>Aucun paramètre correspondant</value>
+  </data>
+  <data name="PluginConfigPage_NoResultsHint" xml:space="preserve">
+    <value>Essayez un autre mot-clé ou effacez la recherche.</value>
+  </data>
+  <data name="PluginConfigPage_ClearSearch" xml:space="preserve">
+    <value>Effacer la recherche</value>
+  </data>
+  <data name="PluginConfigPage_OptionCount" xml:space="preserve">
+    <value>{0} paramètres</value>
+  </data>
+  <data name="PluginConfigPage_FilteredOptionCount" xml:space="preserve">
+    <value>{0} / {1} paramètres</value>
+  </data>
+  <data name="PluginConfigPage_ConfigFile" xml:space="preserve">
+    <value>Fichier de configuration</value>
+  </data>
+  <data name="PluginConfigPage_ValuePlaceholder" xml:space="preserve">
+    <value>Saisissez une valeur…</value>
+  </data>
+  <data name="PluginSettings_CollapseHeader" xml:space="preserve">
+    <value>Réduire l’en-tête</value>
+  </data>
+  <data name="PluginSettings_ExpandHeader" xml:space="preserve">
+    <value>Développer l’en-tête</value>
+  </data>
+  <data name="AchievementWindow_DataActions" xml:space="preserve">
+    <value>Actions sur les données</value>
+  </data>
+  <data name="AchievementWindow_DataTransfer" xml:space="preserve">
+    <value>Importation et exportation</value>
+  </data>
+  <data name="AchievementWindow_SaveManagement" xml:space="preserve">
+    <value>Profils et base de données</value>
+  </data>
+  <data name="ModTrust_LaunchVerificationTitle" xml:space="preserve">
+    <value>Vérifier les signatures des extensions au lancement</value>
+  </data>
+  <data name="ModTrust_LaunchVerificationCaption" xml:space="preserve">
+    <value>Désactivé par défaut. Une fois activé, la politique d’avertissement ou de blocage ci-dessous s’applique.</value>
+  </data>
+  <data name="ModTrust_ModeOff" xml:space="preserve">
+    <value>Vérification désactivée</value>
+  </data>
+  <data name="ModTrust_ModeCaption" xml:space="preserve">
+    <value>Désactivé ignore la vérification ; avertir vérifie sans bloquer ; strict bloque les extensions dont la signature est invalide.</value>
+  </data>
+  <data name="SectionServiceStatus" xml:space="preserve">
+    <value>État des services</value>
+  </data>
+  <data name="ServiceStatus_WindowTitle" xml:space="preserve">
+    <value>État des services</value>
+  </data>
+  <data name="ServiceStatus_OpenTitle" xml:space="preserve">
+    <value>Disponibilité</value>
+  </data>
+  <data name="ServiceStatus_OpenCaption" xml:space="preserve">
+    <value>Voir la disponibilité de tous les services</value>
+  </data>
+  <data name="ServiceStatus_OpenButton" xml:space="preserve">
+    <value>Voir</value>
+  </data>
+  <data name="ServiceStatus_AllOperational" xml:space="preserve">
+    <value>Tous les systèmes sont opérationnels</value>
+  </data>
+  <data name="ServiceStatus_SomeIssues" xml:space="preserve">
+    <value>Certains services rencontrent des problèmes</value>
+  </data>
+  <data name="ServiceStatus_Operational" xml:space="preserve">
+    <value>Opérationnel</value>
+  </data>
+  <data name="ServiceStatus_Degraded" xml:space="preserve">
+    <value>Dégradé</value>
+  </data>
+  <data name="ServiceStatus_Outage" xml:space="preserve">
+    <value>Panne</value>
+  </data>
+  <data name="ServiceStatus_Paused" xml:space="preserve">
+    <value>En pause</value>
+  </data>
+  <data name="ServiceStatus_Unknown" xml:space="preserve">
+    <value>Inconnu</value>
+  </data>
+  <data name="ServiceStatus_Uptime90" xml:space="preserve">
+    <value>Disponibilité sur 90 jours</value>
+  </data>
+  <data name="ServiceStatus_Updated" xml:space="preserve">
+    <value>Mis à jour à {0}</value>
+  </data>
+  <data name="ServiceStatus_Refresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="ServiceStatus_LoadMore" xml:space="preserve">
+    <value>Charger plus</value>
+  </data>
+  <data name="ServiceStatus_Loading" xml:space="preserve">
+    <value>Chargement de l'état des services</value>
+  </data>
+  <data name="ServiceStatus_LoadFailed" xml:space="preserve">
+    <value>Impossible de charger l'état des services</value>
+  </data>
+  <data name="ServiceStatus_ErrorHint" xml:space="preserve">
+    <value>Veuillez réessayer plus tard.</value>
+  </data>
+  <data name="ServiceStatus_Retry" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="ServiceStatus_Services" xml:space="preserve">
+    <value>Services</value>
+  </data>
+  <data name="ServiceStatus_Last90Days" xml:space="preserve">
+    <value>90 derniers jours</value>
+  </data>
+  <data name="ServiceStatus_Days90Short" xml:space="preserve">
+    <value>90 jours</value>
+  </data>
+  <data name="ServiceStatus_LastIncident" xml:space="preserve">
+    <value>Dernière panne {0}</value>
+  </data>
+  <data name="ServiceStatus_NoIncidents" xml:space="preserve">
+    <value>Aucune panne en 90 jours</value>
+  </data>
+  <data name="ServiceStatus_CountFormat" xml:space="preserve">
+    <value>{0} services</value>
+  </data>
+  <data name="ServiceStatus_CountOperational" xml:space="preserve">
+    <value>Opérationnels {0}</value>
+  </data>
+  <data name="ServiceStatus_CountOutage" xml:space="preserve">
+    <value>Pannes {0}</value>
+  </data>
+  <data name="ServiceStatus_CountPaused" xml:space="preserve">
+    <value>En pause {0}</value>
+  </data>
+  <data name="ServiceStatus_NoData" xml:space="preserve">
+    <value>Aucune donnée</value>
+  </data>
+  <data name="ServiceDetail_ViewDetails" xml:space="preserve">
+    <value>Voir les détails</value>
+  </data>
+  <data name="ServiceDetail_BackToStatus" xml:space="preserve">
+    <value>Retour à l'état des services</value>
+  </data>
+  <data name="ServiceDetail_LoadFailed" xml:space="preserve">
+    <value>Impossible de charger les détails du service</value>
+  </data>
+  <data name="ServiceDetail_ErrorHint" xml:space="preserve">
+    <value>Veuillez réessayer plus tard.</value>
+  </data>
+  <data name="ServiceDetail_Loading" xml:space="preserve">
+    <value>Chargement des détails du service</value>
+  </data>
+  <data name="ServiceDetail_Uptime" xml:space="preserve">
+    <value>Disponibilité</value>
+  </data>
+  <data name="ServiceDetail_OverallUptime" xml:space="preserve">
+    <value>Disponibilité globale</value>
+  </data>
+  <data name="ServiceDetail_Last24Hours" xml:space="preserve">
+    <value>Dernières 24 heures</value>
+  </data>
+  <data name="ServiceDetail_Last7Days" xml:space="preserve">
+    <value>7 derniers jours</value>
+  </data>
+  <data name="ServiceDetail_Last30Days" xml:space="preserve">
+    <value>30 derniers jours</value>
+  </data>
+  <data name="ServiceDetail_ResponseTime" xml:space="preserve">
+    <value>Temps de réponse</value>
+  </data>
+  <data name="ServiceDetail_Last2Days" xml:space="preserve">
+    <value>2 derniers jours</value>
+  </data>
+  <data name="ServiceDetail_AverageResponseTime" xml:space="preserve">
+    <value>Temps de réponse moyen</value>
+  </data>
+  <data name="ServiceDetail_MaxResponseTime" xml:space="preserve">
+    <value>Temps de réponse maximal</value>
+  </data>
+  <data name="ServiceDetail_MinResponseTime" xml:space="preserve">
+    <value>Temps de réponse minimal</value>
+  </data>
+  <data name="ServiceDetail_TotalChecks" xml:space="preserve">
+    <value>Vérifications</value>
+  </data>
+  <data name="ServiceDetail_RecentEvents" xml:space="preserve">
+    <value>Événements récents</value>
+  </data>
+  <data name="ServiceDetail_ShowMoreEvents" xml:space="preserve">
+    <value>Afficher plus</value>
+  </data>
+  <data name="ServiceDetail_NoEvents" xml:space="preserve">
+    <value>Aucun événement récent</value>
+  </data>
+  <data name="ServiceDetail_NoResponseTime" xml:space="preserve">
+    <value>Aucune donnée de temps de réponse</value>
+  </data>
+  <data name="ServiceDetail_DurationSeconds" xml:space="preserve">
+    <value>Durée : {0} s</value>
+  </data>
+  <data name="ServiceDetail_DurationMinutes" xml:space="preserve">
+    <value>Durée : {0} min</value>
+  </data>
+  <data name="ServiceDetail_DurationHours" xml:space="preserve">
+    <value>Durée : {0} h</value>
+  </data>
+  <data name="ServiceDetail_DurationHoursMinutes" xml:space="preserve">
+    <value>Durée : {0} h {1} min</value>
+  </data>
+  <data name="ServiceDetail_DurationDays" xml:space="preserve">
+    <value>Durée : {0} j {1} h</value>
+  </data>
+  <data name="Restart_FailedTitle" xml:space="preserve">
+    <value>Impossible de redémarrer automatiquement</value>
+  </data>
+  <data name="Restart_FailedMessage" xml:space="preserve">
+    <value>Le redémarrage automatique a échoué. Vos paramètres ont été enregistrés ; veuillez fermer et rouvrir l'application manuellement pour appliquer les modifications.</value>
+  </data>
+  <data name="LangHi" xml:space="preserve">
+    <value>Hindi</value>
+  </data>
+  <data name="Checkin_ConfiguringAccount" xml:space="preserve">
+    <value>Configuration en cours : {0} ({1})</value>
+  </data>
+  <data name="Checkin_SelectAccount" xml:space="preserve">
+    <value>Sélectionnez un compte ci-dessous pour configurer ses options de check-in</value>
+  </data>
+  <data name="Checkin_AccountListCaption" xml:space="preserve">
+    <value>Cochez les comptes à inclure dans le check-in groupé, sélectionnez un compte pour modifier ses options, et faites glisser pour réorganiser</value>
+  </data>
+  <data name="Checkin_DragToReorder" xml:space="preserve">
+    <value>Faites glisser pour modifier l'ordre de check-in</value>
+  </data>
+  <data name="Label_ShortcutName" xml:space="preserve">
+    <value>Nom du raccourci</value>
+  </data>
+  <data name="Placeholder_ShortcutName" xml:space="preserve">
+    <value>Nom personnalisé (sans .lnk, laisser vide pour la valeur par défaut)</value>
+  </data>
+  <data name="LoginQR_ServerCn" xml:space="preserve">
+    <value>Serveur CN</value>
+  </data>
+  <data name="LoginQR_ServerOs" xml:space="preserve">
+    <value>Serveur international</value>
+  </data>
+  <data name="LoginQR_MobileCaptcha" xml:space="preserve">
+    <value>Connexion par code SMS</value>
+  </data>
+  <data name="LoginQR_OverseaPassword" xml:space="preserve">
+    <value>Connexion par identifiant et mot de passe</value>
+  </data>
+  <data name="LoginQR_ThirdPartyLoginTitle" xml:space="preserve">
+    <value>Connexion via un compte tiers</value>
+  </data>
+  <data name="LoginQR_ThirdPartyGoogle" xml:space="preserve">
+    <value>Connexion avec Google</value>
+  </data>
+  <data name="LoginQR_ThirdPartyApple" xml:space="preserve">
+    <value>Connexion avec Apple</value>
+  </data>
+  <data name="LoginQR_ThirdPartyFacebook" xml:space="preserve">
+    <value>Connexion avec Facebook</value>
+  </data>
+  <data name="LoginQR_ThirdPartyTwitter" xml:space="preserve">
+    <value>Connexion avec X (Twitter)</value>
+  </data>
+  <data name="LoginQR_OverseaRiskHint" xml:space="preserve">
+    <value>Remarque : HoYoverse peut exiger une vérification de sécurité par code de vérification reçu par e-mail.</value>
+  </data>
+  <data name="LoginQR_LoginButton" xml:space="preserve">
+    <value>Se connecter</value>
+  </data>
+  <data name="LoginQR_SendCaptcha" xml:space="preserve">
+    <value>Envoyer le code</value>
+  </data>
+  <data name="LoginQR_MobileHeader" xml:space="preserve">
+    <value>Numéro de mobile</value>
+  </data>
+  <data name="LoginQR_MobilePlaceholder" xml:space="preserve">
+    <value>Entrez le numéro de mobile à 11 chiffres</value>
+  </data>
+  <data name="LoginQR_CaptchaHeader" xml:space="preserve">
+    <value>Code de vérification</value>
+  </data>
+  <data name="LoginQR_CaptchaPlaceholder" xml:space="preserve">
+    <value>Code SMS à 6 chiffres</value>
+  </data>
+  <data name="LoginQR_AccountHeader" xml:space="preserve">
+    <value>Compte</value>
+  </data>
+  <data name="LoginQR_AccountPlaceholder" xml:space="preserve">
+    <value>E-mail ou nom d'utilisateur</value>
+  </data>
+  <data name="LoginQR_PasswordHeader" xml:space="preserve">
+    <value>Mot de passe</value>
+  </data>
+  <data name="LoginQR_PasswordPlaceholder" xml:space="preserve">
+    <value>Entrez le mot de passe</value>
+  </data>
+  <data name="LoginQR_OverseaVerifyTitle" xml:space="preserve">
+    <value>Vérification de sécurité</value>
+  </data>
+  <data name="LoginQR_EmailCaptchaHeader" xml:space="preserve">
+    <value>Code de vérification par e-mail</value>
+  </data>
+  <data name="LoginQR_EmailCaptchaPlaceholder" xml:space="preserve">
+    <value>Code à 6 chiffres reçu par e-mail</value>
+  </data>
+  <data name="LoginQR_SendEmailCaptcha" xml:space="preserve">
+    <value>Envoyer le code par e-mail</value>
+  </data>
+  <data name="LoginQR_EmailCaptchaSent" xml:space="preserve">
+    <value>Le code de vérification a été envoyé par e-mail. Veuillez vérifier votre boîte de réception.</value>
+  </data>
+  <data name="LoginQR_UnknownEmail" xml:space="preserve">
+    <value>E-mail inconnu</value>
+  </data>
+  <data name="Checkin_ResignTitle" xml:space="preserve">
+    <value>Rattrapage de check-in</value>
+  </data>
+  <data name="Checkin_ResignConfirmFormat" xml:space="preserve">
+    <value>{0} rattrapage(s) restant(s) ce mois-ci, {1} carte(s) de rattrapage restante(s). Voulez-vous rattraper maintenant ?</value>
+  </data>
+  <data name="Checkin_ResignConfirmFormatCn" xml:space="preserve">
+    <value>{0} rattrapage(s) restant(s) ce mois-ci, coût de {1} pièces Miyou. Voulez-vous rattraper maintenant ?</value>
+  </data>
+  <data name="Checkin_ResignInsufficientCoinCn" xml:space="preserve">
+    <value>Pièces Miyou insuffisantes</value>
+  </data>
+  <data name="Checkin_ResignSuccess" xml:space="preserve">
+    <value>Rattrapage réussi</value>
+  </data>
+  <data name="Checkin_ResignFailed" xml:space="preserve">
+    <value>Échec du rattrapage [{0}] {1}</value>
+  </data>
+  <data name="Checkin_ResignLimitExceeded" xml:space="preserve">
+    <value>Nombre maximal de rattrapages atteint</value>
+  </data>
+  <data name="Checkin_ResignNotSigned" xml:space="preserve">
+    <value>Veuillez d'abord effectuer le check-in d'aujourd'hui</value>
+  </data>
+  <data name="Checkin_ResignNoDate" xml:space="preserve">
+    <value>Aucune date disponible pour un rattrapage</value>
+  </data>
+  <data name="Checkin_ResignInsufficientCoin" xml:space="preserve">
+    <value>Cartes de rattrapage insuffisantes</value>
+  </data>
+  <data name="Checkin_ResignQueryFailed" xml:space="preserve">
+    <value>Échec de la vérification de l'éligibilité au rattrapage : {0}</value>
+  </data>
+  <data name="Checkin_ResignUnsupported" xml:space="preserve">
+    <value>Le rattrapage de check-in n'est pas pris en charge sur ce serveur</value>
+  </data>
+  <data name="LaunchBtn_Launching" xml:space="preserve">
+    <value>Annuler le lancement</value>
+  </data>
+  <data name="LaunchCancelled_Title" xml:space="preserve">
+    <value>Lancement annulé</value>
+  </data>
+  <data name="LaunchCancelled_Msg" xml:space="preserve">
+    <value>Le processus de lancement du jeu a été interrompu.</value>
+  </data>
+  <data name="GameUpdate_PredownloadTitle" xml:space="preserve">
+    <value>Pré-téléchargement</value>
+  </data>
+  <data name="GameUpdate_PredownloadCaption" xml:space="preserve">
+    <value>Télécharger les ressources de mise à jour à l'avance</value>
+  </data>
+  <data name="GameUpdate_UpdateBtnTitle" xml:space="preserve">
+    <value>Mettre à jour</value>
+  </data>
+  <data name="GameUpdate_UpdateBtnCaption" xml:space="preserve">
+    <value>Intégrer les ressources de mise à jour au jeu</value>
+  </data>
+  <data name="GameUpdate_ApplyBtnTitle" xml:space="preserve">
+    <value>Appliquer le pré-téléchargement</value>
+  </data>
+  <data name="GameUpdate_ApplyBtnCaption" xml:space="preserve">
+    <value>Appliquer immédiatement les ressources pré-téléchargées (Développeur)</value>
+  </data>
+  <data name="GameUpdate_PredownloadFinishedBadge" xml:space="preserve">
+    <value>Pré-téléchargé</value>
+  </data>
+  <data name="GameUpdate_UpdateTitle" xml:space="preserve">
+    <value>Mise à jour du jeu</value>
+  </data>
+  <data name="GameUpdate_UpdateDescription" xml:space="preserve">
+    <value>Mettez le jeu à jour vers la dernière version. Les ressources déjà pré-téléchargées seront réutilisées automatiquement.</value>
+  </data>
+  <data name="GameUpdate_UpdateStart" xml:space="preserve">
+    <value>Démarrer la mise à jour</value>
+  </data>
+  <data name="GameUpdate_ApplyPredownloadTitle" xml:space="preserve">
+    <value>Appliquer le pré-téléchargement</value>
+  </data>
+  <data name="GameUpdate_ApplyPredownloadDescription" xml:space="preserve">
+    <value>Applique immédiatement les ressources pré-téléchargées au jeu. La version du jeu passera à la version pré-téléchargée avant la sortie officielle. Fonction réservée aux développeurs.</value>
+  </data>
+  <data name="GameUpdate_ApplyPredownloadStart" xml:space="preserve">
+    <value>Démarrer l'application</value>
+  </data>
+  <data name="GameUpdate_UpdateSuccess" xml:space="preserve">
+    <value>Le jeu a été mis à jour vers la dernière version.</value>
+  </data>
+  <data name="GameUpdate_ApplyPredownloadSuccess" xml:space="preserve">
+    <value>Les ressources pré-téléchargées ont été appliquées avec succès.</value>
+  </data>
+  <data name="GameUpdate_UpdateFailed" xml:space="preserve">
+    <value>Échec de la mise à jour</value>
+  </data>
+  <data name="GameUpdate_ConfirmPredownloadTitle" xml:space="preserve">
+    <value>Confirmer le pré-téléchargement</value>
+  </data>
+  <data name="GameUpdate_ConfirmUpdateTitle" xml:space="preserve">
+    <value>Confirmer la mise à jour</value>
+  </data>
+  <data name="GameUpdate_ConfirmApplyPredownloadTitle" xml:space="preserve">
+    <value>Confirmer l'application du pré-téléchargement</value>
+  </data>
+  <data name="GameUpdate_ConfirmMessage" xml:space="preserve">
+    <value>Taille du téléchargement : {0}
+Taille de l'installation : {1}
+Version cible : {2}
+
+Commencer maintenant ?</value>
+  </data>
+  <data name="GameUpdate_PlanSummary" xml:space="preserve">
+    <value>Plan : télécharger {0}, version cible {1}</value>
+  </data>
+  <data name="GameUpdate_StageMerge" xml:space="preserve">
+    <value>Intégration des fichiers en cours…</value>
+  </data>
+  <data name="GameUpdate_StageApplyPatches" xml:space="preserve">
+    <value>Application des correctifs en cours…</value>
+  </data>
+  <data name="GameUpdate_MergingFile" xml:space="preserve">
+    <value>Intégration de {0}/{1} : {2}</value>
+  </data>
+  <data name="GameUpdate_SkipAsset" xml:space="preserve">
+    <value>Ressource ignorée (sera réparée ultérieurement) : {0}</value>
+  </data>
+  <data name="GameUpdate_PredownloadDone" xml:space="preserve">
+    <value>Pré-téléchargement terminé. En attente de la mise à jour officielle.</value>
+  </data>
+  <data name="GameUpdate_NoPredownloadNeeded" xml:space="preserve">
+    <value>Aucun contenu de pré-téléchargement disponible pour la version actuelle.</value>
+  </data>
+  <data name="GameUpdate_AlreadyLatest" xml:space="preserve">
+    <value>Le jeu est déjà à jour.</value>
+  </data>
+  <data name="GameUpdate_UnknownLocalVersion" xml:space="preserve">
+    <value>Impossible de déterminer la version locale du jeu. Veuillez vérifier config.ini.</value>
+  </data>
+  <data name="GameUpdate_NoFreeSpace" xml:space="preserve">
+    <value>Espace disque insuffisant : {0} requis, {1} disponible.</value>
+  </data>
+  <data name="GameUpdate_DevOnly" xml:space="preserve">
+    <value>Cette fonctionnalité est réservée aux utilisateurs certifiés développeurs.</value>
+  </data>
+  <data name="Patch_ReadHeaderFailed" xml:space="preserve">
+    <value>Échec de lecture de l'en-tête du correctif : le fichier de correctif est endommagé ou tronqué.</value>
+  </data>
+  <data name="Patch_DiffNotSeekable" xml:space="preserve">
+    <value>Le flux du correctif doit être repositionnable (seekable).</value>
+  </data>
+  <data name="DownloadWindow_DownloadSpeed" xml:space="preserve">
+    <value>Vitesse de téléchargement</value>
+  </data>
+  <data name="HDR_ColorSpace" xml:space="preserve">
+    <value>Espace colorimétrique</value>
+  </data>
+  <data name="HDR_PeakLuminance" xml:space="preserve">
+    <value>Luminosité maximale</value>
+  </data>
+  <data name="HDR_FullFrameLuminance" xml:space="preserve">
+    <value>Luminosité plein écran max.</value>
+  </data>
+  <data name="HDR_SdrWhiteLevel" xml:space="preserve">
+    <value>Niveau de blanc SDR</value>
+  </data>
+  <data name="HDR_MaxLuminance_Desc" xml:space="preserve">
+    <value>Ajuste le plafond de luminosité maximale pour les hautes lumières (recommandé de correspondre à l'écran)</value>
+  </data>
+  <data name="HDR_SceneLuminance_Desc" xml:space="preserve">
+    <value>Ajuste la luminosité du blanc de référence pour les scènes de l'univers du jeu</value>
+  </data>
+  <data name="HDR_UILuminance_Desc" xml:space="preserve">
+    <value>Ajuste la luminosité des éléments d'interface (mini-carte, barres de vie, texte)</value>
+  </data>
+  <data name="HDR_Status_Enabled" xml:space="preserve">
+    <value>HDR activé</value>
+  </data>
+  <data name="HDR_Status_NotEnabled" xml:space="preserve">
+    <value>HDR désactivé</value>
+  </data>
+  <data name="HDR_Status_NotSupported" xml:space="preserve">
+    <value>HDR non pris en charge</value>
+  </data>
+  <data name="HDR_Status_Unavailable" xml:space="preserve">
+    <value>HDR indisponible</value>
+  </data>
+  <data name="HDR_Status_Detecting" xml:space="preserve">
+    <value>Détection HDR en cours...</value>
+  </data>
+  <data name="HDR_ColorSpace_SDR" xml:space="preserve">
+    <value>SDR (Plage dynamique standard)</value>
+  </data>
+  <data name="HDR_ColorSpace_WCG" xml:space="preserve">
+    <value>WCG (Large gamme de couleurs)</value>
+  </data>
+  <data name="HDR_ColorSpace_HDR" xml:space="preserve">
+    <value>HDR (Haute plage dynamique)</value>
+  </data>
+  <data name="HDR_ColorSpace_Unknown" xml:space="preserve">
+    <value>Inconnu</value>
+  </data>
+  <data name="HDR_UnableToRead" xml:space="preserve">
+    <value>Indisponible</value>
+  </data>
+  <data name="AchievementWindow_YaeRead" xml:space="preserve">
+    <value>Importer depuis le jeu via Embedded Yae</value>
+  </data>
+  <data name="AchievementWindow_YaeReadTooltip" xml:space="preserve">
+    <value>Lancez le jeu et importez la progression des succès via le composant Embedded Yae</value>
+  </data>
+  <data name="AchievementWindow_YaeNoGamePath" xml:space="preserve">
+    <value>Répertoire d'installation du jeu introuvable. Veuillez d'abord configurer le chemin du jeu dans les paramètres.</value>
+  </data>
+  <data name="AchievementWindow_ReadingFromGame" xml:space="preserve">
+    <value>En attente des données du jeu...</value>
+  </data>
+  <data name="AchievementWindow_YaeEmptyResult" xml:space="preserve">
+    <value>Aucune donnée de succès n'a été obtenue.</value>
+  </data>
+  <data name="AchievementWindow_YaeReadDone" xml:space="preserve">
+    <value>{0} données de succès importées depuis le jeu, progression de {1} succès synchronisée.</value>
+  </data>
+  <data name="AchievementWindow_YaeReadFailed" xml:space="preserve">
+    <value>Échec de l'importation des succès depuis le jeu.</value>
+  </data>
+  <data name="GachaAnalysis_GetViaGame" xml:space="preserve">
+    <value>Obtenir depuis le jeu</value>
+  </data>
+  <data name="GachaAnalysis_GameDesc" xml:space="preserve">
+    <value>Lancez le jeu et ouvrez l'historique des vœux
+Compatible serveur Bilibili, sans connexion Miyoushe</value>
+  </data>
+  <data name="GachaAnalysis_CacheInstructions" xml:space="preserve">
+    <value>Connectez-vous au compte de jeu à exporter, ouvrez l'« Historique des vœux » et attendez le chargement complet des enregistrements, puis cliquez sur « Commencer ».
+
+Compatible Célestia, Irminsul et serveurs internationaux, sans connexion à Miyoushe. Assurez-vous d'utiliser le compte de jeu souhaité.</value>
+  </data>
+  <data name="GachaAnalysis_CacheStart" xml:space="preserve">
+    <value>Commencer</value>
+  </data>
+  <data name="GachaAnalysis_CacheReading" xml:space="preserve">
+    <value>Lecture du lien de l'historique des vœux en cours...</value>
+  </data>
+  <data name="GachaAnalysis_CacheMissingPath" xml:space="preserve">
+    <value>Veuillez d'abord définir le bon chemin du jeu dans le lanceur, puis ouvrez l'historique des vœux en jeu.</value>
+  </data>
+  <data name="GachaAnalysis_CacheNoLink" xml:space="preserve">
+    <value>Aucun lien d'historique de vœux trouvé. Connectez-vous au compte de jeu souhaité, ouvrez l'historique des vœux, attendez son chargement et réessayez.</value>
+  </data>
+  <data name="GachaAnalysis_CacheReadFailed" xml:space="preserve">
+    <value>Impossible de lire le lien d'historique des vœux en jeu. Veuillez rouvrir l'historique des vœux et réessayer.</value>
+  </data>
+  <data name="Checkin_UnsupportedGame" xml:space="preserve">
+    <value>Le check-in des récompenses quotidiennes n'est pas configuré pour ce jeu</value>
+  </data>
+  <data name="Checkin_LoginExpired" xml:space="preserve">
+    <value>Identifiants de connexion expirés et impossible de les actualiser. Veuillez vous reconnecter à Miyoushe avant d'effectuer le check-in</value>
+  </data>
+  <data name="Checkin_GameCaptcha" xml:space="preserve">
+    <value>Une vérification de sécurité est requise. Veuillez la réaliser sur la page officielle de Miyoushe</value>
+  </data>
+  <data name="Checkin_SignNotConfirmed" xml:space="preserve">
+    <value>Le statut du check-in n'a pas été confirmé. Veuillez réessayer plus tard</value>
+  </data>
+  <data name="Settings_ConfigSaveFailedPathHint" xml:space="preserve">
+    <value>Chemin de la base de données : {0}. Vérifiez que le répertoire est accessible en écriture et que le disque est disponible.</value>
+  </data>
+  <data name="Launcher_DllNotFound" xml:space="preserve">
+    <value>Le module d'injection suspendu (Launcher.dll) est manquant. L'injection n'est pas disponible. Veuillez réinstaller le lanceur.</value>
+  </data>
+  <data name="AdvancedServerSwitch_TargetServer" xml:space="preserve">
+    <value>Serveur cible</value>
+  </data>
+  <data name="AdvancedServerSwitch_CurrentServer" xml:space="preserve">
+    <value>Serveur actuel : {0}</value>
+  </data>
+  <data name="AdvancedServerSwitch_UnknownCurrent" xml:space="preserve">
+    <value>Impossible d'identifier le serveur actuel. Veuillez vérifier la validité du répertoire du jeu.</value>
+  </data>
+  <data name="AdvancedServerSwitch_SelectTarget" xml:space="preserve">
+    <value>Veuillez d'abord sélectionner un serveur cible</value>
+  </data>
+  <data name="AdvancedServerSwitch_Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="AdvancedServerSwitch_Cancelled" xml:space="preserve">
+    <value>Opération annulée</value>
+  </data>
+  <data name="AdvancedServerSwitch_Done" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="AdvancedServerSwitch_DoneMsg" xml:space="preserve">
+    <value>Basculé vers : {0}</value>
+  </data>
+  <data name="AdvancedServerSwitch_Progress" xml:space="preserve">
+    <value>Téléchargement des segments {0}/{1} - {2}</value>
+  </data>
+  <data name="AdvancedServerSwitch_PluginCleanFailed" xml:space="preserve">
+    <value>Échec du nettoyage des dossiers de plugins : {0}</value>
+  </data>
+  <data name="AdvancedServerSwitch_FailedTitle" xml:space="preserve">
+    <value>Échec de la conversion</value>
+  </data>
+  <data name="AdvancedServerSwitch_FailedMsg" xml:space="preserve">
+    <value>Échec du basculement, les fichiers sont peut-être en cours d'utilisation.
+Erreur : {0}</value>
+  </data>
+  <data name="ServerBili" xml:space="preserve">
+    <value>Serveur Bilibili (B服)</value>
+  </data>
+  <data name="DownloadWindow_Server" xml:space="preserve">
+    <value>Serveur</value>
+  </data>
+  <data name="Download_FileFailed" xml:space="preserve">
+    <value>{0} fichier(s) n'ont pas pu être téléchargés. Veuillez réessayer ou changer de serveur et relancer le téléchargement.</value>
+  </data>
+  <data name="PreDownload_Failed" xml:space="preserve">
+    <value>Échec du pré-téléchargement</value>
+  </data>
+  <data name="PreDownload_Success" xml:space="preserve">
+    <value>Fichiers de pré-téléchargement téléchargés et installés avec succès.</value>
+  </data>
+  <data name="VerifyGame_Success" xml:space="preserve">
+    <value>Intégrité des fichiers du jeu vérifiée et réparée avec succès</value>
+  </data>
+  <data name="VerifyGame_Failed" xml:space="preserve">
+    <value>Échec de la vérification</value>
+  </data>
+  <data name="GameServer_StageFetchBranches" xml:space="preserve">
+    <value>Récupération des branches réseau en cours</value>
+  </data>
+  <data name="GameServer_StageDecodeManifests" xml:space="preserve">
+    <value>Téléchargement et analyse des manifestes en cours</value>
+  </data>
+  <data name="GameServer_StageDiff" xml:space="preserve">
+    <value>Comparaison en cours</value>
+  </data>
+  <data name="GameServer_StageDownloadChunks" xml:space="preserve">
+    <value>Téléchargement des blocs de données requis en cours</value>
+  </data>
+  <data name="GameServer_StageReplace" xml:space="preserve">
+    <value>Remplacement des fichiers en cours</value>
+  </data>
+  <data name="GameServer_ReplacingFile" xml:space="preserve">
+    <value>Remplacement du fichier {0}/{1} - {2}</value>
+  </data>
+  <data name="GameServer_StageCleanup" xml:space="preserve">
+    <value>Nettoyage des données temporaires</value>
+  </data>
+  <data name="GameServer_StageVerify" xml:space="preserve">
+    <value>Vérification de l'intégrité des fichiers du jeu en cours, cela peut prendre un certain temps</value>
+  </data>
+  <data name="GameServer_VerifyOk" xml:space="preserve">
+    <value>Vérification réussie, les données du jeu sont intègres</value>
+  </data>
+  <data name="GameServer_VerifyProgress" xml:space="preserve">
+    <value>Vérification en cours : {0}/{1}</value>
+  </data>
+  <data name="GameServer_RepairFound" xml:space="preserve">
+    <value>{0} fichier(s) endommagé(s) ou manquant(s) détecté(s), réparation en cours</value>
+  </data>
+  <data name="GameServer_RepairDone" xml:space="preserve">
+    <value>Fichiers endommagés réparés avec succès</value>
+  </data>
+  <data name="GameServer_InstallingPredownload" xml:space="preserve">
+    <value>Installation des fichiers de pré-téléchargement en cours</value>
+  </data>
+  <data name="GameServer_BranchDataNull" xml:space="preserve">
+    <value>L'API a renvoyé des données nulles, échec de récupération des données de branche</value>
+  </data>
+  <data name="GameServer_NoMainBranch" xml:space="preserve">
+    <value>Impossible de récupérer les données de la branche main</value>
+  </data>
+  <data name="GameServer_NoPredownload" xml:space="preserve">
+    <value>Le pré-téléchargement n'est pas disponible pour le moment</value>
+  </data>
+  <data name="GameServer_NoPackageId" xml:space="preserve">
+    <value>package_id manquant dans les données de branche</value>
+  </data>
+  <data name="GameServer_NoPassword" xml:space="preserve">
+    <value>password manquant dans les données de branche</value>
+  </data>
+  <data name="GameServer_NoManifests" xml:space="preserve">
+    <value>Échec de récupération des manifestes.</value>
+  </data>
+  <data name="GameServer_ManifestChecksumMismatch" xml:space="preserve">
+    <value>Échec de la somme de contrôle du manifeste : {0}</value>
+  </data>
+  <data name="GameServer_ApiRequestFailed" xml:space="preserve">
+    <value>Échec de la requête API : {0}, erreur : {1}</value>
+  </data>
+  <data name="GameServer_ChunkDownloadFailed" xml:space="preserve">
+    <value>Échec du téléchargement ou de la vérification du bloc {0}.</value>
+  </data>
+  <data name="GameServer_FileChecksumMismatch" xml:space="preserve">
+    <value>Somme de contrôle du fichier non concordante : {0}</value>
+  </data>
+  <data name="GameServer_FileSizeMismatch" xml:space="preserve">
+    <value>Taille de fichier incorrecte : {0}, {1} octets réels, {2} octets attendus</value>
+  </data>
+  <data name="GameServer_SkipAssetNoCache" xml:space="preserve">
+    <value>Cache manquant, fichier ignoré : {0} (pourra être réparé ultérieurement via la vérification)</value>
+  </data>
+  <data name="GameServer_AssembleVerifyFailed" xml:space="preserve">
+    <value>Échec de la vérification du fichier assemblé (le fichier local peut être corrompu), ignoré : {0} (pourra être réparé ultérieurement via la vérification)</value>
+  </data>
+  <data name="GameServer_ChunkCleanupFailed" xml:space="preserve">
+    <value>Échec du nettoyage des segments temporaires : {0}</value>
+  </data>
+  <data name="GameServer_CleaningLegacySdk" xml:space="preserve">
+    <value>Nettoyage des anciens fichiers SDK...</value>
+  </data>
+  <data name="GameServer_FetchingChannelSdk" xml:space="preserve">
+    <value>Récupération de la configuration du SDK partenaire...</value>
+  </data>
+  <data name="GameServer_ChannelSdkConfigFailed" xml:space="preserve">
+    <value>Échec de récupération de la configuration du SDK partenaire</value>
+  </data>
+  <data name="GameServer_DownloadingChannelSdk" xml:space="preserve">
+    <value>Téléchargement du SDK partenaire en cours...</value>
+  </data>
+  <data name="GameServer_ExtractingChannelSdk" xml:space="preserve">
+    <value>Extraction du SDK partenaire en cours...</value>
+  </data>
+  <data name="GameServer_CleanedPlugins" xml:space="preserve">
+    <value>Dossier Plugins nettoyé</value>
+  </data>
+  <data name="GameServer_InsufficientPermission" xml:space="preserve">
+    <value>Permissions insuffisantes dans le répertoire du jeu pour écrire le fichier : {0}. Exécutez en tant qu'administrateur ou vérifiez les droits du dossier.</value>
+  </data>
+  <data name="GameServer_ChannelSdkConflict" xml:space="preserve">
+    <value>Fichiers du SDK partenaire manquants ou corrompus, nouvelle tentative de récupération...</value>
+  </data>
+  <data name="GameServer_ProcessingDeprecatedFiles" xml:space="preserve">
+    <value>Traitement des fichiers obsolètes en cours...</value>
+  </data>
+  <data name="GameServer_DeprecatedFileFetchFailed" xml:space="preserve">
+    <value>Échec de récupération de la configuration des fichiers obsolètes : {0}</value>
+  </data>
+  <data name="GameServer_SchemePrefixOfficial" xml:space="preserve">
+    <value>Serveur officiel</value>
+  </data>
+  <data name="GameServer_SchemePrefixBilibili" xml:space="preserve">
+    <value>Serveur partenaire (Bilibili)</value>
+  </data>
+  <data name="GameServer_SchemePrefixOversea" xml:space="preserve">
+    <value>Serveur international</value>
+  </data>
+  <data name="AdvancedServerSwitch_DownloadSpeed" xml:space="preserve">
+    <value>Vitesse de téléchargement</value>
+  </data>
+  <data name="AdvancedServerSwitch_RemainingChunks" xml:space="preserve">
+    <value>Segments restants : {0}</value>
+  </data>
+  <data name="SpeedGraph_NoData" xml:space="preserve">
+    <value>Aucune donnée de vitesse disponible</value>
+  </data>
+  <data name="SectionGameAnnouncement" xml:space="preserve">
+    <value>Annonces du jeu</value>
+  </data>
+  <data name="GameAnnouncementViewModeTitle" xml:space="preserve">
+    <value>Mode d'affichage des annonces</value>
+  </data>
+  <data name="GameAnnouncementViewModeCaption" xml:space="preserve">
+    <value>Choisissez la méthode d'affichage des annonces du jeu</value>
+  </data>
+  <data name="GameAnnouncementViewModeNew" xml:space="preserve">
+    <value>Nouveau centre d'annonces</value>
+  </data>
+  <data name="GameAnnouncementViewModeClassic" xml:space="preserve">
+    <value>Page web officielle classique</value>
+  </data>
+  <data name="GameAnnouncement_Title" xml:space="preserve">
+    <value>Annonces du jeu</value>
+  </data>
+  <data name="GameAnnouncement_Loading" xml:space="preserve">
+    <value>Chargement des annonces en cours…</value>
+  </data>
+  <data name="GameAnnouncement_LoadFailed" xml:space="preserve">
+    <value>Échec du chargement des annonces. Vérifiez votre connexion et réessayez.</value>
+  </data>
+  <data name="GameAnnouncement_Retry" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="GameAnnouncement_Empty" xml:space="preserve">
+    <value>Aucune annonce</value>
+  </data>
+  <data name="GameAnnouncement_SearchPlaceholder" xml:space="preserve">
+    <value>Rechercher un titre d'annonce…</value>
+  </data>
+  <data name="GameAnnouncement_Refresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="GameAnnouncement_ClassicMode" xml:space="preserve">
+    <value>Page web classique</value>
+  </data>
+  <data name="GameAnnouncement_Back" xml:space="preserve">
+    <value>Retour</value>
+  </data>
+  <data name="GameAnnouncement_NoContent" xml:space="preserve">
+    <value>Cette annonce ne contient aucun texte</value>
+  </data>
+  <data name="GameAnnouncement_Region_CNGF01" xml:space="preserve">
+    <value>Célestia</value>
+  </data>
+  <data name="GameAnnouncement_Region_CNQD01" xml:space="preserve">
+    <value>Irminsul</value>
+  </data>
+  <data name="GameAnnouncement_Region_OSUSA" xml:space="preserve">
+    <value>Amérique</value>
+  </data>
+  <data name="GameAnnouncement_Region_OSEURO" xml:space="preserve">
+    <value>Europe</value>
+  </data>
+  <data name="GameAnnouncement_Region_OSASIA" xml:space="preserve">
+    <value>Asie</value>
+  </data>
+  <data name="GameAnnouncement_Region_OSCHT" xml:space="preserve">
+    <value>HK/MO/TW</value>
+  </data>
+  <data name="GameAnnouncement_TimeHoursBegin" xml:space="preserve">
+    <value>Commence dans {0} heure(s)</value>
+  </data>
+  <data name="GameAnnouncement_TimeHoursEnd" xml:space="preserve">
+    <value>Se termine dans {0} heure(s)</value>
+  </data>
+  <data name="GameAnnouncement_TimeDaysBegin" xml:space="preserve">
+    <value>Commence dans {0} jour(s)</value>
+  </data>
+  <data name="GameAnnouncement_TimeDaysEnd" xml:space="preserve">
+    <value>Se termine dans {0} jour(s)</value>
+  </data>
+  <data name="DeviceInfo_Device" xml:space="preserve">
+    <value>Appareil</value>
+  </data>
+  <data name="DeviceInfo_SeedIdInvalid" xml:space="preserve">
+    <value>seed_id doit être un GUID valide</value>
+  </data>
+  <data name="DeviceInfo_SeedTimeInvalid" xml:space="preserve">
+    <value>seed_time doit être un horodatage Unix valide en millisecondes</value>
+  </data>
+  <data name="Miyoushe_Title" xml:space="preserve">
+    <value>Miyoushe</value>
+  </data>
+  <data name="Miyoushe_CardHint" xml:space="preserve">
+    <value>Consultez les actualités officielles, les publications de la communauté et vos abonnements</value>
+  </data>
+  <data name="Miyoushe_Explore" xml:space="preserve">
+    <value>Explorer</value>
+  </data>
+  <data name="Miyoushe_Forum" xml:space="preserve">
+    <value>Accueil de la communauté</value>
+  </data>
+  <data name="Miyoushe_News" xml:space="preserve">
+    <value>Actualités officielles</value>
+  </data>
+  <data name="Miyoushe_Following" xml:space="preserve">
+    <value>Abonnements</value>
+  </data>
+  <data name="Miyoushe_Favorites" xml:space="preserve">
+    <value>Favoris Miyoushe</value>
+  </data>
+  <data name="Miyoushe_Library" xml:space="preserve">
+    <value>Mon contenu</value>
+  </data>
+  <data name="Miyoushe_Bookmarks" xml:space="preserve">
+    <value>Favoris locaux</value>
+  </data>
+  <data name="Miyoushe_History" xml:space="preserve">
+    <value>Historique</value>
+  </data>
+  <data name="Miyoushe_MyProfile" xml:space="preserve">
+    <value>Mon profil</value>
+  </data>
+  <data name="Miyoushe_User" xml:space="preserve">
+    <value>Profil de l'auteur</value>
+  </data>
+  <data name="Miyoushe_Topic" xml:space="preserve">
+    <value>Sujet</value>
+  </data>
+  <data name="Miyoushe_Collection" xml:space="preserve">
+    <value>Collection</value>
+  </data>
+  <data name="Miyoushe_Search" xml:space="preserve">
+    <value>Résultats de recherche</value>
+  </data>
+  <data name="Miyoushe_SearchHint" xml:space="preserve">
+    <value>Rechercher des publications ou coller un ID / lien Miyoushe</value>
+  </data>
+  <data name="Miyoushe_Guest" xml:space="preserve">
+    <value>Mode invité</value>
+  </data>
+  <data name="Miyoushe_GuestHint" xml:space="preserve">
+    <value>Les publications publiques sont accessibles sans connexion. Sélectionnez un compte de serveur chinois dans le lanceur pour vos abonnements et favoris.</value>
+  </data>
+  <data name="Miyoushe_AccountHint" xml:space="preserve">
+    <value>Le changement s'applique uniquement à cette fenêtre</value>
+  </data>
+  <data name="Miyoushe_LoginHint" xml:space="preserve">
+    <value>Connectez-vous à un compte de serveur chinois dans la gestion des comptes du lanceur, puis sélectionnez-le ici. Reconnectez-vous en cas d'expiration de session.</value>
+  </data>
+  <data name="Miyoushe_IdentityError" xml:space="preserve">
+    <value>L'empreinte d'appareil du compte est indisponible, bascule en mode invité. Reconnectez-vous dans la gestion des comptes et réessayez.</value>
+  </data>
+  <data name="Miyoushe_Refresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="Miyoushe_RefreshHint" xml:space="preserve">
+    <value>Actualiser la page actuelle (F5)</value>
+  </data>
+  <data name="Miyoushe_Refreshed" xml:space="preserve">
+    <value>Actualisé ({0})</value>
+  </data>
+  <data name="Miyoushe_Empty" xml:space="preserve">
+    <value>Aucune publication pour le moment</value>
+  </data>
+  <data name="Miyoushe_More" xml:space="preserve">
+    <value>Charger plus</value>
+  </data>
+  <data name="Miyoushe_SelectPost" xml:space="preserve">
+    <value>Sélectionnez une publication pour commencer la lecture</value>
+  </data>
+  <data name="Miyoushe_Save" xml:space="preserve">
+    <value>Enregistrer localement</value>
+  </data>
+  <data name="Miyoushe_CopyLink" xml:space="preserve">
+    <value>Copier le lien</value>
+  </data>
+  <data name="Miyoushe_Original" xml:space="preserve">
+    <value>Ouvrir la publication originale</value>
+  </data>
+  <data name="Miyoushe_Article" xml:space="preserve">
+    <value>Article</value>
+  </data>
+  <data name="Miyoushe_Comments" xml:space="preserve">
+    <value>Commentaires</value>
+  </data>
+  <data name="Miyoushe_HotReplies" xml:space="preserve">
+    <value>Meilleurs commentaires</value>
+  </data>
+  <data name="Miyoushe_LatestReplies" xml:space="preserve">
+    <value>Commentaires récents</value>
+  </data>
+  <data name="Miyoushe_OldestReplies" xml:space="preserve">
+    <value>Premiers commentaires</value>
+  </data>
+  <data name="Miyoushe_OnlyAuthor" xml:space="preserve">
+    <value>Auteur uniquement</value>
+  </data>
+  <data name="Miyoushe_Hot" xml:space="preserve">
+    <value>Populaire</value>
+  </data>
+  <data name="Miyoushe_Latest" xml:space="preserve">
+    <value>Récents</value>
+  </data>
+  <data name="Miyoushe_Featured" xml:space="preserve">
+    <value>En vedette</value>
+  </data>
+  <data name="Miyoushe_Notices" xml:space="preserve">
+    <value>Annonces</value>
+  </data>
+  <data name="Miyoushe_Events" xml:space="preserve">
+    <value>Événements</value>
+  </data>
+  <data name="Miyoushe_NoComments" xml:space="preserve">
+    <value>Aucun commentaire pour le moment</value>
+  </data>
+  <data name="Miyoushe_SubReplies" xml:space="preserve">
+    <value>Afficher {0} réponse(s)</value>
+  </data>
+  <data name="Miyoushe_Close" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="Miyoushe_Image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="Miyoushe_OpenImage" xml:space="preserve">
+    <value>Ouvrir l'image originale</value>
+  </data>
+  <data name="Miyoushe_LinkCopied" xml:space="preserve">
+    <value>Lien de la publication copié</value>
+  </data>
+  <data name="Miyoushe_SearchTooLong" xml:space="preserve">
+    <value>Le texte recherché ne doit pas dépasser 200 caractères</value>
+  </data>
+  <data name="Miyoushe_Retry" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="Miyoushe_Timeout" xml:space="preserve">
+    <value>Délai d'attente de la requête dépassé. Veuillez réessayer.</value>
+  </data>
+  <data name="Miyoushe_Verify" xml:space="preserve">
+    <value>Compléter la vérification de sécurité</value>
+  </data>
+  <data name="Miyoushe_RiskHint" xml:space="preserve">
+    <value>Miyoushe requiert une vérification de sécurité. Les requêtes sont suspendues. Complétez le captcha officiel pour reprendre l'opération.</value>
+  </data>
+  <data name="Miyoushe_VerifyHint" xml:space="preserve">
+    <value>Veuillez compléter le captcha officiel de Miyoushe. Fermez cette fenêtre pour annuler.</value>
+  </data>
+  <data name="Miyoushe_VerifyLoadError" xml:space="preserve">
+    <value>Échec du chargement du captcha. Vérifiez votre connexion et réessayez, ou effectuez la vérification sur le site officiel de Miyoushe.</value>
+  </data>
+  <data name="Miyoushe_VerifyCancelled" xml:space="preserve">
+    <value>Vérification annulée. Les requêtes restent suspendues. Cliquez sur Réessayer pour valider à nouveau.</value>
+  </data>
+  <data name="Miyoushe_LibraryError" xml:space="preserve">
+    <value>Impossible de lire les favoris locaux ou l'historique. Le fichier existant a été conservé.</value>
+  </data>
+  <data name="Miyoushe_Back" xml:space="preserve">
+    <value>Retour au niveau précédent</value>
+  </data>
+  <data name="Miyoushe_RightComments" xml:space="preserve">
+    <value>Commentaires latéraux</value>
+  </data>
+  <data name="Miyoushe_CommentsLayoutHint" xml:space="preserve">
+    <value>Affiche les commentaires dans le volet latéral droit si activé ; en dessous de la publication si désactivé</value>
+  </data>
+  <data name="Miyoushe_LoadingComments" xml:space="preserve">
+    <value>Chargement des commentaires en cours…</value>
+  </data>
+  <data name="Miyoushe_CommentsUnavailable" xml:space="preserve">
+    <value>Les commentaires sont indisponibles. Utilisez le message ci-dessus pour réessayer.</value>
+  </data>
+  <data name="Miyoushe_Like" xml:space="preserve">
+    <value>J'aime</value>
+  </data>
+  <data name="Miyoushe_Liked" xml:space="preserve">
+    <value>Aimé</value>
+  </data>
+  <data name="Miyoushe_PublishComment" xml:space="preserve">
+    <value>Commenter</value>
+  </data>
+  <data name="Miyoushe_Reply" xml:space="preserve">
+    <value>Répondre</value>
+  </data>
+  <data name="Miyoushe_ReplyTo" xml:space="preserve">
+    <value>Répondre à @{0}</value>
+  </data>
+  <data name="Miyoushe_CommentHint" xml:space="preserve">
+    <value>Rédigez votre commentaire (1 000 caractères max.)</value>
+  </data>
+  <data name="Miyoushe_SendComment" xml:space="preserve">
+    <value>Publier sur Miyoushe</value>
+  </data>
+  <data name="Miyoushe_Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Miyoushe_VerifyAndSend" xml:space="preserve">
+    <value>Vérifier et publier</value>
+  </data>
+  <data name="Miyoushe_Resubmit" xml:space="preserve">
+    <value>Publier à nouveau</value>
+  </data>
+  <data name="Miyoushe_CommentSent" xml:space="preserve">
+    <value>Commentaire envoyé ; affichage des commentaires récents</value>
+  </data>
+  <data name="Miyoushe_SubmissionUncertain" xml:space="preserve">
+    <value>Le résultat de l'envoi n'a pas pu être confirmé. Votre brouillon a été conservé. Vérifiez la publication originale avant de republier.</value>
+  </data>
+  <data name="Miyoushe_CommentRiskHint" xml:space="preserve">
+    <value>Miyoushe requiert une vérification de sécurité. Cliquez sur « Vérifier et publier » pour remplir le captcha officiel et soumettre votre commentaire.</value>
+  </data>
+  <data name="ModTrust_Title" xml:space="preserve">
+    <value>Confiance des signatures de code (AC FufuLauncher)</value>
+  </data>
+  <data name="ModTrust_Loading" xml:space="preserve">
+    <value>Lecture de l'état de confiance en cours…</value>
+  </data>
+  <data name="ModTrust_RefreshBtn" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="ModTrust_PackageMissing" xml:space="preserve">
+    <value>Package de confiance non déployé : placez le certificat et les manifestes dans Assets\Trust, ou cliquez sur « Mettre à jour maintenant » pour synchroniser depuis le serveur officiel.</value>
+  </data>
+  <data name="ModTrust_StatusFormat" xml:space="preserve">
+    <value>État actuel : {0}</value>
+  </data>
+  <data name="ModTrust_InstalledUser" xml:space="preserve">
+    <value>installé (utilisateur actuel)</value>
+  </data>
+  <data name="ModTrust_InstalledMachine" xml:space="preserve">
+    <value>installé (cet ordinateur)</value>
+  </data>
+  <data name="ModTrust_NotInstalled" xml:space="preserve">
+    <value>non installé</value>
+  </data>
+  <data name="ModTrust_InstallTitle" xml:space="preserve">
+    <value>Installation / Désinstallation du certificat</value>
+  </data>
+  <data name="ModTrust_InstallCaption" xml:space="preserve">
+    <value>Après l'installation, les signatures de code que nous émettons seront reconnues par Windows et ce lanceur. Vous pouvez les désinstaller à tout moment sans affecter les autres certificats.</value>
+  </data>
+  <data name="ModTrust_InstallUserBtn" xml:space="preserve">
+    <value>Installer (utilisateur)</value>
+  </data>
+  <data name="ModTrust_UninstallUserBtn" xml:space="preserve">
+    <value>Désinstaller (utilisateur)</value>
+  </data>
+  <data name="ModTrust_InstallMachineBtn" xml:space="preserve">
+    <value>Installer (ordinateur, admin)</value>
+  </data>
+  <data name="ModTrust_UninstallMachineBtn" xml:space="preserve">
+    <value>Désinstaller (ordinateur, admin)</value>
+  </data>
+  <data name="ModTrust_ScopeUser" xml:space="preserve">
+    <value>utilisateur actuel</value>
+  </data>
+  <data name="ModTrust_ScopeMachine" xml:space="preserve">
+    <value>ordinateur</value>
+  </data>
+  <data name="ModTrust_InstallConfirm" xml:space="preserve">
+    <value>Le certificat de la plateforme va être installé pour « {0} ». Les signatures de code que nous émettons seront reconnues. Voulez-vous continuer ?</value>
+  </data>
+  <data name="ModTrust_UninstallConfirm" xml:space="preserve">
+    <value>Le certificat de la plateforme va être désinstallé pour « {0} ». Les signatures de code que nous émettons ne seront plus reconnues. Voulez-vous continuer ?</value>
+  </data>
+  <data name="ModTrust_SyncTitle" xml:space="preserve">
+    <value>Mise à jour des informations de confiance</value>
+  </data>
+  <data name="ModTrust_SyncCaption" xml:space="preserve">
+    <value>Met à jour les informations de confiance des signatures de code depuis le serveur officiel.</value>
+  </data>
+  <data name="ModTrust_SyncBtn" xml:space="preserve">
+    <value>Mettre à jour maintenant</value>
+  </data>
+  <data name="ModTrust_SyncConfirm" xml:space="preserve">
+    <value>Les informations de confiance seront téléchargées depuis le serveur officiel et vérifiées. Elles ne seront pas appliquées en cas d'échec de vérification. Voulez-vous continuer ?</value>
+  </data>
+  <data name="ModTrust_StrictTitle" xml:space="preserve">
+    <value>Activer le blocage</value>
+  </data>
+  <data name="ModTrust_StrictConfirm" xml:space="preserve">
+    <value>Une fois activé, les fichiers qui échouent à la vérification de signature ne se chargeront plus, ce qui peut affecter vos plugins tiers. Voulez-vous continuer ?</value>
+  </data>
+  <data name="ModTrust_BlockedTitle" xml:space="preserve">
+    <value>Échec de vérification de signature de code</value>
+  </data>
+  <data name="ModTrust_BlockedMsg" xml:space="preserve">
+    <value>Ce fichier n'a pas passé la vérification de signature et son chargement a été bloqué :</value>
+  </data>
+  <data name="ModTrust_WarnTitle" xml:space="preserve">
+    <value>Avis de signature de code</value>
+  </data>
+  <data name="ModTrust_InstalledMachineEffective" xml:space="preserve">
+    <value>installé (ordinateur, s'applique à tous les utilisateurs)</value>
+  </data>
+  <data name="ModTrust_InstalledBoth" xml:space="preserve">
+    <value>installé (utilisateur actuel + ordinateur)</value>
+  </data>
+  <data name="ModTrust_MachineHint" xml:space="preserve">
+    <value>La portée utilisateur actuel est couverte par l'installation au niveau de l'ordinateur ; gérez l'installation et la désinstallation au niveau ordinateur.</value>
+  </data>
+  <data name="ModTrust_ModeTitle" xml:space="preserve">
+    <value>Action en cas de signature invalide</value>
+  </data>
+  <data name="ModTrust_ModeWarn" xml:space="preserve">
+    <value>Avertir uniquement</value>
+  </data>
+  <data name="ModTrust_ModeEnforce" xml:space="preserve">
+    <value>Bloquer</value>
+  </data>
+  <data name="BanCheck_KilledTitle" xml:space="preserve">
+    <value>Accès refusé</value>
+  </data>
+  <data name="BanCheck_KilledMessage" xml:space="preserve">
+    <value>Cet appareil a été banni de l'utilisation de FufuLauncher.{0}{0}UID : {1}{0}Raison : {2}{0}{0}Si vous pensez qu'il s'agit d'une erreur, vous pouvez soumettre un recours à l'adresse suivante (si l'UID affiche « - », laissez-le vide) :{0}{3}{0}{0}Voulez-vous ouvrir la page de recours maintenant ? Choisir « Non » fermera directement le lanceur.</value>
+  </data>
+  <data name="BanCheck_RevokedReason" xml:space="preserve">
+    <value>accès révoqué par le serveur</value>
+  </data>
+  <data name="BanCheck_BannedReason" xml:space="preserve">
+    <value>cet UID figure dans la liste de blocage du serveur</value>
+  </data>
+  <data name="GachaAnalysis_ReadingBoundRoles" xml:space="preserve">
+    <value>Recherche des personnages liés à Miyoushe en cours...</value>
+  </data>
+  <data name="GachaAnalysis_SelectRole" xml:space="preserve">
+    <value>Sélectionner un personnage</value>
+  </data>
+  <data name="GachaAnalysis_SelectRoleHint" xml:space="preserve">
+    <value>Veuillez choisir le personnage dont vous souhaitez récupérer l'historique des vœux. Les personnages Bilibili apparaissent sous « Irminsul ». Si votre personnage n'apparaît pas, annulez et vérifiez vos liaisons Miyoushe, ou utilisez « Obtenir depuis le jeu ».</value>
+  </data>
+  <data name="GachaAnalysis_SkyIsland" xml:space="preserve">
+    <value>Célestia (Officiel)</value>
+  </data>
+  <data name="GachaAnalysis_WorldTree" xml:space="preserve">
+    <value>Irminsul (Bilibili)</value>
+  </data>
+  <data name="GachaAnalysis_SkyIslandShort" xml:space="preserve">
+    <value>Célestia</value>
+  </data>
+  <data name="GachaAnalysis_WorldTreeShort" xml:space="preserve">
+    <value>Irminsul</value>
+  </data>
+  <data name="GameRole_Select" xml:space="preserve">
+    <value>Changer de personnage</value>
+  </data>
+  <data name="GameRole_Hint" xml:space="preserve">
+    <value>Définissez le personnage par défaut sur la page des rôles liés. Chaque fonctionnalité peut basculer indépendamment de serveur.</value>
+  </data>
+  <data name="GameRole_Refresh" xml:space="preserve">
+    <value>Actualiser les personnages liés</value>
+  </data>
+  <data name="GameRole_Unavailable" xml:space="preserve">
+    <value>Le personnage sélectionné ne figure plus dans la liste des liaisons. Veuillez sélectionner un autre personnage ou actualiser.</value>
+  </data>
+  <data name="GameRole_WidgetMismatch" xml:space="preserve">
+    <value>L'interface de secours des notes quotidiennes n'a pas pu confirmer le personnage sélectionné et son affichage a été suspendu. Veuillez activer les autorisations des notes pour ce personnage et réessayer.</value>
+  </data>
+  <data name="GameRole_SkyIsland" xml:space="preserve">
+    <value>Célestia</value>
+  </data>
+  <data name="GameRole_WorldTree" xml:space="preserve">
+    <value>Irminsul</value>
+  </data>
+  <data name="MiyousheQr_Title" xml:space="preserve">
+    <value>Scanner QR à l'écran</value>
+  </data>
+  <data name="MiyousheQr_Instructions" xml:space="preserve">
+    <value>« Numérisation unique » lit la zone sélectionnée une seule fois ; « Numérisation continue » surveille les nouveaux codes QR dans la zone. Une fois détecté, la connexion utilisera le compte Miyoushe actuel. Échap ou clic droit pour annuler la sélection.</value>
+  </data>
+  <data name="MiyousheQr_CurrentAccount" xml:space="preserve">
+    <value>Compte Miyoushe actuel</value>
+  </data>
+  <data name="MiyousheQr_Target" xml:space="preserve">
+    <value>Cible de connexion</value>
+  </data>
+  <data name="MiyousheQr_ConfirmHint" xml:space="preserve">
+    <value>Après confirmation, l'appareil affichant ce code QR sera connecté au compte ci-dessus.</value>
+  </data>
+  <data name="MiyousheQr_Capture" xml:space="preserve">
+    <value>Numériser une fois</value>
+  </data>
+  <data name="MiyousheQr_Confirm" xml:space="preserve">
+    <value>Confirmer la connexion</value>
+  </data>
+  <data name="MiyousheQr_SelectionHint" xml:space="preserve">
+    <value>Faites glisser pour encadrer le code QR · Échap ou clic droit pour annuler</value>
+  </data>
+  <data name="MiyousheQr_Genshin" xml:space="preserve">
+    <value>Genshin Impact</value>
+  </data>
+  <data name="MiyousheQr_StarRail" xml:space="preserve">
+    <value>Honkai: Star Rail</value>
+  </data>
+  <data name="MiyousheQr_Zzz" xml:space="preserve">
+    <value>Zenless Zone Zero</value>
+  </data>
+  <data name="MiyousheQr_Honkai3" xml:space="preserve">
+    <value>Honkai Impact 3rd</value>
+  </data>
+  <data name="MiyousheQr_Passport" xml:space="preserve">
+    <value>Pass miHoYo</value>
+  </data>
+  <data name="MiyousheQr_NoAccount" xml:space="preserve">
+    <value>Veuillez d'abord vous connecter à un compte Miyoushe dans le lanceur.</value>
+  </data>
+  <data name="MiyousheQr_CnOnly" xml:space="preserve">
+    <value>Veuillez basculer vers un compte Miyoushe du serveur chinois avant de numériser.</value>
+  </data>
+  <data name="MiyousheQr_CredentialsMissing" xml:space="preserve">
+    <value>Ce compte ne dispose pas des identifiants requis pour la numérisation. Veuillez vous reconnecter au lanceur à l'aide de l'application Miyoushe.</value>
+  </data>
+  <data name="MiyousheQr_AccountChanged" xml:space="preserve">
+    <value>Le compte Miyoushe actuel a changé. Veuillez sélectionner à nouveau le code QR.</value>
+  </data>
+  <data name="MiyousheQr_Expired" xml:space="preserve">
+    <value>Ce code QR a expiré. Veuillez l'actualiser sur l'appareil cible et le resélectionner.</value>
+  </data>
+  <data name="MiyousheQr_Unsupported" xml:space="preserve">
+    <value>Ce code QR de connexion n'est pas pris en charge. Sont compatibles les codes du Pass miHoYo ainsi que des serveurs chinois de Genshin Impact, Star Rail, Zenless Zone Zero et Honkai Impact 3rd.</value>
+  </data>
+  <data name="MiyousheQr_NotFound" xml:space="preserve">
+    <value>Aucun code QR détecté dans la zone sélectionnée. Veuillez encadrer l'intégralité du code avec des marges autour.</value>
+  </data>
+  <data name="MiyousheQr_Multiple" xml:space="preserve">
+    <value>Plusieurs codes QR détectés. Cliquez pour choisir celui que vous souhaitez utiliser pour la connexion. Échap ou clic droit pour annuler.</value>
+  </data>
+  <data name="MiyousheQr_Cancelled" xml:space="preserve">
+    <value>Sélection annulée.</value>
+  </data>
+  <data name="MiyousheQr_Recognizing" xml:space="preserve">
+    <value>Reconnaissance du code QR en cours…</value>
+  </data>
+  <data name="MiyousheQr_Ready" xml:space="preserve">
+    <value>Code QR reconnu. Vérifiez le compte et la cible de connexion, puis confirmez.</value>
+  </data>
+  <data name="MiyousheQr_Confirming" xml:space="preserve">
+    <value>Confirmation de la connexion en cours…</value>
+  </data>
+  <data name="MiyousheQr_Success" xml:space="preserve">
+    <value>Connexion confirmée. Veuillez vérifier l'appareil cible.</value>
+  </data>
+  <data name="MiyousheQr_ResultUnknown" xml:space="preserve">
+    <value>Impossible de confirmer le résultat de la connexion. Vérifiez d'abord l'appareil cible. Si vous n'êtes pas connecté, actualisez le code QR et resélectionnez-le.</value>
+  </data>
+  <data name="MiyousheQr_CaptureFailed" xml:space="preserve">
+    <value>Échec de la sélection d'écran ou de la lecture du code QR. Veuillez réessayer.</value>
+  </data>
+  <data name="MiyousheQr_HttpError" xml:space="preserve">
+    <value>Échec de la requête réseau du service de numérisation. Actualisez le code QR et réessayez.</value>
+  </data>
+  <data name="MiyousheQr_ResponseError" xml:space="preserve">
+    <value>Le service de numérisation a renvoyé une réponse inattendue. Actualisez le code QR et réessayez.</value>
+  </data>
+  <data name="MiyousheQr_Rejected" xml:space="preserve">
+    <value>La requête de numérisation a été rejetée. Le code QR a peut-être expiré ou les identifiants sont invalides. Actualisez le code QR ; si le problème persiste, reconnectez-vous à votre compte Miyoushe.</value>
+  </data>
+  <data name="MiyousheQr_Continuous" xml:space="preserve">
+    <value>Numérisation continue</value>
+  </data>
+  <data name="MiyousheQr_Stop" xml:space="preserve">
+    <value>Arrêter la numérisation</value>
+  </data>
+  <data name="MiyousheQr_AutoConfirm" xml:space="preserve">
+    <value>Confirmer la connexion automatiquement</value>
+  </data>
+  <data name="MiyousheQr_AutoConfirmHint" xml:space="preserve">
+    <value>Si coché avant la numérisation, tout nouveau code QR compatible sera immédiatement confirmé avec le compte Miyoushe actuel.</value>
+  </data>
+  <data name="MiyousheQr_Scanning" xml:space="preserve">
+    <value>En attente de nouveaux codes QR dans la zone, {0} connexion(s) confirmée(s). Cliquez sur « Arrêter la numérisation » pour terminer.</value>
+  </data>
+  <data name="MiyousheQr_StopAfterLogin" xml:space="preserve">
+    <value>Arrêter la numérisation après la connexion</value>
+  </data>
+  <data name="MiyousheQr_StopAfterLoginHint" xml:space="preserve">
+    <value>Si coché, la numérisation continue s'arrête et son cadre est retiré après une connexion réussie. Décochez pour continuer à numériser les codes QR suivants.</value>
+  </data>
+  <data name="MiyousheQr_Stopped" xml:space="preserve">
+    <value>Numérisation arrêtée.</value>
+  </data>
+  <data name="MiyousheQr_RegionUnavailable" xml:space="preserve">
+    <value>La zone sélectionnée n'est plus disponible. Veuillez resélectionner la zone du code QR.</value>
+  </data>
+  <data name="MiyousheQr_SessionLimit" xml:space="preserve">
+    <value>La session de numérisation continue a atteint sa limite. Veuillez redémarrer la numérisation.</value>
+  </data>
+  <data name="Checkin_Game_hkrpg_cn" xml:space="preserve">
+    <value>Honkai: Star Rail</value>
+  </data>
+  <data name="Checkin_Game_nap_cn" xml:space="preserve">
+    <value>Zenless Zone Zero</value>
+  </data>
+  <data name="Checkin_Game_bh3_cn" xml:space="preserve">
+    <value>Honkai Impact 3rd</value>
+  </data>
+  <data name="Checkin_Game_bh2_cn" xml:space="preserve">
+    <value>Houkai Gakuen 2</value>
+  </data>
+  <data name="Checkin_Game_nxx_cn" xml:space="preserve">
+    <value>Tears of Themis</value>
+  </data>
+  <data name="Checkin_RequestTooFrequent" xml:space="preserve">
+    <value>Requêtes trop fréquentes. Veuillez réessayer plus tard.</value>
+  </data>
+  <data name="Plugin_ResinRewardDisable_Title" xml:space="preserve">
+    <value>Désactiver un mode de récupération des récompenses</value>
+  </data>
+  <data name="Plugin_ResinRewardDisable_Content" xml:space="preserve">
+    <value>Désactiver la récupération des récompenses avec {0} signifie que {0} n'apparaîtra plus dans votre liste de récompenses. Vous ne pourrez plus obtenir de récompenses par ce biais.</value>
+  </data>
+  <data name="Plugin_ResinRewardDisable_Confirm" xml:space="preserve">
+    <value>Désactiver quand même</value>
+  </data>
+  <data name="Plugin_PreventDetectionPopupDisable_Title" xml:space="preserve">
+    <value>Avertissement avant désactivation d'une fonctionnalité</value>
+  </data>
+  <data name="Plugin_PreventDetectionPopupDisable_Content" xml:space="preserve">
+    <value>Désactiver « {0} » peut entraîner une déconnexion forcée du jeu dans certaines situations particulières.</value>
+  </data>
+  <data name="Plugin_SettingDisableRestore_Title" xml:space="preserve">
+    <value>Paramètres restaurés automatiquement</value>
+  </data>
+  <data name="Plugin_SettingDisableRestore_Content" xml:space="preserve">
+    <value>Les paramètres suivants ont été désactivés sans confirmation de l'avertissement et ont été automatiquement rétablis sur activé :
+{0}</value>
+  </data>
+  <data name="Gacha_Kpi_FourStarPulls" xml:space="preserve">
+    <value>Obtentions 4 étoiles</value>
+  </data>
+  <data name="Common_Confirm" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Common_CopyFailed_Format" xml:space="preserve">
+    <value>Échec de la copie : {0}</value>
+  </data>
+  <data name="Common_Loading" xml:space="preserve">
+    <value>Chargement...</value>
+  </data>
+  <data name="PluginSettings_DefaultPreset" xml:space="preserve">
+    <value>Profil par défaut</value>
+  </data>
+  <data name="LaunchConfig_PostLaunch_None" xml:space="preserve">
+    <value>Aucun</value>
+  </data>
+  <data name="Gacha_Pool_Weapon_FullName" xml:space="preserve">
+    <value>Vœux événements d'arme</value>
+  </data>
+  <data name="AdditionalProgram_SelectFailed_Format" xml:space="preserve">
+    <value>Échec de la sélection : {0}</value>
+  </data>
+  <data name="Common_Disabled" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="PluginStore_AccessKey" xml:space="preserve">
+    <value>Clé d'accès</value>
+  </data>
+  <data name="Account_LoggedInNoRole" xml:space="preserve">
+    <value>Compte connecté (aucun personnage lié)</value>
+  </data>
+  <data name="Account_CookieRefreshFailed" xml:space="preserve">
+    <value>Échec de l'actualisation du cookie</value>
+  </data>
+  <data name="PluginSettings_ConfigReadFailedTitle" xml:space="preserve">
+    <value>Échec de lecture de la configuration</value>
+  </data>
+  <data name="PluginSettings_FpsUnlockNotInstalled" xml:space="preserve">
+    <value>Le débloqueur de FPS n'est pas installé</value>
+  </data>
+  <data name="Gacha_Kpi_MonthlyAvg_Format" xml:space="preserve">
+    <value>Moyenne {0} vœux/mois</value>
+  </data>
+  <data name="Account_DefaultSignature" xml:space="preserve">
+    <value>Rien d'écrit pour le moment...</value>
+  </data>
+  <data name="Common_None" xml:space="preserve">
+    <value>Aucun</value>
+  </data>
+  <data name="Gacha_NoRecordsFetched" xml:space="preserve">
+    <value>Aucun enregistrement récupéré ; sauvegarde effectuée.</value>
+  </data>
+  <data name="Gacha_Pool_Character2_FullName" xml:space="preserve">
+    <value>Vœux événements de personnage - 2</value>
+  </data>
+  <data name="Gacha_Pool_Novice" xml:space="preserve">
+    <value>Vœux de débutant</value>
+  </data>
+  <data name="Help_InitFailed" xml:space="preserve">
+    <value>Échec de l'initialisation</value>
+  </data>
+  <data name="PluginStore_InstallPrivatePluginFailed_Format" xml:space="preserve">
+    <value>Échec de l'installation du plugin privé : {0}</value>
+  </data>
+  <data name="Account_LoggedIn" xml:space="preserve">
+    <value>Compte connecté</value>
+  </data>
+  <data name="PluginSettings_PresetNoHashHint" xml:space="preserve">
+    <value>Aucun hash enregistré dans ce profil ; impossible de vérifier la compatibilité</value>
+  </data>
+  <data name="Account_Server_Global" xml:space="preserve">
+    <value>Serveur mondial</value>
+  </data>
+  <data name="Account_LoginMiyoushe" xml:space="preserve">
+    <value>Se connecter à HoYoLAB</value>
+  </data>
+  <data name="PluginSettings_ParsePresetFailedDetail_Format" xml:space="preserve">
+    <value>Impossible d'analyser le fichier de profil
+Détails : {0}</value>
+  </data>
+  <data name="Common_JsonFile" xml:space="preserve">
+    <value>Fichier JSON</value>
+  </data>
+  <data name="Gacha_LocalDataLoaded" xml:space="preserve">
+    <value>Données locales et images chargées.</value>
+  </data>
+  <data name="Plugin_AddFailed_Format" xml:space="preserve">
+    <value>Échec de l'ajout : {0}</value>
+  </data>
+  <data name="Account_CookieCopySuccessDetail" xml:space="preserve">
+    <value>Le cookie a été copié avec succès dans le presse-papiers</value>
+  </data>
+  <data name="Common_Waiting" xml:space="preserve">
+    <value>Veuillez patienter...</value>
+  </data>
+  <data name="PluginSettings_UnknownPropertyValue_Format" xml:space="preserve">
+    <value>Valeur de propriété inconnue : {0}</value>
+  </data>
+  <data name="Gacha_CaptureFailed" xml:space="preserve">
+    <value>Échec de l'obtention du lien</value>
+  </data>
+  <data name="Common_DeleteFailed_Format" xml:space="preserve">
+    <value>Échec de la suppression : {0}</value>
+  </data>
+  <data name="PluginSettings_ConfigApplyFailedTitle" xml:space="preserve">
+    <value>Échec de l'application de la configuration</value>
+  </data>
+  <data name="Common_SaveFailed_Format" xml:space="preserve">
+    <value>Échec de l'enregistrement : {0}</value>
+  </data>
+  <data name="FilePicker_COMFailure" xml:space="preserve">
+    <value>Échec du sélecteur de fichiers. Si exécuté en tant qu'administrateur, essayez en utilisateur standard</value>
+  </data>
+  <data name="PluginSettings_DevPermissionRequired" xml:space="preserve">
+    <value>Permissions de développeur requises pour utiliser cette fonctionnalité</value>
+  </data>
+  <data name="Plugin_AddPlugin_Format" xml:space="preserve">
+    <value>Ajouter le plugin : {0}</value>
+  </data>
+  <data name="Common_CopySuccess" xml:space="preserve">
+    <value>Copié avec succès</value>
+  </data>
+  <data name="Common_Unknown" xml:space="preserve">
+    <value>Inconnu</value>
+  </data>
+  <data name="Gacha_Pool_Standard" xml:space="preserve">
+    <value>Vœux permanents</value>
+  </data>
+  <data name="Plugin_PluginFiles" xml:space="preserve">
+    <value>Fichiers de plugin</value>
+  </data>
+  <data name="Gacha_NoHistoryFoundTryCapture" xml:space="preserve">
+    <value>Aucun fichier d'historique trouvé ; veuillez tenter une capture</value>
+  </data>
+  <data name="Common_UnknownSize" xml:space="preserve">
+    <value>Taille inconnue</value>
+  </data>
+  <data name="PluginStore_EnterPrivateIdAndKey" xml:space="preserve">
+    <value>Veuillez saisir l'ID du plugin privé et la clé d'accès :</value>
+  </data>
+  <data name="Gacha_CaptureAppNotFound" xml:space="preserve">
+    <value>CaptureApp.exe introuvable</value>
+  </data>
+  <data name="Account_RefreshInfoFailed_Format" xml:space="preserve">
+    <value>Échec de l'actualisation des informations du compte : {0}</value>
+  </data>
+  <data name="Gacha_RoleNoRecords" xml:space="preserve">
+    <value>Aucun historique de vœux pour ce personnage</value>
+  </data>
+  <data name="Common_OperationFailed" xml:space="preserve">
+    <value>Échec de l'opération</value>
+  </data>
+  <data name="Gacha_UrlObtainedAutoLoading" xml:space="preserve">
+    <value>Lien obtenu, chargement automatique en cours...</value>
+  </data>
+  <data name="Common_Done" xml:space="preserve">
+    <value>Terminé !</value>
+  </data>
+  <data name="Account_LoginSuccess" xml:space="preserve">
+    <value>Connexion réussie</value>
+  </data>
+  <data name="Common_Install" xml:space="preserve">
+    <value>Installer</value>
+  </data>
+  <data name="PluginSettings_StateSaveFailedTitle" xml:space="preserve">
+    <value>Échec de l'enregistrement de l'état</value>
+  </data>
+  <data name="PluginSettings_StateSaveFailedDetail_Format" xml:space="preserve">
+    <value>Impossible d'enregistrer l'état d'activation, droits d'écriture manquants
+Détails : {0}</value>
+  </data>
+  <data name="PluginSettings_SwitchPresetWriteFailedDetail_Format" xml:space="preserve">
+    <value>Impossible d'écrire dans la configuration lors du changement de profil
+Détails : {0}</value>
+  </data>
+  <data name="Gacha_Kpi_PerPullCost" xml:space="preserve">
+    <value>Basé sur 160 Primo-gemmes par vœu</value>
+  </data>
+  <data name="Help_DocDownloadException_Format" xml:space="preserve">
+    <value>Erreur de téléchargement du document : {0}</value>
+  </data>
+  <data name="Gacha_Bucket_Pity" xml:space="preserve">
+    <value>Pity garantie</value>
+  </data>
+  <data name="Gacha_Kpi_DeepestPity" xml:space="preserve">
+    <value>Pity actuelle la plus haute</value>
+  </data>
+  <data name="PluginStore_InstallingPrivatePlugin_Format" xml:space="preserve">
+    <value>Installation du plugin privé : {0}</value>
+  </data>
+  <data name="Account_DataReadFailed" xml:space="preserve">
+    <value>Échec de la lecture des données du compte</value>
+  </data>
+  <data name="Account_LoginCancelled" xml:space="preserve">
+    <value>Connexion annulée</value>
+  </data>
+  <data name="Gacha_Pool_Character_FullName" xml:space="preserve">
+    <value>Vœux événements de personnage</value>
+  </data>
+  <data name="PluginStore_VersionTooLowMessage_Format" xml:space="preserve">
+    <value>Le plugin "{0}" nécessite la version du lanceur ≥ {1}, la version actuelle est {2}
+
+Veuillez mettre à jour le lanceur avant d'installer ce plugin.</value>
+  </data>
+  <data name="Common_Error_Format" xml:space="preserve">
+    <value>Erreur : {0}</value>
+  </data>
+  <data name="Gacha_DeletedUidRecordsDetail_Format" xml:space="preserve">
+    <value>Historique de vœux supprimé pour l'UID : {0}</value>
+  </data>
+  <data name="PluginSettings_UnknownPlugin" xml:space="preserve">
+    <value>Plugin inconnu</value>
+  </data>
+  <data name="Gacha_Pool_Character" xml:space="preserve">
+    <value>Événement de personnage</value>
+  </data>
+  <data name="Common_CopyFailed" xml:space="preserve">
+    <value>Échec de la copie</value>
+  </data>
+  <data name="Gacha_FetchingData" xml:space="preserve">
+    <value>Récupération des données...</value>
+  </data>
+  <data name="PluginSettings_ReadConfigFailedDetail_Format" xml:space="preserve">
+    <value>Impossible de lire le fichier de configuration
+Détails : {0}</value>
+  </data>
+  <data name="Gacha_ImportingProgress_Format" xml:space="preserve">
+    <value>Importation de l'enregistrement {0}...</value>
+  </data>
+  <data name="Common_UnknownError" xml:space="preserve">
+    <value>Erreur inconnue</value>
+  </data>
+  <data name="Common_OperationFailed_Format" xml:space="preserve">
+    <value>Échec de l'opération : {0}</value>
+  </data>
+  <data name="Gacha_FourStarPull" xml:space="preserve">
+    <value>Obtention 4 étoiles</value>
+  </data>
+  <data name="Gacha_Kpi_AllPoolFiveStar" xml:space="preserve">
+    <value>Tous les 5 étoiles de toutes les bannières</value>
+  </data>
+  <data name="PluginSettings_ImportFailedTitle" xml:space="preserve">
+    <value>Échec de l'importation</value>
+  </data>
+  <data name="Plugin_StateChanged_Format" xml:space="preserve">
+    <value>{0} : {1}</value>
+  </data>
+  <data name="Gacha_Items_Format" xml:space="preserve">
+    <value>{0} objets</value>
+  </data>
+  <data name="Help_NoDocumentSelected" xml:space="preserve">
+    <value>Aucun document sélectionné</value>
+  </data>
+  <data name="Gacha_InvalidUrlFormat" xml:space="preserve">
+    <value>Format de lien incorrect ; impossible d'extraire l'URL de l'API</value>
+  </data>
+  <data name="AutoClicker_AdminRequiredMessage" xml:space="preserve">
+    <value>L'autoclicker global nécessite des privilèges d'administrateur pour enregistrer les raccourcis et envoyer des événements de touche. Veuillez réexécuter en tant qu'administrateur.</value>
+  </data>
+  <data name="FilePicker_Filter_ImageOrVideo" xml:space="preserve">
+    <value>Images ou vidéos</value>
+  </data>
+  <data name="Account_LoadingUserInfo" xml:space="preserve">
+    <value>Chargement des informations utilisateur...</value>
+  </data>
+  <data name="PluginSettings_FpsUnlockEnabled" xml:space="preserve">
+    <value>Activé, déblocage FPS effectif</value>
+  </data>
+  <data name="Gacha_ExportSuccess_Format" xml:space="preserve">
+    <value>Exportation réussie, fichier enregistré sous : {0}</value>
+  </data>
+  <data name="Gacha_Pool_Chronicled" xml:space="preserve">
+    <value>Vœu nostalgie</value>
+  </data>
+  <data name="PluginSettings_StateSwitchFailedTitle" xml:space="preserve">
+    <value>Échec du changement d'état</value>
+  </data>
+  <data name="PluginSettings_ApplyFailedDetail_Format" xml:space="preserve">
+    <value>Impossible d'appliquer les modifications
+Détails : {0}</value>
+  </data>
+  <data name="PluginSettings_EnsurePluginDirConfigHint" xml:space="preserve">
+    <value>Assurez-vous que le dossier et config.ini existent dans le répertoire Plugins</value>
+  </data>
+  <data name="Gacha_Bucket_Lucky" xml:space="preserve">
+    <value>Chanceux (Tôt)</value>
+  </data>
+  <data name="Blank_DefaultAccountName_Format" xml:space="preserve">
+    <value>Compte_{0}_{1}</value>
+  </data>
+  <data name="PluginStore_ForceExecuteNotRecommended" xml:space="preserve">
+    <value>Forcer l'exécution (non recommandé)</value>
+  </data>
+  <data name="Gacha_CapturingReadingData" xml:space="preserve">
+    <value>Le programme de capture lit les données...</value>
+  </data>
+  <data name="Account_MaxAccounts_Format" xml:space="preserve">
+    <value>Vous pouvez ajouter jusqu'à {0} comptes</value>
+  </data>
+  <data name="Genshin_DiaryFailed_Format" xml:space="preserve">
+    <value>Échec de la requête ({0}) : {1}</value>
+  </data>
+  <data name="PluginSettings_AuthFailedTitle" xml:space="preserve">
+    <value>Échec de la vérification des permissions</value>
+  </data>
+  <data name="Blank_CurrentLoggedInAccount" xml:space="preserve">
+    <value>Compte actuellement connecté</value>
+  </data>
+  <data name="PluginStore_CaptchaTitle" xml:space="preserve">
+    <value>Vérification Captcha</value>
+  </data>
+  <data name="Gacha_Pool_Novice_FullName" xml:space="preserve">
+    <value>Vœux de débutant</value>
+  </data>
+  <data name="Account_OpeningLoginWindow" xml:space="preserve">
+    <value>Ouverture de la fenêtre de connexion...</value>
+  </data>
+  <data name="Gacha_Kpi_PrimogemsEstimate_Format" xml:space="preserve">
+    <value>~{0:N0} Primo-gemmes</value>
+  </data>
+  <data name="Gacha_UnknownFourStar" xml:space="preserve">
+    <value>4 étoiles inconnu</value>
+  </data>
+  <data name="Main_GenshinCheckinDone" xml:space="preserve">
+    <value>Enregistrement quotidien de Genshin Impact terminé</value>
+  </data>
+  <data name="PluginStore_LuaTestFailed_Format" xml:space="preserve">
+    <value>Échec du test du script Lua : {0}</value>
+  </data>
+  <data name="Main_LiveWallpaper" xml:space="preserve">
+    <value>Fond d'écran animé</value>
+  </data>
+  <data name="Gacha_NoDateRecords" xml:space="preserve">
+    <value>Aucune date enregistrée</value>
+  </data>
+  <data name="Gacha_Times_Format" xml:space="preserve">
+    <value>{0} fois</value>
+  </data>
+  <data name="Account_AddAccount" xml:space="preserve">
+    <value>Ajouter un compte</value>
+  </data>
+  <data name="Gacha_NoRecordsInFile" xml:space="preserve">
+    <value>Aucun enregistrement de vœux dans le fichier</value>
+  </data>
+  <data name="PluginSettings_PresetDeleteFailedDetail_Format" xml:space="preserve">
+    <value>Impossible de supprimer le fichier de profil ; fichier utilisé ou accès refusé
+Détails : {0}</value>
+  </data>
+  <data name="Gacha_Kpi_FiveStarPulls" xml:space="preserve">
+    <value>Obtentions 5 étoiles</value>
+  </data>
+  <data name="PluginStore_LogWriteFailed_Format" xml:space="preserve">
+    <value>Échec de l'écriture du journal : {0}</value>
+  </data>
+  <data name="PluginStore_VersionTooLowTitle" xml:space="preserve">
+    <value>Version trop ancienne</value>
+  </data>
+  <data name="AutoClicker_MissingAdminError" xml:space="preserve">
+    <value>Erreur : privilèges d'administrateur manquants, impossible de démarrer l'autoclicker</value>
+  </data>
+  <data name="Common_Notice" xml:space="preserve">
+    <value>Remarque</value>
+  </data>
+  <data name="PluginSettings_NoDescription" xml:space="preserve">
+    <value>Aucune description</value>
+  </data>
+  <data name="LaunchConfig_Monitor_Default" xml:space="preserve">
+    <value>Par défaut (non spécifié)</value>
+  </data>
+  <data name="PluginStore_LuaSecurityFailed_Format" xml:space="preserve">
+    <value>Le contrôle de sécurité Lua a échoué : {0}.</value>
+  </data>
+  <data name="PluginSettings_FuFuPluginNotInstalled" xml:space="preserve">
+    <value>FuFuPlugin n'est pas installé</value>
+  </data>
+  <data name="Gacha_Bucket_NearSoft" xml:space="preserve">
+    <value>Proche de la soft pity</value>
+  </data>
+  <data name="Gacha_Kpi_ActiveMonths" xml:space="preserve">
+    <value>Mois actifs</value>
+  </data>
+  <data name="PluginSettings_CurrentPresetDetail_Format" xml:space="preserve">
+    <value>Profil actuel : {0}</value>
+  </data>
+  <data name="Account_LoginError_Format" xml:space="preserve">
+    <value>Erreur de connexion : {0}</value>
+  </data>
+  <data name="AutoClicker_PleaseSetStopKey" xml:space="preserve">
+    <value>Veuillez définir un raccourci d'arrêt</value>
+  </data>
+  <data name="PluginStore_UnexpectedError_Format" xml:space="preserve">
+    <value>Erreur inattendue : {0}</value>
+  </data>
+  <data name="Account_RefreshingCookie" xml:space="preserve">
+    <value>Actualisation du cookie...</value>
+  </data>
+  <data name="Common_LoadFailed_Format" xml:space="preserve">
+    <value>Échec du chargement : {0}</value>
+  </data>
+  <data name="LaunchConfig_PostLaunch_MinimizeToTray" xml:space="preserve">
+    <value>Réduire dans la barre d'état</value>
+  </data>
+  <data name="Gacha_Pool_Weapon" xml:space="preserve">
+    <value>Événement d'arme</value>
+  </data>
+  <data name="PluginSettings_PresetMismatchResetDefault" xml:space="preserve">
+    <value>Le profil ne correspond pas à la version du plugin ; réinitialisé par défaut</value>
+  </data>
+  <data name="Gacha_StartCapture" xml:space="preserve">
+    <value>Démarrer la capture</value>
+  </data>
+  <data name="PluginStore_PrivatePluginTitle" xml:space="preserve">
+    <value>Plugin privé</value>
+  </data>
+  <data name="Account_NoAccount" xml:space="preserve">
+    <value>Aucun compte</value>
+  </data>
+  <data name="Gacha_UnsupportedUigfVersion_Format" xml:space="preserve">
+    <value>Version UIGF non prise en charge : {0}</value>
+  </data>
+  <data name="Gacha_Pulls_Format" xml:space="preserve">
+    <value>{0} vœux</value>
+  </data>
+  <data name="AdditionalProgram_FileNotFoundOrInaccessible" xml:space="preserve">
+    <value>Le fichier n'existe pas ou est inaccessible</value>
+  </data>
+  <data name="Account_DeleteFailed_Format" xml:space="preserve">
+    <value>Échec de la suppression : {0}</value>
+  </data>
+  <data name="PluginStore_ScriptTimeout" xml:space="preserve">
+    <value>Délai d'exécution du script dépassé (&gt;5s)</value>
+  </data>
+  <data name="AdditionalProgram_ApplyFailed_Format" xml:space="preserve">
+    <value>Échec de l'application : {0}</value>
+  </data>
+  <data name="Plugin_OperationFailedFileExists" xml:space="preserve">
+    <value>Échec de l'opération : le fichier existe déjà</value>
+  </data>
+  <data name="Gacha_SwitchedToUid_Format" xml:space="preserve">
+    <value>Basculé vers l'UID : {0}</value>
+  </data>
+  <data name="AutoClicker_SecurityWarningMessage" xml:space="preserve">
+    <value>L'activation de l'autoclicker installe des hooks clavier et souris pouvant être interceptés par des antivirus. Confirmer l'activation ?</value>
+  </data>
+  <data name="Main_WallpaperSwitch" xml:space="preserve">
+    <value>Changement de fond d'écran</value>
+  </data>
+  <data name="Plugin_UnrecognizedFile" xml:space="preserve">
+    <value>Fichier non reconnu</value>
+  </data>
+  <data name="Plugin_Deleted_Format" xml:space="preserve">
+    <value>Supprimé : {0}</value>
+  </data>
+  <data name="Account_CookieRefreshSuccess" xml:space="preserve">
+    <value>Cookie actualisé avec succès</value>
+  </data>
+  <data name="PluginSettings_PresetMatchWellHint" xml:space="preserve">
+    <value>Le profil correspond bien au plugin actuel</value>
+  </data>
+  <data name="Gacha_SelectRolePrompt" xml:space="preserve">
+    <value>Veuillez sélectionner un personnage dans la liste déroulante.</value>
+  </data>
+  <data name="Plugin_AddFailedAlreadyExists" xml:space="preserve">
+    <value>Échec de l'ajout : le plugin existe déjà</value>
+  </data>
+  <data name="Common_Enabled" xml:space="preserve">
+    <value>Activé</value>
+  </data>
+  <data name="Account_AddAccountFailed_Format" xml:space="preserve">
+    <value>Échec de l'ajout du compte : {0}</value>
+  </data>
+  <data name="Gacha_Pool_Chronicled_FullName" xml:space="preserve">
+    <value>Vœu nostalgie</value>
+  </data>
+  <data name="Common_ExecutableFiles" xml:space="preserve">
+    <value>Fichiers exécutables</value>
+  </data>
+  <data name="Gacha_NoFiveStarPity" xml:space="preserve">
+    <value>Aucune pity 5 étoiles</value>
+  </data>
+  <data name="Gacha_ExportSuccessDetail_Format" xml:space="preserve">
+    <value>{0} enregistrements exportés avec succès vers {1} ({2})</value>
+  </data>
+  <data name="Gacha_ImportFailed_Format" xml:space="preserve">
+    <value>Échec de l'importation : [{0}] {1}</value>
+  </data>
+  <data name="Genshin_RoleMismatch" xml:space="preserve">
+    <value>Le personnage renvoyé ne correspond pas à la sélection actuelle ; affichage interrompu.</value>
+  </data>
+  <data name="Main_GenshinCheckinTitle" xml:space="preserve">
+    <value>Enregistrement Genshin</value>
+  </data>
+  <data name="PluginSettings_PresetSwitchedTitle" xml:space="preserve">
+    <value>Profil changé</value>
+  </data>
+  <data name="PluginSettings_PartialEnabled" xml:space="preserve">
+    <value>Activé, certaines fonctionnalités sont actives</value>
+  </data>
+  <data name="Gacha_ReadingUigf" xml:space="preserve">
+    <value>Lecture du fichier UIGF...</value>
+  </data>
+  <data name="Common_NotFound" xml:space="preserve">
+    <value>Introuvable</value>
+  </data>
+  <data name="Gacha_CurrentDeepest_Format" xml:space="preserve">
+    <value>Actuelle la plus haute : {0}</value>
+  </data>
+  <data name="Account_CookieCopied" xml:space="preserve">
+    <value>Cookie copié dans le presse-papiers</value>
+  </data>
+  <data name="Account_LoggedInTo_Format" xml:space="preserve">
+    <value>Connecté en tant que {0}</value>
+  </data>
+  <data name="Gacha_AllRarityRecords" xml:space="preserve">
+    <value>Tous les enregistrements 1-5 étoiles</value>
+  </data>
+  <data name="Blank_CannotReadRegistry" xml:space="preserve">
+    <value>Impossible de lire le registre</value>
+  </data>
+  <data name="PluginSettings_ConfigApplyFailedDetail_Format" xml:space="preserve">
+    <value>Impossible d'écrire le profil dans la configuration, permissions manquantes
+Détails : {0}</value>
+  </data>
+  <data name="Blank_PermissionOrOccupied_GamePath" xml:space="preserve">
+    <value>Permissions insuffisantes ou fichier utilisé ; veuillez resélectionner le chemin du jeu en tant qu'utilisateur standard</value>
+  </data>
+  <data name="PluginSettings_SaveFailedTitle" xml:space="preserve">
+    <value>Échec de l'enregistrement des paramètres</value>
+  </data>
+  <data name="Account_OpeningFreezePage" xml:space="preserve">
+    <value>Ouverture de la page de suspension du compte...</value>
+  </data>
+  <data name="AutoClicker_StoppedByHotkey" xml:space="preserve">
+    <value>Arrêté via le raccourci</value>
+  </data>
+  <data name="Common_DeleteSuccess" xml:space="preserve">
+    <value>Supprimé avec succès</value>
+  </data>
+  <data name="Blank_CurrentAccount" xml:space="preserve">
+    <value>Compte actuel</value>
+  </data>
+  <data name="AdditionalProgram_PathInvalid" xml:space="preserve">
+    <value>Chemin non valide</value>
+  </data>
+  <data name="Gacha_Rarity_3Star" xml:space="preserve">
+    <value>3 étoiles</value>
+  </data>
+  <data name="Gacha_Kpi_TotalPulls" xml:space="preserve">
+    <value>Vœux totaux</value>
+  </data>
+  <data name="Account_NoValidCookie" xml:space="preserve">
+    <value>Aucun cookie valide trouvé</value>
+  </data>
+  <data name="Gacha_ImportDone_Format" xml:space="preserve">
+    <value>Importation terminée ({0} enregistrements) ; chargement des images...</value>
+  </data>
+  <data name="Account_NoLoginInfo" xml:space="preserve">
+    <value>Informations de connexion introuvables</value>
+  </data>
+  <data name="Diagnostics_LaunchGameSuggestion" xml:space="preserve">
+    <value>Veuillez lancer le jeu une fois avant de réessayer</value>
+  </data>
+  <data name="Gacha_FetchingMetadata" xml:space="preserve">
+    <value>Récupération des métadonnées d'objets et des bannières...</value>
+  </data>
+  <data name="LaunchConfig_Monitor_Format" xml:space="preserve">
+    <value>Moniteur {0}{1} ({2}x{3})</value>
+  </data>
+  <data name="AutoClicker_StopBeforeStart" xml:space="preserve">
+    <value>Veuillez arrêter l'autoclicker avant de le relancer</value>
+  </data>
+  <data name="Gacha_CapturingOpenRecordInGame" xml:space="preserve">
+    <value>Capture en cours... Veuillez ouvrir l'historique des vœux dans le jeu</value>
+  </data>
+  <data name="Gacha_Kpi_WorstFiveStar" xml:space="preserve">
+    <value>5 étoiles le plus difficile</value>
+  </data>
+  <data name="AdditionalProgram_InvalidPathCheckExe" xml:space="preserve">
+    <value>Chemin non valide ; vérifiez que le fichier existe et est au format .exe</value>
+  </data>
+  <data name="Plugin_RefreshList" xml:space="preserve">
+    <value>Actualiser la liste</value>
+  </data>
+  <data name="AdditionalProgram_PathEmpty" xml:space="preserve">
+    <value>Le chemin est vide</value>
+  </data>
+  <data name="Main_InitViewFailed_Format" xml:space="preserve">
+    <value>Impossible d'initialiser la vue : {0}</value>
+  </data>
+  <data name="Blank_SelectPathFailed_Format" xml:space="preserve">
+    <value>Échec de la sélection du chemin : {0}</value>
+  </data>
+  <data name="PluginSettings_PresetSaveFailedDetail_Format" xml:space="preserve">
+    <value>Impossible d'enregistrer le fichier de profil, droits d'écriture manquants
+Détails : {0}</value>
+  </data>
+  <data name="Account_SwitchSuccess" xml:space="preserve">
+    <value>Compte changé avec succès</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Gacha_ExportFailed_Format" xml:space="preserve">
+    <value>Échec de l'exportation : {0}</value>
+  </data>
+  <data name="Gacha_StopCapture" xml:space="preserve">
+    <value>Arrêter la capture</value>
+  </data>
+  <data name="Gacha_ReadHistoryFailed_Format" xml:space="preserve">
+    <value>Échec de la lecture de l'historique : {0}</value>
+  </data>
+  <data name="PluginSettings_ModifyExtensionFailedDetail_Format" xml:space="preserve">
+    <value>Impossible de modifier l'extension du plugin
+Détails : {0}</value>
+  </data>
+  <data name="AdditionalProgram_PermissionOrOccupied" xml:space="preserve">
+    <value>Permissions insuffisantes ou fichier utilisé ; veuillez resélectionner en tant qu'utilisateur standard</value>
+  </data>
+  <data name="PluginSettings_ConfigUpdateFailedTitle" xml:space="preserve">
+    <value>Échec de mise à jour de la configuration</value>
+  </data>
+  <data name="Common_DeleteFailed" xml:space="preserve">
+    <value>Échec de la suppression</value>
+  </data>
+  <data name="Help_FetchDocHttpError_Format" xml:space="preserve">
+    <value>Impossible de récupérer le document (HTTP {0})</value>
+  </data>
+  <data name="AdditionalProgram_PathApplied" xml:space="preserve">
+    <value>Chemin appliqué</value>
+  </data>
+  <data name="PluginStore_PrivatePluginKeyPrompt_Format" xml:space="preserve">
+    <value>Le plugin "{0}" (ID: {1}) est privé. Entrez la clé d'accès pour continuer l'installation :</value>
+  </data>
+  <data name="Help_LoadTreeFailed_Format" xml:space="preserve">
+    <value>Impossible de charger l'arborescence : {0}</value>
+  </data>
+  <data name="Common_OpenFailed_Format" xml:space="preserve">
+    <value>Échec de l'ouverture : {0}</value>
+  </data>
+  <data name="PluginStore_LuaTestSuccess" xml:space="preserve">
+    <value>Test du script Lua réussi</value>
+  </data>
+  <data name="Plugin_SwitchStateFailed_Format" xml:space="preserve">
+    <value>Échec du changement d'état : {0}</value>
+  </data>
+  <data name="Gacha_NoDataToExport" xml:space="preserve">
+    <value>Aucune donnée à exporter</value>
+  </data>
+  <data name="Account_OpeningDailyNote" xml:space="preserve">
+    <value>Ouverture des notes quotidiennes de Genshin...</value>
+  </data>
+  <data name="Gacha_HistoryLoadedAutoFetching" xml:space="preserve">
+    <value>Lien historique chargé, préparation de la capture...</value>
+  </data>
+  <data name="FilePicker_Filter_Audio" xml:space="preserve">
+    <value>Fichiers audio</value>
+  </data>
+  <data name="Common_OperationSuccess" xml:space="preserve">
+    <value>Opération réussie</value>
+  </data>
+  <data name="PluginSettings_PresetSaveFailedTitle" xml:space="preserve">
+    <value>Échec de l'enregistrement du profil</value>
+  </data>
+  <data name="Gacha_DeletedUidRecords_Format" xml:space="preserve">
+    <value>Enregistrements supprimés pour l'UID : {0}</value>
+  </data>
+  <data name="Gacha_FetchingPoolMetadata" xml:space="preserve">
+    <value>Récupération des métadonnées de bannières...</value>
+  </data>
+  <data name="PluginStore_LuaExecutionError_Format" xml:space="preserve">
+    <value>Erreur d'exécution Lua : {0}</value>
+  </data>
+  <data name="PluginSettings_PresetDeleteFailedTitle" xml:space="preserve">
+    <value>Échec de la suppression du profil</value>
+  </data>
+  <data name="Account_PleaseLogin" xml:space="preserve">
+    <value>Veuillez d'abord vous connecter</value>
+  </data>
+  <data name="Gacha_UnrecognizedUigfVersion" xml:space="preserve">
+    <value>Version UIGF non reconnue ; vérifiez le format du fichier</value>
+  </data>
+  <data name="PluginStore_VerifyingPrivatePlugin" xml:space="preserve">
+    <value>Vérification du plugin privé...</value>
+  </data>
+  <data name="Gacha_NoFiveStarRecords" xml:space="preserve">
+    <value>Aucun enregistrement 5 étoiles</value>
+  </data>
+  <data name="Common_GotIt" xml:space="preserve">
+    <value>Compris</value>
+  </data>
+  <data name="Gacha_NoAccountSelected" xml:space="preserve">
+    <value>Aucun compte sélectionné</value>
+  </data>
+  <data name="Gacha_Pool_Standard_FullName" xml:space="preserve">
+    <value>Vœux permanents</value>
+  </data>
+  <data name="PluginStore_InstallPrivatePluginTitle" xml:space="preserve">
+    <value>Installer un plugin privé</value>
+  </data>
+  <data name="Gacha_Rarity_5Star" xml:space="preserve">
+    <value>5 étoiles</value>
+  </data>
+  <data name="Common_Opened" xml:space="preserve">
+    <value>Ouvert</value>
+  </data>
+  <data name="Account_ReLogin" xml:space="preserve">
+    <value>Se reconnecter</value>
+  </data>
+  <data name="AdditionalProgram_ExeNotFoundOrInvalid" xml:space="preserve">
+    <value>Le fichier n'existe pas ou n'est pas un fichier .exe valide</value>
+  </data>
+  <data name="Account_OpeningSecurityCenter" xml:space="preserve">
+    <value>Ouverture du centre de sécurité du compte...</value>
+  </data>
+  <data name="Common_DetailInfo_Format" xml:space="preserve">
+    <value>Détails : {0}</value>
+  </data>
+  <data name="Gacha_CaptureStoppedByUser" xml:space="preserve">
+    <value>La capture a été arrêtée manuellement</value>
+  </data>
+  <data name="PluginStore_CaptchaDone" xml:space="preserve">
+    <value>Vérification terminée</value>
+  </data>
+  <data name="PluginSettings_PresetHashMismatchHint" xml:space="preserve">
+    <value>Le hash du plugin dans le profil ne correspond pas ; il peut provenir d'une autre version</value>
+  </data>
+  <data name="Gacha_Kpi_FiveStarAvg" xml:space="preserve">
+    <value>Moyenne par 5 étoiles</value>
+  </data>
+  <data name="Main_GameTerminateFailed" xml:space="preserve">
+    <value>Échec de l'arrêt</value>
+  </data>
+  <data name="Gacha_InvalidUrl" xml:space="preserve">
+    <value>Lien de vœux invalide</value>
+  </data>
+  <data name="Gacha_AccountNoRecords" xml:space="preserve">
+    <value>Ce compte ne possède aucun historique de vœux</value>
+  </data>
+  <data name="Main_LiveWallpaperNotSupported" xml:space="preserve">
+    <value>Le fond d'écran animé n'est pas pris en charge dans ce format de prévisualisation.</value>
+  </data>
+  <data name="AutoClicker_ConfirmEnable" xml:space="preserve">
+    <value>Confirmer l'activation</value>
+  </data>
+  <data name="Common_Ready" xml:space="preserve">
+    <value>Prêt</value>
+  </data>
+  <data name="Gacha_Kpi_PrimogemsCost" xml:space="preserve">
+    <value>Estimation Primo-gemmes</value>
+  </data>
+  <data name="PluginSettings_RefreshingView" xml:space="preserve">
+    <value>Actualisation de la vue...</value>
+  </data>
+  <data name="PluginSettings_UnknownDeveloper" xml:space="preserve">
+    <value>Développeur inconnu</value>
+  </data>
+  <data name="Gacha_ExportingUigf" xml:space="preserve">
+    <value>Exportation du fichier UIGF...</value>
+  </data>
+  <data name="FilePicker_CannotOpen" xml:space="preserve">
+    <value>Impossible d'ouvrir le sélecteur de fichiers</value>
+  </data>
+  <data name="Account_Server_CN" xml:space="preserve">
+    <value>Serveur chinois</value>
+  </data>
+  <data name="Account_LogoutFailed_Format" xml:space="preserve">
+    <value>Échec de la déconnexion : {0}</value>
+  </data>
+  <data name="Gacha_FetchingType_Format" xml:space="preserve">
+    <value>Récupération de {0}...</value>
+  </data>
+  <data name="Gacha_Rarity_4Star" xml:space="preserve">
+    <value>4 étoiles</value>
+  </data>
+  <data name="Gacha_Bucket_Middle" xml:space="preserve">
+    <value>Milieu</value>
+  </data>
+  <data name="Gacha_Kpi_BestFiveStar" xml:space="preserve">
+    <value>5 étoiles le plus chanceux</value>
+  </data>
+  <data name="Help_SelectTopicHint" xml:space="preserve">
+    <value>Sélectionnez un élément dans le menu pour afficher les détails</value>
+  </data>
+  <data name="PluginStore_SecurityViolation_Format" xml:space="preserve">
+    <value>Violation de la politique de sécurité : {0}</value>
+  </data>
+  <data name="PluginStore_PluginId" xml:space="preserve">
+    <value>ID du plugin</value>
+  </data>
+  <data name="LaunchConfig_PostLaunch_Exit" xml:space="preserve">
+    <value>Fermer le lanceur</value>
+  </data>
+  <data name="Gacha_UnknownFiveStar" xml:space="preserve">
+    <value>5 étoiles inconnu</value>
+  </data>
+  <data name="AutoClicker_AdminRequiredTitle" xml:space="preserve">
+    <value>Privilèges d'administrateur requis</value>
+  </data>
+  <data name="PluginSettings_PresetNoPluginHashHint" xml:space="preserve">
+    <value>Fichier de plugin introuvable ou hash incalculable ; compatibilité invérifiable</value>
+  </data>
+  <data name="Gacha_IncompleteRecordsInFile" xml:space="preserve">
+    <value>Enregistrements incomplets dans le fichier (id/item_id/time/gacha_type manquant) ; vérifiez le format</value>
+  </data>
+  <data name="Gacha_StopFailed_Format" xml:space="preserve">
+    <value>Échec de l'arrêt : {0}</value>
+  </data>
+  <data name="Gacha_Kpi_FiveStarCharAvg" xml:space="preserve">
+    <value>Moyenne par personnage 5 étoiles</value>
+  </data>
+  <data name="Plugin_LoadDoneCount_Format" xml:space="preserve">
+    <value>Chargement terminé, {0} plugins au total</value>
+  </data>
+  <data name="Account_CookieRefreshFailed_Format" xml:space="preserve">
+    <value>Échec de l'actualisation du cookie : {0}</value>
+  </data>
+  <data name="Gacha_NoValidRecordsInFile" xml:space="preserve">
+    <value>Aucun enregistrement de vœux valide trouvé dans le fichier</value>
+  </data>
+  <data name="Gacha_Bucket_Anomaly" xml:space="preserve">
+    <value>Enregistrement anormal</value>
+  </data>
+  <data name="Common_Initializing" xml:space="preserve">
+    <value>Initialisation...</value>
+  </data>
+  <data name="Account_User_Format" xml:space="preserve">
+    <value>Utilisateur {0}</value>
+  </data>
+  <data name="Gacha_AuthCode1016" xml:space="preserve">
+    <value>Non autorisé par HoYoLAB (code 1016). Vérifiez la liaison ou utilisez « Obtenir via le jeu ».</value>
+  </data>
+  <data name="Gacha_NoBoundRoleFound" xml:space="preserve">
+    <value>Aucun personnage lié trouvé. Connectez-vous à HoYoLAB avec le bon compte ou utilisez « Obtenir via le jeu ».</value>
+  </data>
+  <data name="Gacha_NoNewRecordsKeptExisting_Format" xml:space="preserve">
+    <value>Aucun nouvel enregistrement pour l'UID {0} ; données existantes conservées.</value>
+  </data>
+  <data name="Gacha_LocalHistoryLoaded" xml:space="preserve">
+    <value>Historique local chargé</value>
+  </data>
+  <data name="Gacha_ImportCancelledExistingUnchanged" xml:space="preserve">
+    <value>Importation annulée ; données existantes inchangées.</value>
+  </data>
+  <data name="Gacha_FetchDoneCheckingImages_Format" xml:space="preserve">
+    <value>Récupération terminée pour l'UID {0} ({1} enregistrements) ; vérification des images...</value>
+  </data>
+  <data name="Gacha_AuthCode1002" xml:space="preserve">
+    <value>HoYoLAB a refusé les paramètres (code 1002). Essayez « Obtenir via le jeu ».</value>
+  </data>
+  <data name="Gacha_NoRecordsKeptExisting" xml:space="preserve">
+    <value>Aucun historique de vœux trouvé ; données existantes conservées. Vérifiez en jeu.</value>
+  </data>
+  <data name="Gacha_ReadConfigFailed_Format" xml:space="preserve">
+    <value>Échec de la lecture de la configuration : {0}</value>
+  </data>
+  <data name="Gacha_FetchPoolRecordsProgress_Format" xml:space="preserve">
+    <value>Récupération des vœux de {0}... ({1} récupérés)</value>
+  </data>
+  <data name="Gacha_PleaseEnterValidUrl" xml:space="preserve">
+    <value>Veuillez entrer un lien de vœux valide</value>
+  </data>
+  <data name="Gacha_GenAuthKeyFull" xml:space="preserve">
+    <value>Génération de la clé d'authentification (mise à jour complète)...</value>
+  </data>
+  <data name="Gacha_MultiAccountMismatchError" xml:space="preserve">
+    <value>Des bannières différentes ont renvoyé des comptes différents ; importation interrompue.</value>
+  </data>
+  <data name="Gacha_WaitingForData" xml:space="preserve">
+    <value>En attente de données...</value>
+  </data>
+  <data name="Diagnostics_InitServiceFailed" xml:space="preserve">
+    <value>Échec de l'initialisation du service de diagnostic</value>
+  </data>
+  <data name="Account_OpeningGenshinData" xml:space="preserve">
+    <value>Ouverture de la fenêtre de données Genshin...</value>
+  </data>
+  <data name="Gacha_AddNewUser" xml:space="preserve">
+    <value>+ Ajouter un nouvel utilisateur</value>
+  </data>
+  <data name="Common_Unnamed" xml:space="preserve">
+    <value>Sans titre</value>
+  </data>
+  <data name="Gacha_PoolCountNextPool_Format" xml:space="preserve">
+    <value>{0} : {1} entrées, récupération des vœux de {2}...</value>
+  </data>
+  <data name="Gacha_RefreshingMetadata" xml:space="preserve">
+    <value>Actualisation des métadonnées des personnages, armes et bannières...</value>
+  </data>
+  <data name="Gacha_InvalidClipboardContent" xml:space="preserve">
+    <value>Contenu du presse-papiers invalide</value>
+  </data>
+  <data name="Gacha_RoleUidMismatchError" xml:space="preserve">
+    <value>L'UID récupéré ne correspond pas au personnage sélectionné ; importation interrompue.</value>
+  </data>
+  <data name="Gacha_AuthCheckLoginSuffix" xml:space="preserve">
+    <value> Veuillez vérifier l'état de connexion HoYoLAB ou utiliser « Obtenir via le jeu ».</value>
+  </data>
+  <data name="Account_LoadAccountFailed_Format" xml:space="preserve">
+    <value>Échec du chargement des informations du compte : {0}</value>
+  </data>
+  <data name="Common_ExportSuccess" xml:space="preserve">
+    <value>Exportation réussie</value>
+  </data>
+  <data name="Gacha_AnalysisCompleted" xml:space="preserve">
+    <value>Analyse terminée !</value>
+  </data>
+  <data name="Gacha_GenAuthKeyIncremental" xml:space="preserve">
+    <value>Génération de la clé d'authentification (mise à jour incrémentielle)...</value>
+  </data>
+  <data name="Gacha_SelectRoleInSwitch" xml:space="preserve">
+    <value>Veuillez d'abord sélectionner un personnage dans le sélecteur.</value>
+  </data>
+  <data name="Gacha_ReadClipboardFailed" xml:space="preserve">
+    <value>Échec de la lecture du presse-papiers</value>
+  </data>
+  <data name="Common_ExportFailed" xml:space="preserve">
+    <value>Échec de l'exportation</value>
+  </data>
+  <data name="Gacha_NoAccountBoundToUid_Format" xml:space="preserve">
+    <value>Aucun compte HoYoLAB lié à l'UID {0}. Vérifiez la liaison ou utilisez « Obtenir via le jeu ».</value>
+  </data>
+  <data name="Gacha_RoleSwitchedDiscardOld" xml:space="preserve">
+    <value>Personnage changé ; résultats précédents ignorés.</value>
+  </data>
+  <data name="Gacha_StartCaptureApp" xml:space="preserve">
+    <value>Lancer l'outil de capture</value>
+  </data>
+  <data name="Plugin_RenameFailedExists" xml:space="preserve">
+    <value>Échec du renommage : le nom de dossier existe déjà</value>
+  </data>
+  <data name="PluginStore_DownloadVerification" xml:space="preserve">
+    <value>Vérification de téléchargement</value>
+  </data>
+  <data name="Plugin_RenameFailed_Format" xml:space="preserve">
+    <value>Échec du renommage : {0}</value>
+  </data>
+  <data name="Plugin_ListSorted" xml:space="preserve">
+    <value>Liste triée</value>
+  </data>
+  <data name="Plugin_RenameSuccess" xml:space="preserve">
+    <value>Renommé avec succès</value>
+  </data>
+  <data name="Main_CheckinStateLoading" xml:space="preserve">
+    <value>Chargement du statut d'enregistrement du jeu</value>
+  </data>
+  <data name="Main_PresetSwitchFailed" xml:space="preserve">
+    <value>Échec du changement de préréglage</value>
+  </data>
+  <data name="Other_OpenBrowserFailed_Format" xml:space="preserve">
+    <value>Échec de l'ouverture du navigateur : {0}</value>
+  </data>
+  <data name="AutoClicker_SetStopKeyBeforeMouse" xml:space="preserve">
+    <value>Veuillez définir un raccourci clavier d'arrêt avant d'activer le clic de la souris</value>
+  </data>
+  <data name="AutoClicker_MouseRequiresStopKey" xml:space="preserve">
+    <value>Le clic de souris nécessite de définir d'abord un raccourci clavier d'arrêt</value>
+  </data>
+  <data name="Gacha_Pool_Unknown" xml:space="preserve">
+    <value>Bannière inconnue</value>
+  </data>
+  <data name="Main_PresetNotFound" xml:space="preserve">
+    <value>Configuration de préréglage correspondante introuvable</value>
+  </data>
+  <data name="Gacha_ParsingApiUrl" xml:space="preserve">
+    <value>Analyse du lien API en cours...</value>
+  </data>
+  <data name="AdditionalProgram_PathValid" xml:space="preserve">
+    <value>Chemin valide</value>
+  </data>
+  <data name="PluginSettings_MainPluginDisabledOverlay" xml:space="preserve">
+    <value>Désactivé. Veuillez activer le plugin principal pour configurer les paramètres.</value>
+  </data>
+  <data name="PluginSettings_FpsPluginDisabledOverlay" xml:space="preserve">
+    <value>Désactivé. Veuillez activer le plugin FPS pour configurer ses paramètres.</value>
+  </data>
+  <data name="PluginSettings_PluginChangedTitle" xml:space="preserve">
+    <value>Changement de plugin</value>
+  </data>
+  <data name="PluginSettings_PluginChangedPresetAutoCreated" xml:space="preserve">
+    <value>Le préréglage actuel ne correspond pas à la dernière version du plugin ; un nouveau préréglage a été créé automatiquement.</value>
+  </data>
+  <data name="PluginSettings_PresetLockedHint" xml:space="preserve">
+    <value>Ce préréglage est actuellement verrouillé.</value>
+  </data>
+  <data name="PluginSettings_ClearFailedTitle" xml:space="preserve">
+    <value>Échec de l'effacement</value>
+  </data>
+  <data name="PluginSettings_ClearPresetFailedDetail_Format" xml:space="preserve">
+    <value>Impossible d'effacer le fichier de préréglage.
+Détails : {0}</value>
+  </data>
+  <data name="PluginSettings_InternalViewRefreshed" xml:space="preserve">
+    <value>Vue interne actualisée</value>
+  </data>
+  <data name="PluginSettings_AddedUnknownKey_Format" xml:space="preserve">
+    <value>Nouvelle valeur de clé inconnue {0} ajoutée</value>
+  </data>
+  <data name="GenshinData_WaitingForData" xml:space="preserve">
+    <value>En attente du chargement des données...</value>
+  </data>
+  <data name="GenshinData_ConnectingMiyoushe" xml:space="preserve">
+    <value>Connexion à Miyoushe en cours...</value>
+  </data>
+  <data name="GenshinData_LoginRequired" xml:space="preserve">
+    <value>Connexion au compte requise</value>
+  </data>
+  <data name="GenshinData_AnalyzingDiary" xml:space="preserve">
+    <value>Analyse du Carnet de voyage en cours...</value>
+  </data>
+  <data name="GenshinData_DiaryRequestFailed_Format" xml:space="preserve">
+    <value>Échec de la requête du Carnet de voyage ({0}) : {1}</value>
+  </data>
+  <data name="GenshinData_DiaryRoleMismatch" xml:space="preserve">
+    <value>Le personnage renvoyé par le Carnet de voyage ne correspond pas à la sélection actuelle ; affichage arrêté.</value>
+  </data>
+  <data name="GenshinData_LoadFailed_Format" xml:space="preserve">
+    <value>Échec du chargement : {0}</value>
+  </data>
+  <data name="Help_DocPreloadingSnippet" xml:space="preserve">
+    <value>Le contenu est toujours en cours de préchargement en arrière-plan ; la correspondance provient du titre ou du chemin</value>
+  </data>
+  <data name="Help_LoadingDoc" xml:space="preserve">
+    <value>Chargement en cours...</value>
+  </data>
+  <data name="Settings_LiveWallpaperDevOnly" xml:space="preserve">
+    <value>Le fond d'écran animé est uniquement disponible dans les versions de développement. Veuillez sélectionner une image pour les arrière-plans personnalisés dans les versions d'aperçu et de publication.</value>
+  </data>
+  <data name="Gacha_CrawlerStatus_FetchingMetaApi" xml:space="preserve">
+    <value>Récupération des métadonnées des personnages et des armes via l'API...</value>
+  </data>
+  <data name="Gacha_CrawlerStatus_MetaRetry_Format" xml:space="preserve">
+    <value>Échec de récupération des métadonnées de {0}, nouvel essai dans {1}s ({2}/{3})...</value>
+  </data>
+  <data name="Gacha_CrawlerStatus_NoNewImages" xml:space="preserve">
+    <value>Aucune nouvelle ressource d'image trouvée ; utilisation du cache existant ou de l'icône par défaut</value>
+  </data>
+  <data name="Gacha_CrawlerStatus_ImagesUpdated_Format" xml:space="preserve">
+    <value>{0} ressources d'images mises à jour et enregistrées dans la base de données</value>
+  </data>
+  <data name="Gacha_CrawlerStatus_PoolMetaComplete_Format" xml:space="preserve">
+    <value>Métadonnées des vœux mises à jour ({0} bannières historiques au total : Personnage {1}, Arme {2}, Chronique {3})</value>
+  </data>
+  <data name="Gacha_ItemType_Character" xml:space="preserve">
+    <value>Personnage</value>
+  </data>
+  <data name="Gacha_ItemType_Weapon" xml:space="preserve">
+    <value>Arme</value>
+  </data>
 </root>

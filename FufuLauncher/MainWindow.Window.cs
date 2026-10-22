@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) FufuLauncher Dev Team. All rights reserved.
 Licensed under the MIT License.
 */
@@ -52,12 +52,14 @@ public sealed partial class MainWindow
     {
         _memoryOptimizationTimer?.Stop();
         _periodicMemoryTimer?.Stop();
+        _gameMemoryTelemetryTimer?.Stop();
+        _gameMemoryReleaseTimer?.Stop();
         _messageDismissTimer?.Stop();
         _announcementCheckTimer?.Stop();
         _slideshowTimer?.Stop();
         _networkMonitorService.Stop();
 
-        // 通知 ViewModel 取消后台任务
+
         try
         {
             App.GetService<MainViewModel>()?.Cleanup();
@@ -68,13 +70,15 @@ public sealed partial class MainWindow
 
         try
         {
-            App.GetService<ControlPanelModel>()?.Cleanup();
+            App.GetService<ControlPanelViewModel>()?.Cleanup();
         }
         catch
         {
         }
 
         DisposeGlobalBackgroundPlayer();
+        StopBackgroundImageAnimation();
+        Interlocked.Increment(ref _backgroundLoadVersion);
         GlobalBackgroundImage.Source = null;
         WeakReferenceMessenger.Default.UnregisterAll(this);
         settings.ColorValuesChanged -= Settings_ColorValuesChanged;
@@ -155,7 +159,6 @@ public sealed partial class MainWindow
         }
         catch
         {
-            // ignored
         }
     }
 
@@ -237,7 +240,6 @@ public sealed partial class MainWindow
         }
         catch
         {
-            // ignored
         }
 
         Activated -= OnWindowActivated;
@@ -259,7 +261,6 @@ public sealed partial class MainWindow
         }
         catch
         {
-            // ignored
         }
     }
 
@@ -273,7 +274,6 @@ public sealed partial class MainWindow
         }
         catch
         {
-            // ignored
         }
     }
 
@@ -302,7 +302,6 @@ public sealed partial class MainWindow
         }
         catch
         {
-            // ignored
         }
     }
 
