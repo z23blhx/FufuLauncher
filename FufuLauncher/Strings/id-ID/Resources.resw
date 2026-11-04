@@ -1674,7 +1674,7 @@ Buka situs web Microsoft untuk mengunduh dan menginstalnya?</value>
     <value>Berita</value>
   </data>
   <data name="Home_CheckinCard" xml:space="preserve">
-    <value>Check-in Genshin</value>
+    <value>Check-in</value>
   </data>
   <data name="Home_RefreshCookie" xml:space="preserve">
     <value>Segarkan Token</value>
@@ -1686,7 +1686,7 @@ Buka situs web Microsoft untuk mengunduh dan menginstalnya?</value>
     <value>Kalender Hadiah</value>
   </data>
   <data name="Home_DailyNotesCard" xml:space="preserve">
-    <value>Catatan Genshin</value>
+    <value>Catatan</value>
   </data>
   <data name="Home_RefreshNotes" xml:space="preserve">
     <value>Segarkan Catatan</value>
@@ -1738,6 +1738,9 @@ Buka situs web Microsoft untuk mengunduh dan menginstalnya?</value>
   </data>
   <data name="Home_WidgetBBS" xml:space="preserve">
     <value>Battle Chronicle</value>
+  </data>
+  <data name="Home_CalculatorTooltip" xml:space="preserve">
+    <value>Kalkulator: Hitung materi yang dibutuhkan untuk mengembangkan karakter dan senjata</value>
   </data>
   <data name="Home_AddWidget" xml:space="preserve">
     <value>Tambah Widget</value>
@@ -2089,6 +2092,15 @@ Buka situs web Microsoft untuk mengunduh dan menginstalnya?</value>
   </data>
   <data name="LoginQR_RefreshQR" xml:space="preserve">
     <value>Segarkan QR Code</value>
+  </data>
+  <data name="LoginQR_AutoRefreshHint" xml:space="preserve">
+    <value>Kode QR diperbarui otomatis setiap 60 detik</value>
+  </data>
+  <data name="LoginQR_AutoRefreshed" xml:space="preserve">
+    <value>Kode QR telah diperbarui otomatis. Pindai ulang.</value>
+  </data>
+  <data name="LoginQR_AutoRefreshPaused" xml:space="preserve">
+    <value>Pembaruan otomatis dijeda. Klik "Segarkan QR Code".</value>
   </data>
   <data name="LoginQR_WebLoginWarning" xml:space="preserve">
     <value>Catatan: Login web passport tidak dapat memperoleh Stoken; beberapa fitur tidak akan tersedia.</value>
@@ -5085,7 +5097,7 @@ Detail: {0}</value>
     <value>Pasang</value>
   </data>
   <data name="PluginStoreInstalled" xml:space="preserve">
-    <value>Terpasang</value>
+    <value>Copot</value>
   </data>
   <data name="PluginStoreUpdate" xml:space="preserve">
     <value>Perbarui</value>
@@ -5754,6 +5766,12 @@ Anda dapat mencoba node lain atau menggunakan sumber resmi langsung.</value>
   <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
     <value>Get Plugins</value>
   </data>
+  <data name="PluginPage_ListViewTooltip" xml:space="preserve">
+    <value>Tampilan Daftar</value>
+  </data>
+  <data name="PluginPage_GridViewTooltip" xml:space="preserve">
+    <value>Tampilan Kisi</value>
+  </data>
   <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
     <value>Download / Update Plugin</value>
   </data>
@@ -6390,10 +6408,7 @@ Click the button below to open your browser and download manually.</value>
     <value>Pilih akun di bawah untuk mengonfigurasi opsi check-in</value>
   </data>
   <data name="Checkin_AccountListCaption" xml:space="preserve">
-    <value>Centang akun untuk disertakan dalam check-in massal, pilih akun untuk mengedit opsinya, dan seret untuk mengubah urutan</value>
-  </data>
-  <data name="Checkin_DragToReorder" xml:space="preserve">
-    <value>Seret untuk mengubah urutan check-in</value>
+    <value>Centang akun untuk disertakan dalam check-in massal, pilih akun untuk mengedit opsinya</value>
   </data>
   <data name="Label_ShortcutName" xml:space="preserve">
     <value>Nama pintasan</value>
@@ -8601,5 +8616,554 @@ Detail: {0}</value>
   </data>
   <data name="Gacha_ItemType_Weapon" xml:space="preserve">
     <value>Senjata</value>
+  </data>
+  <data name="Account_MenuTitle" xml:space="preserve">
+    <value>Akun</value>
+  </data>
+  <data name="Account_Flyout_CommunityUid" xml:space="preserve">
+    <value>UID Komunitas</value>
+  </data>
+  <data name="Account_Flyout_GameUid" xml:space="preserve">
+    <value>UID Game</value>
+  </data>
+  <data name="Account_Flyout_Level" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="Account_Flyout_SwitchAccount" xml:space="preserve">
+    <value>Ganti akun</value>
+  </data>
+  <data name="Account_Flyout_SwitchRole" xml:space="preserve">
+    <value>Ganti karakter</value>
+  </data>
+  <data name="BgSourceRandomBackground" xml:space="preserve">
+    <value>Gambar BlueArchive acak</value>
+  </data>
+  <data name="BgSourceRandomModeAll" xml:space="preserve">
+    <value>Acak global (≈70% lobi, 30% CG cerita)</value>
+  </data>
+  <data name="BgSourceRandomModeHome" xml:space="preserve">
+    <value>Lobi memori</value>
+  </data>
+  <data name="BgSourceRandomModeCg" xml:space="preserve">
+    <value>CG cerita</value>
+  </data>
+  <data name="NavImageSources" xml:space="preserve">
+    <value>Image Sources</value>
+  </data>
+  <data name="ImageSource_Title" xml:space="preserve">
+    <value>Image Sources</value>
+  </data>
+  <data name="ImageSource_Subtitle" xml:space="preserve">
+    <value>Choose an image source and preview it. The image shown here is also applied as the main background.</value>
+  </data>
+  <data name="ImageSource_SourceOfficial" xml:space="preserve">
+    <value>Official</value>
+  </data>
+  <data name="ImageSource_SourceRandom" xml:space="preserve">
+    <value>Random BlueArchive</value>
+  </data>
+  <data name="ImageSource_SourceBing" xml:space="preserve">
+    <value>Bing Wallpaper</value>
+  </data>
+  <data name="ImageSource_SourceCustom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="ImageSource_SourceSlideshow" xml:space="preserve">
+    <value>Slideshow</value>
+  </data>
+  <data name="ImageSource_Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="ImageSource_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="ImageSource_Refresh" xml:space="preserve">
+    <value>Next image</value>
+  </data>
+  <data name="ImageSource_RandomScope" xml:space="preserve">
+    <value>Random scope</value>
+  </data>
+  <data name="ImageSource_RandomHint" xml:space="preserve">
+    <value>The arrow buttons load a new random BlueArchive image and apply it to the main background.</value>
+  </data>
+  <data name="ImageSource_BingChangeOnStartup" xml:space="preserve">
+    <value>Ganti wallpaper Bing saat mulai</value>
+  </data>
+  <data name="ImageSource_BingYear" xml:space="preserve">
+    <value>Tahun</value>
+  </data>
+  <data name="ImageSource_BingYearAll" xml:space="preserve">
+    <value>Semua tahun</value>
+  </data>
+  <data name="ImageSource_BingOfficial" xml:space="preserve">
+    <value>Resmi</value>
+  </data>
+  <data name="ImageSource_BingHint" xml:space="preserve">
+    <value>Pilih tahun dari arsip Bing. Aktifkan Resmi untuk hanya memakai wallpaper resmi terbaru.</value>
+  </data>
+  <data name="ImageSource_CustomEmpty" xml:space="preserve">
+    <value>No custom background image selected.</value>
+  </data>
+  <data name="ImageSource_SlideshowEmpty" xml:space="preserve">
+    <value>No slideshow folder selected.</value>
+  </data>
+  <data name="ImageSource_BingEmpty" xml:space="preserve">
+    <value>Failed to load Bing wallpaper. Try again later.</value>
+  </data>
+  <data name="ImageSource_InvalidApiUrl" xml:space="preserve">
+    <value>The official background API URL is invalid. Enter a complete HTTP/HTTPS address.</value>
+  </data>
+  <data name="ImageSource_ApplyApi" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="BackgroundAntialiasTitle" xml:space="preserve">
+    <value>Anti-aliasing gambar</value>
+  </data>
+  <data name="BackgroundAntialiasCaption" xml:space="preserve">
+    <value>Menghaluskan tepi gambar latar utama. Nonaktif secara default.</value>
+  </data>
+  <data name="BackgroundAntialiasStrengthTitle" xml:space="preserve">
+    <value>Kekuatan anti-aliasing</value>
+  </data>
+  <data name="BackgroundAntialiasStrengthCaption" xml:space="preserve">
+    <value>Nilai lebih tinggi membuat tepi lebih halus.</value>
+  </data>
+  <data name="ImageSource_RandomPinLocal" xml:space="preserve">
+    <value>Sematkan gambar saat ini secara lokal</value>
+  </data>
+  <data name="ImageSource_RandomPinLocalHint" xml:space="preserve">
+    <value>Menyimpan gambar saat ini secara lokal dan hanya menampilkan gambar tersebut. Tidak ada gambar baru yang diunduh.</value>
+  </data>
+  <data name="ImageSource_RandomPinFailed" xml:space="preserve">
+    <value>Tidak ada gambar latar acak saat ini yang dapat disimpan.</value>
+  </data>
+  <data name="SectionMcp" xml:space="preserve">
+    <value>Antarmuka terbuka</value>
+  </data>
+  <data name="Mcp_RowTitle" xml:space="preserve">
+    <value>Antarmuka MCP</value>
+  </data>
+  <data name="Mcp_RowCaption" xml:space="preserve">
+    <value>Endpoint otomatisasi LAN, nonaktif secara bawaan.</value>
+  </data>
+  <data name="Mcp_OpenButton" xml:space="preserve">
+    <value>Konfigurasi</value>
+  </data>
+  <data name="Mcp_WindowTitle" xml:space="preserve">
+    <value>Antarmuka MCP</value>
+  </data>
+  <data name="Mcp_ServiceSection" xml:space="preserve">
+    <value>Layanan</value>
+  </data>
+  <data name="Mcp_EnableTitle" xml:space="preserve">
+    <value>Aktifkan layanan MCP</value>
+  </data>
+  <data name="Mcp_EnableCaption" xml:space="preserve">
+    <value>Perangkat di LAN dapat terhubung ke launcher saat diaktifkan.</value>
+  </data>
+  <data name="Mcp_SecurityTitle" xml:space="preserve">
+    <value>Hanya jaringan tepercaya</value>
+  </data>
+  <data name="Mcp_SecurityMessage" xml:space="preserve">
+    <value>Aktifkan hanya di jaringan tepercaya dan atur kontrol akses.</value>
+  </data>
+  <data name="Mcp_ErrorTitle" xml:space="preserve">
+    <value>Layanan gagal dimulai</value>
+  </data>
+  <data name="Mcp_ServiceStatusSection" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Mcp_StatusTitle" xml:space="preserve">
+    <value>Alamat koneksi</value>
+  </data>
+  <data name="Mcp_StatusRunning" xml:space="preserve">
+    <value>Layanan berjalan · port {0}</value>
+  </data>
+  <data name="Mcp_StatusEnabledNotRunning" xml:space="preserve">
+    <value>Diaktifkan, tetapi layanan tidak berjalan</value>
+  </data>
+  <data name="Mcp_StatusStopped" xml:space="preserve">
+    <value>Layanan dihentikan</value>
+  </data>
+  <data name="Mcp_EndpointPending" xml:space="preserve">
+    <value>Tersedia di http://&lt;IP LAN&gt;:{0}/mcp</value>
+  </data>
+  <data name="Mcp_PortTitle" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="Mcp_PortCaption" xml:space="preserve">
+    <value>Rentang 1024 hingga 65535. Layanan akan dimulai ulang setelah diubah.</value>
+  </data>
+  <data name="Mcp_TokenTitle" xml:space="preserve">
+    <value>Token akses</value>
+  </data>
+  <data name="Mcp_TokenCaption" xml:space="preserve">
+    <value>Klien harus mengirim token ini di Authorization: Bearer.</value>
+  </data>
+  <data name="Mcp_Copy" xml:space="preserve">
+    <value>Salin</value>
+  </data>
+  <data name="Mcp_Regenerate" xml:space="preserve">
+    <value>Buat ulang</value>
+  </data>
+  <data name="Mcp_ToolsSection" xml:space="preserve">
+    <value>Alat</value>
+  </data>
+  <data name="Mcp_ToolsCaption" xml:space="preserve">
+    <value>Alat yang dinonaktifkan tidak dapat dipanggil.</value>
+  </data>
+  <data name="Mcp_CategoryPlugins" xml:space="preserve">
+    <value>Plugin</value>
+  </data>
+  <data name="Mcp_CategoryGame" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="Mcp_CategoryInterface" xml:space="preserve">
+    <value>Antarmuka</value>
+  </data>
+  <data name="Mcp_CategorySystem" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="McpTool_ListPlugins" xml:space="preserve">
+    <value>Daftar plugin terpasang</value>
+  </data>
+  <data name="McpTool_ListPluginsCaption" xml:space="preserve">
+    <value>Menampilkan plugin resmi dan pihak ketiga beserta status dan jalur konfigurasi.</value>
+  </data>
+  <data name="McpTool_SetPluginEnabled" xml:space="preserve">
+    <value>Aktifkan atau nonaktifkan plugin</value>
+  </data>
+  <data name="McpTool_SetPluginEnabledCaption" xml:space="preserve">
+    <value>Mengalihkan plugin resmi dan pihak ketiga berdasarkan folder, nama, atau berkas.</value>
+  </data>
+  <data name="McpTool_GetPluginConfig" xml:space="preserve">
+    <value>Baca konfigurasi plugin</value>
+  </data>
+  <data name="McpTool_GetPluginConfigCaption" xml:space="preserve">
+    <value>Menampilkan opsi yang dapat dikonfigurasi dan nilai saat ini.</value>
+  </data>
+  <data name="McpTool_SetPluginConfig" xml:space="preserve">
+    <value>Ubah konfigurasi plugin</value>
+  </data>
+  <data name="McpTool_SetPluginConfigCaption" xml:space="preserve">
+    <value>Hanya mengubah opsi yang sudah ada; berkas tidak pernah diedit langsung.</value>
+  </data>
+  <data name="McpTool_SearchPluginStore" xml:space="preserve">
+    <value>Cari di toko plugin</value>
+  </data>
+  <data name="McpTool_SearchPluginStoreCaption" xml:space="preserve">
+    <value>Mencari plugin berdasarkan kata kunci atau kategori.</value>
+  </data>
+  <data name="McpTool_InstallPlugin" xml:space="preserve">
+    <value>Pasang plugin</value>
+  </data>
+  <data name="McpTool_InstallPluginCaption" xml:space="preserve">
+    <value>Pasang dari toko, berkas lokal, atau URL; progres dapat diperiksa dan dibatalkan.</value>
+  </data>
+  <data name="McpTool_GetGameStatus" xml:space="preserve">
+    <value>Status game</value>
+  </data>
+  <data name="McpTool_GetGameStatusCaption" xml:space="preserve">
+    <value>Jalur game, status berjalan, server, dan versi.</value>
+  </data>
+  <data name="McpTool_StartGame" xml:space="preserve">
+    <value>Mulai game</value>
+  </data>
+  <data name="McpTool_StartGameCaption" xml:space="preserve">
+    <value>Menjalankan game dengan konfigurasi peluncuran saat ini.</value>
+  </data>
+  <data name="McpTool_StopGame" xml:space="preserve">
+    <value>Hentikan game</value>
+  </data>
+  <data name="McpTool_StopGameCaption" xml:space="preserve">
+    <value>Menghentikan proses game yang sedang berjalan.</value>
+  </data>
+  <data name="McpTool_ListServers" xml:space="preserve">
+    <value>Daftar server</value>
+  </data>
+  <data name="McpTool_ListServersCaption" xml:space="preserve">
+    <value>Menampilkan skema server yang tersedia dan yang aktif.</value>
+  </data>
+  <data name="McpTool_SwitchServer" xml:space="preserve">
+    <value>Ganti server</value>
+  </data>
+  <data name="McpTool_SwitchServerCaption" xml:space="preserve">
+    <value>Menulis ulang pengaturan kanal untuk skema yang dipilih.</value>
+  </data>
+  <data name="McpTool_OpenPage" xml:space="preserve">
+    <value>Buka halaman</value>
+  </data>
+  <data name="McpTool_OpenPageCaption" xml:space="preserve">
+    <value>Berpindah ke halaman di jendela utama.</value>
+  </data>
+  <data name="McpTool_OpenToolWindow" xml:space="preserve">
+    <value>Buka jendela alat</value>
+  </data>
+  <data name="McpTool_OpenToolWindowCaption" xml:space="preserve">
+    <value>Membuka alat seperti analisis gacha, pusat data, atau kalkulator.</value>
+  </data>
+  <data name="McpTool_SetWindowState" xml:space="preserve">
+    <value>Status jendela</value>
+  </data>
+  <data name="McpTool_SetWindowStateCaption" xml:space="preserve">
+    <value>Memaksimalkan, meminimalkan, atau memulihkan jendela launcher.</value>
+  </data>
+  <data name="McpTool_ReadCrashLog" xml:space="preserve">
+    <value>Baca log crash</value>
+  </data>
+  <data name="McpTool_ReadCrashLogCaption" xml:space="preserve">
+    <value>Menampilkan bagian akhir CrashLog.txt.</value>
+  </data>
+  <data name="McpTool_CheckUpdate" xml:space="preserve">
+    <value>Periksa pembaruan</value>
+  </data>
+  <data name="McpTool_CheckUpdateCaption" xml:space="preserve">
+    <value>Hanya memeriksa server; program pembaruan tidak pernah dijalankan.</value>
+  </data>
+  <data name="Mcp_AccessSection" xml:space="preserve">
+    <value>Kontrol akses</value>
+  </data>
+  <data name="Mcp_AuthTitle" xml:space="preserve">
+    <value>Wajibkan autentikasi</value>
+  </data>
+  <data name="Mcp_AuthCaption" xml:space="preserve">
+    <value>Jika nonaktif, token tidak diperiksa.</value>
+  </data>
+  <data name="Mcp_AuthOffWarning" xml:space="preserve">
+    <value>Autentikasi nonaktif: perangkat yang dapat menjangkau alamat ini dapat mengoperasikan launcher.</value>
+  </data>
+  <data name="Mcp_TokenModeTitle" xml:space="preserve">
+    <value>Mode token</value>
+  </data>
+  <data name="Mcp_TokenModeAuto" xml:space="preserve">
+    <value>Dibuat otomatis</value>
+  </data>
+  <data name="Mcp_TokenModeCustom" xml:space="preserve">
+    <value>Khusus</value>
+  </data>
+  <data name="Mcp_CustomTokenTitle" xml:space="preserve">
+    <value>Token khusus</value>
+  </data>
+  <data name="Mcp_CustomTokenCaption" xml:space="preserve">
+    <value>16-128 karakter: huruf, angka, dan - _ .</value>
+  </data>
+  <data name="Mcp_Save" xml:space="preserve">
+    <value>Simpan</value>
+  </data>
+  <data name="Mcp_TokenInvalid" xml:space="preserve">
+    <value>Token tidak valid: gunakan 16-128 huruf, angka, atau - _ .</value>
+  </data>
+  <data name="Mcp_IpFilterTitle" xml:space="preserve">
+    <value>Aktifkan filter IP</value>
+  </data>
+  <data name="Mcp_IpFilterCaption" xml:space="preserve">
+    <value>Komputer ini selalu diizinkan.</value>
+  </data>
+  <data name="Mcp_IpModeTitle" xml:space="preserve">
+    <value>Mode daftar</value>
+  </data>
+  <data name="Mcp_IpModeAllow" xml:space="preserve">
+    <value>Daftar izin</value>
+  </data>
+  <data name="Mcp_IpModeDeny" xml:space="preserve">
+    <value>Daftar blokir</value>
+  </data>
+  <data name="Mcp_IpRulesTitle" xml:space="preserve">
+    <value>Daftar IP</value>
+  </data>
+  <data name="Mcp_IpRulesCaption" xml:space="preserve">
+    <value>Satu IP atau subnet per baris, misalnya 192.168.1.10 atau 192.168.1.0/24.</value>
+  </data>
+  <data name="Mcp_IpRulesInvalid" xml:space="preserve">
+    <value>Entri tidak valid: {0}</value>
+  </data>
+  <data name="Mcp_IpRulesEmpty" xml:space="preserve">
+    <value>Jika daftar izin kosong, hanya komputer ini yang dapat terhubung.</value>
+  </data>
+  <data name="Mcp_AuditSection" xml:space="preserve">
+    <value>Log audit</value>
+  </data>
+  <data name="Mcp_AuditToggleTitle" xml:space="preserve">
+    <value>Catat log audit</value>
+  </data>
+  <data name="Mcp_AuditCaption" xml:space="preserve">
+    <value>Hanya sesi ini.</value>
+  </data>
+  <data name="Mcp_AuditClear" xml:space="preserve">
+    <value>Bersihkan</value>
+  </data>
+  <data name="Mcp_AuditEmpty" xml:space="preserve">
+    <value>Belum ada catatan</value>
+  </data>
+  <data name="Mcp_AuditConnections" xml:space="preserve">
+    <value>Koneksi</value>
+  </data>
+  <data name="Mcp_AuditCalls" xml:space="preserve">
+    <value>Panggilan alat</value>
+  </data>
+  <data name="Mcp_AuditFailures" xml:space="preserve">
+    <value>Gagal</value>
+  </data>
+  <data name="Mcp_AuditResultSuccess" xml:space="preserve">
+    <value>Berhasil</value>
+  </data>
+  <data name="Mcp_AuditResultFailure" xml:space="preserve">
+    <value>Gagal</value>
+  </data>
+  <data name="Mcp_AuditEventConnect" xml:space="preserve">
+    <value>Terhubung</value>
+  </data>
+  <data name="Mcp_AuditEventAuthFailed" xml:space="preserve">
+    <value>Autentikasi gagal</value>
+  </data>
+  <data name="Mcp_AuditEventIpBlocked" xml:space="preserve">
+    <value>IP diblokir</value>
+  </data>
+  <data name="Mcp_PortInvalid" xml:space="preserve">
+    <value>Port harus antara {0} dan {1}.</value>
+  </data>
+  <data name="Mcp_AuditWindowTitle" xml:space="preserve">
+    <value>Log audit</value>
+  </data>
+  <data name="Mcp_AuditOpenButton" xml:space="preserve">
+    <value>Lihat</value>
+  </data>
+  <data name="Mcp_AuditSummaryFormat" xml:space="preserve">
+    <value>{0} koneksi · {1} panggilan · {2} gagal</value>
+  </data>
+  <data name="Mcp_AuditArchivedCount" xml:space="preserve">
+    <value>{0} entri diarsipkan</value>
+  </data>
+  <data name="Mcp_AuditOpenFolder" xml:space="preserve">
+    <value>Buka folder arsip</value>
+  </data>
+  <data name="Mcp_AuditArchiveHint" xml:space="preserve">
+    <value>Lebih dari {0} entri diarsipkan otomatis ke berkas teks.</value>
+  </data>
+  <data name="McpTool_GetInstallStatus" xml:space="preserve">
+    <value>Status pemasangan</value>
+  </data>
+  <data name="McpTool_GetInstallStatusCaption" xml:space="preserve">
+    <value>Periksa kemajuan pemasangan yang dimulai oleh install_plugin.</value>
+  </data>
+  <data name="McpTool_CancelInstall" xml:space="preserve">
+    <value>Batalkan pemasangan</value>
+  </data>
+  <data name="McpTool_CancelInstallCaption" xml:space="preserve">
+    <value>Batalkan pemasangan yang berjalan atau menunggu dan tutup jendela verifikasi.</value>
+  </data>
+  <data name="PluginGameVersion_Blocked_Format" xml:space="preserve">
+    <value>Versi game {0} tidak termasuk dalam persyaratan plugin: {1}</value>
+  </data>
+  <data name="PluginGameVersion_Malformed_Format" xml:space="preserve">
+    <value>Persyaratan versi game di config.ini plugin tidak dapat diurai: {0} (tidak dikenali: {1})</value>
+  </data>
+  <data name="PluginGameVersion_BlockedTitle" xml:space="preserve">
+    <value>Plugin tidak kompatibel dengan versi game saat ini</value>
+  </data>
+  <data name="Settings_IgnoreGameVersion_Title" xml:space="preserve">
+    <value>Abaikan pembatasan versi plugin</value>
+  </data>
+  <data name="Settings_IgnoreGameVersion_Caption" xml:space="preserve">
+    <value>Jika diaktifkan, plugin tidak lagi dinonaktifkan otomatis atau diblokir untuk diaktifkan berdasarkan versi game yang dideklarasikan. Plugin yang tidak kompatibel dapat membuat game crash; gunakan dengan hati-hati.</value>
+  </data>
+  <data name="PluginGameVersion_Supported_Format" xml:space="preserve">
+    <value>Mendukung {0}</value>
+  </data>
+  <data name="PluginGameVersion_CardUnsupported_Format" xml:space="preserve">
+    <value>Versi {0} tidak didukung</value>
+  </data>
+  <data name="PluginGameVersion_CardMalformed" xml:space="preserve">
+    <value>Persyaratan versi tidak valid</value>
+  </data>
+  <data name="TrayCheckin" xml:space="preserve">
+    <value>Check-in</value>
+  </data>
+  <data name="TrayMcp" xml:space="preserve">
+    <value>MCP Management</value>
+  </data>
+  <data name="Mcp_CategoryPlayer" xml:space="preserve">
+    <value>Data pemain</value>
+  </data>
+  <data name="McpTool_GetGachaRecords" xml:space="preserve">
+    <value>Kueri riwayat gacha</value>
+  </data>
+  <data name="McpTool_GetGachaRecordsCaption" xml:space="preserve">
+    <value>Kueri riwayat gacha yang tersimpan lokal berdasarkan jenis banner, kelangkaan, nama item, dan rentang waktu. Mengembalikan satu halaman catatan beserta ringkasannya.</value>
+  </data>
+  <data name="McpTool_GetGachaOverview" xml:space="preserve">
+    <value>Ringkasan analisis gacha</value>
+  </data>
+  <data name="McpTool_GetGachaOverviewCaption" xml:space="preserve">
+    <value>Mengembalikan ringkasan riwayat gacha: total tarikan, proporsi kelangkaan, biaya primogem, statistik pity, statistik per banner, dan tarikan bintang lima terbaru.</value>
+  </data>
+  <data name="McpTool_SearchGachaPools" xml:space="preserve">
+    <value>Cari periode banner</value>
+  </data>
+  <data name="McpTool_SearchGachaPoolsCaption" xml:space="preserve">
+    <value>Mencari periode banner sebelumnya berdasarkan versi, nama banner, atau item unggulan, beserta tarikan dan hasil bintang lima tiap periode.</value>
+  </data>
+  <data name="McpTool_GetGachaPoolRecords" xml:space="preserve">
+    <value>Riwayat gacha satu periode</value>
+  </data>
+  <data name="McpTool_GetGachaPoolRecordsCaption" xml:space="preserve">
+    <value>Mengembalikan setiap catatan gacha dalam satu periode banner, termasuk hitungan pity dan total item yang diperoleh.</value>
+  </data>
+  <data name="McpTool_GetAchievementOverview" xml:space="preserve">
+    <value>Ringkasan pencapaian</value>
+  </data>
+  <data name="McpTool_GetAchievementOverviewCaption" xml:space="preserve">
+    <value>Mengembalikan jumlah total dan jumlah pencapaian selesai, tingkat penyelesaian keseluruhan, dan hadiah primogem.</value>
+  </data>
+  <data name="McpTool_GetAchievementCategories" xml:space="preserve">
+    <value>Progres per kategori pencapaian</value>
+  </data>
+  <data name="McpTool_GetAchievementCategoriesCaption" xml:space="preserve">
+    <value>Mengembalikan progres penyelesaian setiap kategori pencapaian. Nama kategori dapat difilter.</value>
+  </data>
+  <data name="McpTool_SearchAchievements" xml:space="preserve">
+    <value>Cari pencapaian</value>
+  </data>
+  <data name="McpTool_SearchAchievementsCaption" xml:space="preserve">
+    <value>Mencari pencapaian berdasarkan id, kata kunci judul, kategori, versi, atau status penyelesaian dan mengembalikan status serta progres yang tepat.</value>
+  </data>
+  <data name="TranslatePluginContentTitle" xml:space="preserve">
+    <value>Terjemahkan konten plugin</value>
+  </data>
+  <data name="TranslatePluginContentCaption" xml:space="preserve">
+    <value>Terjemahkan deskripsi plugin dan nama opsi konfigurasi ke bahasa aplikasi menggunakan layanan terjemahan online (memerlukan koneksi internet).</value>
+  </data>
+  <data name="PluginConfigGuard_Title" xml:space="preserve">
+    <value>Pemeriksaan konfigurasi plugin</value>
+  </data>
+  <data name="PluginConfigGuard_Caption" xml:space="preserve">
+    <value>Opsi berlebih atau yang hilang diperbaiki otomatis berdasarkan config.ini resmi setiap kali konfigurasi plugin utama diubah</value>
+  </data>
+  <data name="PluginConfigGuard_CaptionBypassed" xml:space="preserve">
+    <value>Pemeriksaan dijeda, dilanjutkan dalam {0}</value>
+  </data>
+  <data name="PluginConfigGuard_CaptionExempt" xml:space="preserve">
+    <value>Pemeriksaan dinonaktifkan pada versi pengembangan dan pratinjau</value>
+  </data>
+  <data name="PluginConfigGuard_NeedDevAuth" xml:space="preserve">
+    <value>Hanya pengguna terverifikasi developer yang dapat menonaktifkan pemeriksaan sementara</value>
+  </data>
+  <data name="PluginConfigGuard_BypassStarted" xml:space="preserve">
+    <value>Pemeriksaan dijeda selama 10 menit dalam sesi ini dan dilanjutkan otomatis</value>
+  </data>
+  <data name="PluginConfigGuard_BypassEnded" xml:space="preserve">
+    <value>Jeda telah berakhir; perubahan konfigurasi akan diperiksa kembali</value>
+  </data>
+  <data name="PluginConfigGuard_RepairedTitle" xml:space="preserve">
+    <value>Konfigurasi plugin telah diperbaiki</value>
+  </data>
+  <data name="PluginConfigGuard_RepairedMessage" xml:space="preserve">
+    <value>{0} opsi ditambahkan, {1} opsi dihapus</value>
+  </data>
+  <data name="Settings_Telemetry_Title" xml:space="preserve">
+    <value>Gunakan telemetri</value>
+  </data>
+  <data name="Settings_Telemetry_Caption" xml:space="preserve">
+    <value>Kirim informasi penggunaan untuk statistik dan pemecahan masalah</value>
   </data>
 </root>

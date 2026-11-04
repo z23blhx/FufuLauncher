@@ -50,6 +50,7 @@
                             ShouldConstrainToRootBounds="True">
                         <Flyout.FlyoutPresenterStyle>
                             <Style TargetType="FlyoutPresenter">
+                                <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
                                 <Setter Property="Padding" Value="0" />
                                 <Setter Property="ScrollViewer.HorizontalScrollMode" Value="Disabled" />
                                 <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
@@ -83,6 +84,7 @@
                                           ItemsSource="{x:Bind ViewModel.SearchHits, Mode=OneWay}">
                                     <ListView.ItemContainerStyle>
                                         <Style TargetType="ListViewItem">
+                                            <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
                                             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                                         </Style>
                                     </ListView.ItemContainerStyle>
@@ -112,7 +114,7 @@
                 </FlyoutBase.AttachedFlyout>
             </TextBox>
 
-            <TreeView x:Name="DirectoryTreeView"
+            <TreeView FontFamily="{StaticResource AppGlobalFont}" x:Name="DirectoryTreeView"
                       Grid.Row="1"
                       SelectionMode="Single"
                       ItemInvoked="DirectoryTreeView_ItemInvoked"

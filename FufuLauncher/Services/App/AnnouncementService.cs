@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) FufuLauncher Dev Team. All rights reserved.
 Licensed under the MIT License.
 */
@@ -23,6 +23,7 @@ public class AnnouncementService : IAnnouncementService
         _localSettingsService = localSettingsService;
         _httpClient = new HttpClient();
         _httpClient.Timeout = TimeSpan.FromSeconds(10);
+        _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("FufuLauncher");
     }
 
     public async Task<string?> GetCurrentAnnouncementUrlAsync()
@@ -41,7 +42,8 @@ public class AnnouncementService : IAnnouncementService
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"[AnnouncementService] 获取当前公告URL异常: {ex.Message}");
+            DebugLog.Info("AnnouncementService",
+                $"[AnnouncementService] Failed to get current announcement URL: {ex.Message}");
             return null;
         }
     }
@@ -93,7 +95,8 @@ public class AnnouncementService : IAnnouncementService
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"[AnnouncementService] 检查公告更新逻辑异常: {ex.Message}");
+            DebugLog.Info("AnnouncementService",
+                $"[AnnouncementService] Error in announcement update check: {ex.Message}");
             return null;
         }
         finally
@@ -119,7 +122,8 @@ public class AnnouncementService : IAnnouncementService
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"[AnnouncementService] 游戏运行状态检查异常: {ex.Message}");
+            DebugLog.Info("AnnouncementService",
+                $"[AnnouncementService] Error checking game running state: {ex.Message}");
             return false;
         }
     }

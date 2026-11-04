@@ -4,6 +4,7 @@ Licensed under the MIT License.
 */
 
 using System.Diagnostics;
+using FufuLauncher.Helpers;
 using FufuLauncher.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -25,11 +26,12 @@ public sealed partial class SettingsPage : Page
     {
         SettingsSectionIds.Appearance, SettingsSectionIds.HomeCards, SettingsSectionIds.GameAnnouncement,
         SettingsSectionIds.Widgets, SettingsSectionIds.Notes, SettingsSectionIds.HomeText,
-        SettingsSectionIds.Background, SettingsSectionIds.WindowEffects,
+        SettingsSectionIds.ImageSource, SettingsSectionIds.Background, SettingsSectionIds.WindowEffects,
         SettingsSectionIds.LaunchConfig, SettingsSectionIds.Screenshots, SettingsSectionIds.Checkin,
         SettingsSectionIds.Language, SettingsSectionIds.WindowBehavior, SettingsSectionIds.Startup,
         SettingsSectionIds.StartupSound, SettingsSectionIds.AdvancedOptions, SettingsSectionIds.StoragePaths,
-        SettingsSectionIds.Updates, SettingsSectionIds.About, SettingsSectionIds.SecurityAuth
+        SettingsSectionIds.Updates, SettingsSectionIds.About, SettingsSectionIds.SecurityAuth,
+        SettingsSectionIds.Mcp
     };
 
     private readonly List<SettingsSearchResult> _searchIndex = new();
@@ -60,17 +62,22 @@ public sealed partial class SettingsPage : Page
     protected async override void OnNavigatedTo(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
+        DebugLog.Info("SettingsPage", "SettingsPage.OnNavigatedTo.Start");
 
         if (ViewModel != null)
         {
             await ViewModel.ReloadSettingsAsync();
         }
+
+        DebugLog.Info("SettingsPage", "SettingsPage.OnNavigatedTo.End");
     }
 
     private void Page_Loaded(object sender, RoutedEventArgs e)
     {
+        DebugLog.Info("SettingsPage", "SettingsPage.PageLoaded");
         EntranceStoryboard.Begin();
         UpdateTemporaryDeveloperAuthUi();
+        UpdatePluginConfigGuardUi();
 
         _isNavigatingFromMenu = true;
         if (SettingsNavigationView.SelectedItem == null)
@@ -93,18 +100,19 @@ public sealed partial class SettingsPage : Page
                     break;
 
                 case SettingsSectionIds.Updates:
-                    await UpdateApplyPredownloadRowVisibilityAsync();
+                    await UpdatePredownloadDevVisibilityAsync();
                     break;
 
                 case SettingsSectionIds.SecurityAuth:
                     await RefreshModTrustUiAsync();
                     UpdateTemporaryDeveloperAuthUi();
+                    UpdatePluginConfigGuardUi();
                     break;
             }
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"[SettingsPage] 分区 {sectionId} 界面刷新失败: {ex.Message}");
+            DebugLog.Info("SettingsPage", $"[SettingsPage] Failed to refresh section {sectionId}: {ex.Message}");
         }
     }
 

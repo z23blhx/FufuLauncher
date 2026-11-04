@@ -20,7 +20,6 @@
                 <ResourceDictionary x:Key="Light">
                     <AcrylicBrush x:Key="SafeGlassBrush" FallbackColor="#E5FFFFFF" TintColor="#FFFFFF"
                                   TintOpacity="0.6" />
-                    <SolidColorBrush x:Key="InstallOverlayBrush" Color="#F7FFFFFF" />
                     <SolidColorBrush x:Key="SafeCardBrush" Color="#0A000000" />
                     <SolidColorBrush x:Key="SafeBorderBrush" Color="#1A000000" />
                     <SolidColorBrush x:Key="SafeHoverBrush" Color="#14000000" />
@@ -31,7 +30,6 @@
                 <ResourceDictionary x:Key="Default">
                     <AcrylicBrush x:Key="SafeGlassBrush" FallbackColor="#CC000000" TintColor="#000000"
                                   TintOpacity="0.15" />
-                    <SolidColorBrush x:Key="InstallOverlayBrush" Color="#F21C1C1C" />
                     <SolidColorBrush x:Key="SafeCardBrush" Color="#14FFFFFF" />
                     <SolidColorBrush x:Key="SafeBorderBrush" Color="#20FFFFFF" />
                     <SolidColorBrush x:Key="SafeHoverBrush" Color="#24FFFFFF" />
@@ -127,6 +125,8 @@
                 <Setter Property="Foreground" Value="{ThemeResource SafeSecondaryTextBrush}" />
                 <Setter Property="Margin" Value="4,0,0,8" />
                 <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                <Setter Property="helpers:TrimmedToolTip.IsEnabled" Value="True" />
             </Style>
 
             <Style x:Key="SectionCaptionStyle" TargetType="TextBlock">
@@ -135,6 +135,8 @@
                 <Setter Property="Opacity" Value="0.8" />
                 <Setter Property="Margin" Value="0,0,4,8" />
                 <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                <Setter Property="helpers:TrimmedToolTip.IsEnabled" Value="True" />
             </Style>
 
             <Style x:Key="StoreInstallButtonStyle" TargetType="Button" BasedOn="{StaticResource AccentButtonStyle}">
@@ -376,7 +378,7 @@
 
             <Style x:Key="PluginCardContainerStyle" TargetType="GridViewItem"
                    BasedOn="{StaticResource DefaultGridViewItemStyle}">
-                <Setter Property="Margin" Value="6" />
+                <Setter Property="Margin" Value="0" />
                 <Setter Property="Padding" Value="0" />
                 <Setter Property="MinWidth" Value="0" />
                 <Setter Property="MinHeight" Value="0" />
@@ -384,106 +386,17 @@
                 <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                 <Setter Property="VerticalContentAlignment" Value="Stretch" />
                 <Setter Property="UseSystemFocusVisuals" Value="True" />
-                <Setter Property="FocusVisualMargin" Value="-3" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="GridViewItem">
-                            <Grid x:Name="CardRoot" Background="Transparent" RenderTransformOrigin="0.5,0.5">
-                                <Grid.RenderTransform>
-                                    <ScaleTransform x:Name="CardScale" ScaleX="1" ScaleY="1" />
-                                </Grid.RenderTransform>
-
+                            <Grid Background="Transparent">
                                 <ContentPresenter x:Name="ContentPresenter"
                                                   Content="{TemplateBinding Content}"
                                                   ContentTemplate="{TemplateBinding ContentTemplate}"
                                                   ContentTransitions="{TemplateBinding ContentTransitions}"
-                                                  HorizontalAlignment="Stretch"
-                                                  VerticalAlignment="Stretch" />
-
-                                <Border x:Name="CardHighlight"
-                                        CornerRadius="14"
-                                        BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
-                                        BorderThickness="1"
-                                        IsHitTestVisible="False"
-                                        Opacity="0" />
-
-                                <VisualStateManager.VisualStateGroups>
-                                    <VisualStateGroup x:Name="CommonStates">
-                                        <VisualState x:Name="Normal">
-                                            <Storyboard>
-                                                <DoubleAnimation Storyboard.TargetName="CardHighlight"
-                                                                 Storyboard.TargetProperty="Opacity" To="0"
-                                                                 Duration="0:0:0.25">
-                                                    <DoubleAnimation.EasingFunction>
-                                                        <CubicEase EasingMode="EaseOut" />
-                                                    </DoubleAnimation.EasingFunction>
-                                                </DoubleAnimation>
-                                                <DoubleAnimation Storyboard.TargetName="CardScale"
-                                                                 Storyboard.TargetProperty="ScaleX" To="1"
-                                                                 Duration="0:0:0.25">
-                                                    <DoubleAnimation.EasingFunction>
-                                                        <CubicEase EasingMode="EaseOut" />
-                                                    </DoubleAnimation.EasingFunction>
-                                                </DoubleAnimation>
-                                                <DoubleAnimation Storyboard.TargetName="CardScale"
-                                                                 Storyboard.TargetProperty="ScaleY" To="1"
-                                                                 Duration="0:0:0.25">
-                                                    <DoubleAnimation.EasingFunction>
-                                                        <CubicEase EasingMode="EaseOut" />
-                                                    </DoubleAnimation.EasingFunction>
-                                                </DoubleAnimation>
-                                            </Storyboard>
-                                        </VisualState>
-
-                                        <VisualState x:Name="PointerOver">
-                                            <Storyboard>
-                                                <DoubleAnimation Storyboard.TargetName="CardHighlight"
-                                                                 Storyboard.TargetProperty="Opacity" To="1"
-                                                                 Duration="0:0:0.25">
-                                                    <DoubleAnimation.EasingFunction>
-                                                        <CubicEase EasingMode="EaseOut" />
-                                                    </DoubleAnimation.EasingFunction>
-                                                </DoubleAnimation>
-                                                <DoubleAnimation Storyboard.TargetName="CardScale"
-                                                                 Storyboard.TargetProperty="ScaleX" To="1.025"
-                                                                 Duration="0:0:0.3">
-                                                    <DoubleAnimation.EasingFunction>
-                                                        <CubicEase EasingMode="EaseOut" />
-                                                    </DoubleAnimation.EasingFunction>
-                                                </DoubleAnimation>
-                                                <DoubleAnimation Storyboard.TargetName="CardScale"
-                                                                 Storyboard.TargetProperty="ScaleY" To="1.025"
-                                                                 Duration="0:0:0.3">
-                                                    <DoubleAnimation.EasingFunction>
-                                                        <CubicEase EasingMode="EaseOut" />
-                                                    </DoubleAnimation.EasingFunction>
-                                                </DoubleAnimation>
-                                            </Storyboard>
-                                        </VisualState>
-
-                                        <VisualState x:Name="Pressed">
-                                            <Storyboard>
-                                                <DoubleAnimation Storyboard.TargetName="CardHighlight"
-                                                                 Storyboard.TargetProperty="Opacity" To="1"
-                                                                 Duration="0:0:0.1" />
-                                                <DoubleAnimation Storyboard.TargetName="CardScale"
-                                                                 Storyboard.TargetProperty="ScaleX" To="0.985"
-                                                                 Duration="0:0:0.12">
-                                                    <DoubleAnimation.EasingFunction>
-                                                        <CubicEase EasingMode="EaseOut" />
-                                                    </DoubleAnimation.EasingFunction>
-                                                </DoubleAnimation>
-                                                <DoubleAnimation Storyboard.TargetName="CardScale"
-                                                                 Storyboard.TargetProperty="ScaleY" To="0.985"
-                                                                 Duration="0:0:0.12">
-                                                    <DoubleAnimation.EasingFunction>
-                                                        <CubicEase EasingMode="EaseOut" />
-                                                    </DoubleAnimation.EasingFunction>
-                                                </DoubleAnimation>
-                                            </Storyboard>
-                                        </VisualState>
-                                    </VisualStateGroup>
-                                </VisualStateManager.VisualStateGroups>
+                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                  Control.IsTemplateFocusTarget="True" />
                             </Grid>
                         </ControlTemplate>
                     </Setter.Value>
@@ -511,6 +424,7 @@
                 <Setter Property="MaxLines" Value="1" />
                 <Setter Property="TextTrimming" Value="CharacterEllipsis" />
                 <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
+                <Setter Property="helpers:TrimmedToolTip.IsEnabled" Value="True" />
             </Style>
 
             <Style x:Key="SkeletonBarStyle" TargetType="Border">
@@ -520,7 +434,12 @@
             </Style>
 
             <DataTemplate x:Key="PluginCardTemplate" x:DataType="models:PluginStoreItem">
-                <Border Width="340" Height="188" Style="{StaticResource SafePluginCardStyle}">
+                <Border Width="300" MinHeight="190" Margin="12,12,12,16"
+                        Style="{StaticResource SafePluginCardStyle}"
+                        Translation="0,0,32">
+                    <Border.Shadow>
+                        <ThemeShadow />
+                    </Border.Shadow>
                     <Grid>
 
                         <Grid Padding="16">
@@ -539,15 +458,15 @@
                                 </Grid.ColumnDefinitions>
 
                                 <Border Grid.Column="0"
-                                        Width="52" Height="52"
-                                        CornerRadius="12"
+                                        Width="44" Height="44"
+                                        CornerRadius="10"
                                         Background="{ThemeResource SafeCardBrush}"
                                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                                         BorderThickness="1"
                                         VerticalAlignment="Top">
                                     <Grid>
-                                        <FontIcon Glyph="&#xE74C;" FontSize="22"
-                                                  Foreground="{ThemeResource SafeSecondaryTextBrush}" />
+                                        <FontIcon Glyph="&#xE74C;" FontSize="20"
+                                                  Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
                                         <Image
                                             Source="{x:Bind IconUrl, Converter={StaticResource StringToImageSourceConverter}, Mode=OneWay}"
                                             Stretch="UniformToFill" />
@@ -612,8 +531,8 @@
 
                                 <Grid Grid.Column="0" VerticalAlignment="Center" Margin="0,0,10,0">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" MaxWidth="78" />
-                                        <ColumnDefinition Width="Auto" MaxWidth="68" />
+                                        <ColumnDefinition Width="Auto" MaxWidth="64" />
+                                        <ColumnDefinition Width="Auto" MaxWidth="54" />
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
@@ -624,7 +543,7 @@
                                             Visibility="{x:Bind HasCategory, Mode=OneWay}">
                                         <TextBlock Text="{x:Bind CategoryDisplay, Mode=OneWay}"
                                                    FontSize="10"
-                                                   MaxWidth="60"
+                                                   MaxWidth="54"
                                                    MaxLines="1"
                                                    TextTrimming="CharacterEllipsis"
                                                    VerticalAlignment="Center"
@@ -638,7 +557,7 @@
                                             Visibility="{x:Bind HasUpdateType, Mode=OneWay}">
                                         <TextBlock Text="{x:Bind UpdateTypeDisplay, Mode=OneWay}"
                                                    FontSize="10"
-                                                   MaxWidth="48"
+                                                   MaxWidth="44"
                                                    MaxLines="1"
                                                    TextTrimming="CharacterEllipsis"
                                                    VerticalAlignment="Center"
@@ -701,71 +620,17 @@
                             </Grid>
                         </Grid>
 
-                        <Grid Visibility="{x:Bind StateIsInProgress, Mode=OneWay}"
-                              CornerRadius="14"
-                              Background="{ThemeResource InstallOverlayBrush}">
-                            <Grid.Transitions>
-                                <TransitionCollection>
-                                    <EntranceThemeTransition FromVerticalOffset="0" IsStaggeringEnabled="False" />
-                                </TransitionCollection>
-                            </Grid.Transitions>
-
-                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="6" Width="272"
-                                        Padding="16">
-                                <TextBlock Text="{x:Bind InstallStatusText, Mode=OneWay}"
-                                           FontSize="13"
-                                           FontWeight="SemiBold"
-                                           Foreground="{ThemeResource SafeTextBrush}"
-                                           HorizontalAlignment="Center"
-                                           MaxLines="1"
-                                           TextTrimming="CharacterEllipsis"
-                                           FontFamily="{StaticResource AppGlobalFont}" />
-
-                                <TextBlock Text="{x:Bind InstallProgressPercentDisplay, Mode=OneWay}"
-                                           HorizontalAlignment="Center"
-                                           FontSize="26"
-                                           FontWeight="Bold"
-                                           Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                                           FontFamily="{StaticResource AppGlobalFont}" />
-
-                                <ProgressBar Value="{x:Bind InstallProgressPercent, Mode=OneWay}"
-                                             Maximum="100"
-                                             Height="4"
-                                             CornerRadius="2"
-                                             Foreground="{ThemeResource AccentFillColorDefaultBrush}"
-                                             HorizontalAlignment="Stretch" />
-
-                                <StackPanel Orientation="Horizontal"
-                                            Spacing="8"
-                                            HorizontalAlignment="Center"
-                                            Visibility="{x:Bind HasTotalDownloadSize, Mode=OneWay}">
-                                    <TextBlock Text="{x:Bind DownloadSizeProgressDisplay, Mode=OneWay}"
-                                               Style="{StaticResource MetaTextStyle}" />
-                                    <TextBlock Text="·" Style="{StaticResource MetaTextStyle}" />
-                                    <TextBlock Text="{x:Bind DownloadSpeedDisplay, Mode=OneWay}"
-                                               Style="{StaticResource MetaTextStyle}" />
-                                </StackPanel>
-
-                                <Button Content="{helpers:Loc Key=PluginStoreCancelInstall}"
-                                        Style="{StaticResource StoreInstalledButtonStyle}"
-                                        HorizontalAlignment="Center"
-                                        Margin="0,6,0,0"
-                                        Click="OnCancelInstallClick"
-                                        Tag="{x:Bind}">
-                                    <Button.Resources>
-                                        <SolidColorBrush x:Key="ButtonForeground" Color="#E81123" />
-                                        <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#FF4D4D" />
-                                        <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#CC0000" />
-                                    </Button.Resources>
-                                </Button>
-                            </StackPanel>
-                        </Grid>
                     </Grid>
                 </Border>
             </DataTemplate>
 
             <DataTemplate x:Key="SkeletonCardTemplate">
-                <Border Width="340" Height="188" Style="{StaticResource SafePluginCardStyle}">
+                <Border Width="300" MinHeight="190" Margin="12,12,12,16"
+                        Style="{StaticResource SafePluginCardStyle}"
+                        Translation="0,0,32">
+                    <Border.Shadow>
+                        <ThemeShadow />
+                    </Border.Shadow>
                     <Grid Padding="16">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -779,7 +644,7 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
 
-                            <Border Width="52" Height="52" CornerRadius="12"
+                            <Border Width="44" Height="44" CornerRadius="10"
                                     Background="{ThemeResource SkeletonFillBrush}" />
 
                             <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="8">
@@ -897,14 +762,14 @@
                                     <FontIcon Glyph="&#xE712;" FontSize="14" />
                                     <Button.Flyout>
                                         <MenuFlyout Placement="BottomEdgeAlignedRight">
-                                            <MenuFlyoutItem Text="{helpers:Loc Key=PluginStorePrivatePlugin}"
+                                            <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="{helpers:Loc Key=PluginStorePrivatePlugin}"
                                                             Click="OnAddPrivatePluginClick"
                                                             ToolTipService.ToolTip="{helpers:Loc Key=PluginStorePrivatePluginTooltip}">
                                                 <MenuFlyoutItem.Icon>
                                                     <FontIcon Glyph="&#xE72E;" />
                                                 </MenuFlyoutItem.Icon>
                                             </MenuFlyoutItem>
-                                            <MenuFlyoutItem Text="{helpers:Loc Key=PluginStoreLuaTestButton}"
+                                            <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="{helpers:Loc Key=PluginStoreLuaTestButton}"
                                                             Click="OnLuaTestClick"
                                                             ToolTipService.ToolTip="{helpers:Loc Key=PluginStoreLuaTestTooltip}">
                                                 <MenuFlyoutItem.Icon>
@@ -960,7 +825,7 @@
                             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                                 <Button x:Name="SortButton" Style="{StaticResource StoreSubtleButtonStyle}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <FontIcon Glyph="&#xE8CB;" FontSize="14"
+                                        <FontIcon FontFamily="{StaticResource FluentIconsFont}" Glyph="&#xF18A;" FontSize="17.5"
                                                   Foreground="{ThemeResource SafeSecondaryTextBrush}" />
                                         <TextBlock x:Name="SortLabel" Text="{helpers:Loc Key=PluginStoreSortPopular}"
                                                    VerticalAlignment="Center" />
@@ -970,13 +835,13 @@
                                     </StackPanel>
                                     <Button.Flyout>
                                         <MenuFlyout Placement="BottomEdgeAlignedRight">
-                                            <RadioMenuFlyoutItem x:Name="SortPopularItem"
+                                            <RadioMenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" x:Name="SortPopularItem"
                                                                  Text="{helpers:Loc Key=PluginStoreSortPopular}"
                                                                  GroupName="PluginStoreSort"
                                                                  IsChecked="True"
                                                                  Click="OnSortClick"
                                                                  Tag="popular" />
-                                            <RadioMenuFlyoutItem x:Name="SortNewestItem"
+                                            <RadioMenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" x:Name="SortNewestItem"
                                                                  Text="{helpers:Loc Key=PluginStoreSortNewest}"
                                                                  GroupName="PluginStoreSort"
                                                                  Click="OnSortClick"
@@ -1018,7 +883,9 @@
 
                         <!--  正常网格  -->
                         <GridView x:Name="PluginGridView"
-                                  Margin="-6,0,-6,0"
+                                  Margin="-12,0,-12,0"
+                                  IsEnabled="{x:Bind ViewModel.CanInteractWithStore, Mode=OneWay}"
+                                  ContainerContentChanging="OnPluginGridContainerChanging"
                                   ItemsSource="{x:Bind ViewModel.Plugins, Mode=OneWay}"
                                   ItemTemplate="{StaticResource PluginCardTemplate}"
                                   ItemContainerStyle="{StaticResource PluginCardContainerStyle}"
@@ -1031,13 +898,6 @@
                                   ScrollViewer.VerticalScrollBarVisibility="Hidden"
                                   Visibility="{x:Bind ViewModel.ShowGrid, Mode=OneWay}">
 
-                            <GridView.ItemContainerTransitions>
-                                <TransitionCollection>
-                                    <EntranceThemeTransition FromVerticalOffset="28" IsStaggeringEnabled="True" />
-                                    <RepositionThemeTransition />
-                                </TransitionCollection>
-                            </GridView.ItemContainerTransitions>
-
                             <GridView.ItemsPanel>
                                 <ItemsPanelTemplate>
                                     <ItemsWrapGrid Orientation="Horizontal" HorizontalAlignment="Left" />
@@ -1046,7 +906,7 @@
                         </GridView>
 
                         <GridView x:Name="SkeletonHost"
-                                  Margin="-6,0,-6,0"
+                                  Margin="-12,0,-12,0"
                                   ItemsSource="{x:Bind SkeletonItems}"
                                   ItemTemplate="{StaticResource SkeletonCardTemplate}"
                                   ItemContainerStyle="{StaticResource PluginCardContainerStyle}"
@@ -1125,7 +985,7 @@
                                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                                     BorderThickness="1"
                                     HorizontalAlignment="Center">
-                                <FontIcon Glyph="&#xE783;" FontSize="28"
+                                <FontIcon FontFamily="{StaticResource FluentIconsFont}" Glyph="&#xE3A8;" FontSize="35"
                                           Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
                             </Border>
 

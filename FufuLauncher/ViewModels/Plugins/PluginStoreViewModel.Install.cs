@@ -14,12 +14,15 @@ public partial class PluginStoreViewModel
 {
     #region Plugin Install
 
+    private bool _installCancelRequested;
+
     private void CancelInstall(PluginStoreItem item)
     {
         if (item == null || !item.IsInstallInProgress) return;
 
-        Debug.WriteLine($"[PluginStoreVM] User cancelled install for plugin: {item.Id}");
+        DebugLog.Info("PluginStoreViewModel.Install", $"[PluginStoreVM] User cancelled install for plugin: {item.Id}");
 
+        _installCancelRequested = true;
         _installCts?.Cancel();
 
         item.InstallStatusText = "PluginStoreCancelling".GetLocalized();
@@ -28,13 +31,25 @@ public partial class PluginStoreViewModel
 
     private async Task InstallPluginAsync(PluginStoreItem item)
     {
-        if (item == null || item.IsInstallInProgress || _installCts != null) return;
+        if (item == null || item.IsInstallInProgress || _installCts != null || IsStoreBusy) return;
 
         var preserveExisting = Directory.Exists(Path.Combine(_pluginsDir, item.Id));
 
+        if (!string.IsNullOrWhiteSpace(item.MinAppVersion) &&
+            !IsVersionSatisfied(CurrentAppVersion, item.MinAppVersion))
+        {
+            await ShowMinVersionWarningAsync(item);
+            item.State = StorePluginState.Available;
+            item.InstallProgress = 0;
+            item.InstallStatusText = "PluginStoreVersionTooLow".GetLocalized();
+            return;
+        }
+
+        var outcome = PluginInstallOutcome.Running;
+        _installCancelRequested = false;
+
         try
         {
-            _installCts?.Cancel();
             _installCts = new CancellationTokenSource();
 
             _installingPluginIds.Add(item.Id);
@@ -42,30 +57,26 @@ public partial class PluginStoreViewModel
             item.State = StorePluginState.Installing;
             item.IsInstallInProgress = true;
             item.InstallProgress = 0;
+            item.InstallProgressPercent = 0;
+            item.DownloadedBytes = 0;
+            item.TotalDownloadBytes = -1;
+            item.DownloadSpeedBytesPerSecond = 0;
             item.InstallStatusText = "PluginStoreVerifying".GetLocalized();
 
-            if (!string.IsNullOrWhiteSpace(item.MinAppVersion))
-            {
-                if (!IsVersionSatisfied(CurrentAppVersion, item.MinAppVersion))
-                {
-                    _installingPluginIds.Remove(item.Id);
-                    await ShowMinVersionWarningAsync(item);
-                    item.State = StorePluginState.Available;
-                    item.InstallProgress = 0;
-                    item.InstallStatusText = "PluginStoreVersionTooLow".GetLocalized();
-                    return;
-                }
-            }
+            BeginOperation(item, false);
 
             if (item.IsPrivate && string.IsNullOrWhiteSpace(item.AccessToken))
             {
+                item.InstallStatusText = "PluginStorePrivateAccessRequired".GetLocalized();
+
                 var accessKey = await ShowPrivateAccessDialogAsync(item);
                 if (string.IsNullOrWhiteSpace(accessKey))
                 {
                     _installingPluginIds.Remove(item.Id);
                     item.State = StorePluginState.Available;
                     item.InstallProgress = 0;
-                    item.InstallStatusText = string.Empty;
+                    item.InstallStatusText = "PluginStoreCancelled".GetLocalized();
+                    outcome = PluginInstallOutcome.Cancelled;
                     return;
                 }
 
@@ -90,21 +101,24 @@ public partial class PluginStoreViewModel
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine($"[PluginStoreVM] Private access failed: {ex.Message}");
+                    DebugLog.Info("PluginStoreViewModel.Install",
+                        $"[PluginStoreVM] Private access failed: {ex.Message}");
                     _installingPluginIds.Remove(item.Id);
                     item.State = StorePluginState.Available;
                     item.InstallProgress = 0;
                     item.InstallStatusText = "PluginStorePrivateAccessDenied".GetLocalized();
                     StatusMessage = ex.Message;
+                    outcome = PluginInstallOutcome.Failed;
                     return;
                 }
             }
 
-            await DoInstallAsync(item, preserveExisting);
+            outcome = await DoInstallAsync(item, preserveExisting);
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"[PluginStoreVM] Install error: {ex}");
+            DebugLog.Info("PluginStoreViewModel.Install", $"[PluginStoreVM] Install error: {ex}");
+            outcome = PluginInstallOutcome.Failed;
             _installingPluginIds.Remove(item.Id);
             item.State = StorePluginState.Available;
             item.InstallProgress = 0;
@@ -120,11 +134,22 @@ public partial class PluginStoreViewModel
             _installCts?.Dispose();
             _installCts = null;
             item.ArchivePassword = null;
+
             if (preserveExisting && item.State == StorePluginState.Available) UpdateLocalState(item);
+
+            if (outcome == PluginInstallOutcome.Failed && _installCancelRequested)
+            {
+                outcome = PluginInstallOutcome.Cancelled;
+            }
+
+            _installCancelRequested = false;
+
+            _operationOutcome = outcome;
+            FinishOperation(item);
         }
     }
 
-    private async Task DoInstallAsync(PluginStoreItem item, bool preserveExisting)
+    private async Task<PluginInstallOutcome> DoInstallAsync(PluginStoreItem item, bool preserveExisting)
     {
         var maxCaptchaRetries = 3;
         var attempt = 0;
@@ -155,7 +180,7 @@ public partial class PluginStoreViewModel
 
                 if (!IsPluginInstalledOnDisk(item.Id, out _))
                 {
-                    Debug.WriteLine(
+                    DebugLog.Info("PluginStoreViewModel.Install",
                         $"[PluginStoreVM] Install verification failed: plugin '{item.Id}' not found on disk after install script");
                     item.State = StorePluginState.Available;
                     item.InstallProgress = 0;
@@ -163,38 +188,25 @@ public partial class PluginStoreViewModel
                     StatusMessage = string.Format("PluginStoreInstallFailed".GetLocalized(),
                         "PluginStoreInstallVerifyFailed".GetLocalized());
                     if (!preserveExisting) CleanupPluginDir(item.Id);
-                    return;
+                    return PluginInstallOutcome.Failed;
                 }
 
-                if (_dispatcher != null)
-                {
-                    var capturedItem = item;
-                    _dispatcher.TryEnqueue(async () =>
-                    {
-                        capturedItem.InstallProgress = 100;
-                        capturedItem.InstallProgressPercent = 100.0;
-                        capturedItem.InstallStatusText = "PluginStoreInstallComplete".GetLocalized();
-                        capturedItem.DownloadSpeedBytesPerSecond = 0;
+                await RecordStoreInstallAsync(item, pluginDir);
 
-                        await Task.Delay(600);
+                item.InstallProgress = 100;
+                item.InstallProgressPercent = 100.0;
+                item.InstallStatusText = "PluginStoreInstallComplete".GetLocalized();
+                item.DownloadSpeedBytesPerSecond = 0;
 
-                        capturedItem.State = StorePluginState.Installed;
-                    });
-                }
-                else
-                {
-                    item.InstallProgress = 100;
-                    item.InstallProgressPercent = 100.0;
-                    item.InstallStatusText = "PluginStoreInstallComplete".GetLocalized();
-                    item.State = StorePluginState.Installed;
-                }
+                ApplyInstalledState(item);
 
                 StatusMessage = string.Format("PluginStoreInstallSuccess".GetLocalized(), item.Name);
-                return;
+                return PluginInstallOutcome.Succeeded;
             }
             catch (CaptchaRequiredException captchaEx)
             {
-                Debug.WriteLine($"[PluginStoreVM] Captcha required: {captchaEx.VerifyUrl}");
+                DebugLog.Info("PluginStoreViewModel.Install",
+                    $"[PluginStoreVM] Captcha required: {captchaEx.VerifyUrl}");
                 item.InstallStatusText = "PluginStoreCaptchaRequired".GetLocalized();
 
                 var dlToken = await ShowGeetestCaptchaAsync(captchaEx.VerifyUrl);
@@ -206,11 +218,13 @@ public partial class PluginStoreViewModel
 
                 item.DlToken = dlToken;
                 attempt++;
-                Debug.WriteLine($"[PluginStoreVM] Got dl_token, retrying download (attempt {attempt})...");
+                DebugLog.Info("PluginStoreViewModel.Install",
+                    $"[PluginStoreVM] Got dl_token, retrying download (attempt {attempt})...");
             }
             catch (PrivatePluginAccessException privEx)
             {
-                Debug.WriteLine($"[PluginStoreVM] Private access required: {privEx.Message}");
+                DebugLog.Info("PluginStoreViewModel.Install",
+                    $"[PluginStoreVM] Private access required: {privEx.Message}");
                 item.InstallStatusText = "PluginStorePrivateAccessRequired".GetLocalized();
 
                 var accessKey = await ShowPrivateAccessDialogAsync(item);
@@ -234,23 +248,23 @@ public partial class PluginStoreViewModel
             }
             catch (HashMismatchException ex)
             {
-                Debug.WriteLine($"[PluginStoreVM] Hash mismatch: {ex.Message}");
+                DebugLog.Info("PluginStoreViewModel.Install", $"[PluginStoreVM] Hash mismatch: {ex.Message}");
                 item.State = StorePluginState.Available;
                 item.InstallProgress = 0;
                 item.InstallStatusText = "PluginStoreHashFailed".GetLocalized();
                 StatusMessage = string.Format("PluginStoreInstallFailed".GetLocalized(), ex.Message);
                 if (!preserveExisting) CleanupPluginDir(item.Id);
-                return;
+                return PluginInstallOutcome.Failed;
             }
             catch (SecurityViolationException ex)
             {
-                Debug.WriteLine($"[PluginStoreVM] Security violation: {ex.Message}");
+                DebugLog.Info("PluginStoreViewModel.Install", $"[PluginStoreVM] Security violation: {ex.Message}");
                 item.State = StorePluginState.Available;
                 item.InstallProgress = 0;
                 item.InstallStatusText = "PluginStoreSecurityBlockedShort".GetLocalized();
                 StatusMessage = string.Format("PluginStoreSecurityBlocked".GetLocalized(), ex.Message);
                 if (!preserveExisting) CleanupPluginDir(item.Id);
-                return;
+                return PluginInstallOutcome.Failed;
             }
             catch (OperationCanceledException)
             {
@@ -258,18 +272,74 @@ public partial class PluginStoreViewModel
                 item.InstallProgress = 0;
                 item.InstallStatusText = "PluginStoreCancelled".GetLocalized();
                 if (!preserveExisting) CleanupPluginDir(item.Id);
-                return;
+                return PluginInstallOutcome.Cancelled;
             }
             catch (InvalidOperationException ex) when (ex.Message.Contains("download") ||
                                                        ex.Message.Contains("Download"))
             {
-                Debug.WriteLine($"[PluginStoreVM] Download error (may need captcha): {ex.Message}");
+                DebugLog.Info("PluginStoreViewModel.Install",
+                    $"[PluginStoreVM] Download error (may need captcha): {ex.Message}");
                 attempt++;
                 if (attempt >= maxCaptchaRetries) throw;
             }
         }
 
         throw new InvalidOperationException("PluginStoreCaptchaRetryExhausted".GetLocalized());
+    }
+
+    private void ApplyInstalledState(PluginStoreItem item)
+    {
+        void Apply()
+        {
+            item.State = StorePluginState.Installed;
+        }
+
+        if (_dispatcher == null || _dispatcher.HasThreadAccess)
+        {
+            Apply();
+        }
+        else
+        {
+            _dispatcher.TryEnqueue(() => Apply());
+        }
+    }
+
+    private static async Task RecordStoreInstallAsync(PluginStoreItem item, string pluginDir)
+    {
+        try
+        {
+            var dllPath = ResolveInstalledDllPath(pluginDir, item.DllFileName);
+            if (dllPath == null) return;
+
+            await App.GetService<PluginProvenanceStore>()
+                .RecordAsync(item.Id, PluginProvenanceStore.SourcePluginStore, dllPath, item.Version)
+                .ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            DebugLog.Info("PluginStoreViewModel.Install",
+                $"[PluginStoreVM] Failed to record plugin provenance: {ex.Message}");
+        }
+    }
+
+    private static string? ResolveInstalledDllPath(string pluginDir, string? dllFileName)
+    {
+        try
+        {
+            if (!string.IsNullOrWhiteSpace(dllFileName))
+            {
+                var candidate = Path.Combine(pluginDir, dllFileName);
+                if (File.Exists(candidate)) return candidate;
+            }
+
+            if (!Directory.Exists(pluginDir)) return null;
+
+            return Directory.GetFiles(pluginDir, "*.dll", SearchOption.TopDirectoryOnly).FirstOrDefault();
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     private static bool IsVersionSatisfied(string currentVersion, string minVersion)

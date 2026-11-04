@@ -15,6 +15,7 @@ using FufuLauncher.Services;
 using FufuLauncher.Services.Background;
 using FufuLauncher.Services.MiHoYo.DailyNote;
 using Microsoft.UI.Dispatching;
+using FufuLauncher.Helpers;
 
 namespace FufuLauncher.ViewModels
 {
@@ -31,6 +32,7 @@ namespace FufuLauncher.ViewModels
         private readonly IGameLauncherService _gameLauncherService;
         private readonly INotificationService _notificationService;
         private readonly DailyNoteCardService _dailyNoteCardService;
+        private readonly GameSessionService _gameSessionService;
         private readonly DispatcherQueue _dispatcherQueue;
 
         #endregion
@@ -49,7 +51,8 @@ namespace FufuLauncher.ViewModels
             ILauncherService launcherService,
             INavigationService navigationService,
             INotificationService notificationService,
-            DailyNoteCardService dailyNoteCardService)
+            DailyNoteCardService dailyNoteCardService,
+            GameSessionService gameSessionService)
         {
             _contentService = contentService;
             _backgroundRenderer = backgroundRenderer;
@@ -60,6 +63,7 @@ namespace FufuLauncher.ViewModels
             _gameLauncherService = gameLauncherService;
             _notificationService = notificationService;
             _dailyNoteCardService = dailyNoteCardService;
+            _gameSessionService = gameSessionService;
             _dispatcherQueue = App.MainWindow.DispatcherQueue;
 
             WeakReferenceMessenger.Default.Register<FufuLauncher.Messages.TextStyleChangedMessage>(this, async (r, m) =>
@@ -206,7 +210,7 @@ namespace FufuLauncher.ViewModels
 
         public async Task OnPageReturnedAsync()
         {
-            Debug.WriteLine("[MainViewModel] 页面已返回，正在刷新服务器配置...");
+            DebugLog.Info("MainViewModel", "[MainViewModel] Page returned, refreshing server config...");
 
             await RefreshSettingsAsync();
             await LoadUserPreferencesAsync();
@@ -223,7 +227,7 @@ namespace FufuLauncher.ViewModels
             _cachedProcessNames = null;
             var isInternationalObj = await _localSettingsService.ReadSettingAsync("IsInternationalAccount");
             _isInternationalAccount = isInternationalObj != null && isInternationalObj.ToString().ToLower() == "true";
-            Debug.WriteLine($"[MainViewModel] 配置刷新: {_isInternationalAccount}");
+            DebugLog.Info("MainViewModel", $"[MainViewModel] Config refresh: {_isInternationalAccount}");
         }
 
         public void Cleanup()

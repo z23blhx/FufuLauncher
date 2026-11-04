@@ -31,7 +31,8 @@ public sealed partial class PluginConfigPage
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"[GamepadChoices] Device notifications unavailable: {ex.Message}");
+                DebugLog.Info("PluginConfigPage.Save",
+                    $"[GamepadChoices] Device notifications unavailable: {ex.Message}");
             }
         }
 
@@ -100,7 +101,7 @@ public sealed partial class PluginConfigPage
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"[PluginConfig] Save failed: {ex}");
+            DebugLog.Info("PluginConfigPage.Save", $"[PluginConfig] Save failed: {ex}");
             if (_isActive && ReferenceEquals(_configuration, configuration))
             {
                 SetSaveStatus("PluginConfigPage_SaveFailed".GetLocalized(), "\uE783");
@@ -128,6 +129,22 @@ public sealed partial class PluginConfigPage
         ConfigMessageBar.Title = title;
         ConfigMessageBar.Message = message;
         ConfigMessageBar.IsOpen = true;
+    }
+
+    private void ShowLoadError(string title, string message, Func<Task> retryAction)
+    {
+        _retryAction = retryAction;
+        _hasSaveError = false;
+        ConfigLoadErrorBar.Title = title;
+        ConfigLoadErrorBar.Message = message;
+        ConfigLoadErrorBar.IsOpen = true;
+
+        var lockProcesses = FileLockHelper.DescribeFileUsers(_pluginItem?.ConfigFilePath);
+        ConfigLockInfoBar.Message = lockProcesses ?? string.Empty;
+        ConfigLockInfoBar.IsOpen = lockProcesses != null;
+
+        ConfigLoadErrorOverlay.Visibility = Visibility.Visible;
+        ConfigMessageBar.IsOpen = false;
     }
 
     private async Task RetrySaveAsync()

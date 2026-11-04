@@ -1604,7 +1604,7 @@
     <value>पुरस्कार कैलेंडर</value>
   </data>
   <data name="Home_DailyNotesCard" xml:space="preserve">
-    <value>जेनशिन नोट्स</value>
+    <value>नोट्स</value>
   </data>
   <data name="Home_RefreshNotes" xml:space="preserve">
     <value>नोट्स रीफ़्रेश करें</value>
@@ -1656,6 +1656,9 @@
   </data>
   <data name="Home_WidgetBBS" xml:space="preserve">
     <value>बैटल क्रॉनिकल</value>
+  </data>
+  <data name="Home_CalculatorTooltip" xml:space="preserve">
+    <value>कैलकुलेटर: पात्रों और हथियारों को विकसित करने के लिए आवश्यक सामग्री की गणना करें</value>
   </data>
   <data name="Home_AddWidget" xml:space="preserve">
     <value>विजेट जोड़ें</value>
@@ -2004,6 +2007,15 @@
   </data>
   <data name="LoginQR_RefreshQR" xml:space="preserve">
     <value>QR कोड रीफ़्रेश करें</value>
+  </data>
+  <data name="LoginQR_AutoRefreshHint" xml:space="preserve">
+    <value>QR कोड हर 60 सेकंड में अपने आप रीफ़्रेश होता है</value>
+  </data>
+  <data name="LoginQR_AutoRefreshed" xml:space="preserve">
+    <value>QR कोड अपने आप रीफ़्रेश हो गया है। कृपया दोबारा स्कैन करें।</value>
+  </data>
+  <data name="LoginQR_AutoRefreshPaused" xml:space="preserve">
+    <value>ऑटो रीफ़्रेश रोका गया है। कृपया "QR कोड रीफ़्रेश करें" पर क्लिक करें।</value>
   </data>
   <data name="LoginQR_WebLoginWarning" xml:space="preserve">
     <value>नोट: वेब पासपोर्ट लॉगिन Stoken प्राप्त नहीं कर सकता; कुछ सुविधाएँ अनुपलब्ध रहेंगी।</value>
@@ -4505,7 +4517,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>इंस्टॉल करें</value>
   </data>
   <data name="PluginStoreInstalled" xml:space="preserve">
-    <value>इंस्टॉल किया गया</value>
+    <value>अनइंस्टॉल करें</value>
   </data>
   <data name="PluginStoreUpdate" xml:space="preserve">
     <value>अपडेट करें</value>
@@ -6233,6 +6245,12 @@ UIGF v4.x/3.0/2.x</value>
   <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
     <value>Get Plugins</value>
   </data>
+  <data name="PluginPage_ListViewTooltip" xml:space="preserve">
+    <value>सूची दृश्य</value>
+  </data>
+  <data name="PluginPage_GridViewTooltip" xml:space="preserve">
+    <value>ग्रिड दृश्य</value>
+  </data>
   <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
     <value>Download / Update Plugin</value>
   </data>
@@ -6866,10 +6884,7 @@ Click the button below to open your browser and download manually.</value>
     <value>चेक-इन विकल्प कॉन्फ़िगर करने के लिए नीचे दिए गए खाते का चयन करें</value>
   </data>
   <data name="Checkin_AccountListCaption" xml:space="preserve">
-    <value>बैच चेक-इन में शामिल करने के लिए खातों को चिह्नित करें, विकल्प संपादित करने के लिए खाता चुनें, और क्रम बदलने के लिए खींचें</value>
-  </data>
-  <data name="Checkin_DragToReorder" xml:space="preserve">
-    <value>चेक-इन का क्रम बदलने के लिए खींचें</value>
+    <value>बैच चेक-इन में शामिल करने के लिए खातों को चिह्नित करें, विकल्प संपादित करने के लिए खाता चुनें</value>
   </data>
   <data name="Label_ShortcutName" xml:space="preserve">
     <value>शॉर्टकट नाम</value>
@@ -8596,5 +8611,554 @@ Bilibili समर्थित; MiYouShe लॉगिन आवश्यक न�
   </data>
   <data name="Gacha_ItemType_Weapon" xml:space="preserve">
     <value>हथियार</value>
+  </data>
+  <data name="Account_MenuTitle" xml:space="preserve">
+    <value>खाता</value>
+  </data>
+  <data name="Account_Flyout_CommunityUid" xml:space="preserve">
+    <value>समुदाय UID</value>
+  </data>
+  <data name="Account_Flyout_GameUid" xml:space="preserve">
+    <value>गेम UID</value>
+  </data>
+  <data name="Account_Flyout_Level" xml:space="preserve">
+    <value>स्तर</value>
+  </data>
+  <data name="Account_Flyout_SwitchAccount" xml:space="preserve">
+    <value>खाता बदलें</value>
+  </data>
+  <data name="Account_Flyout_SwitchRole" xml:space="preserve">
+    <value>पात्र बदलें</value>
+  </data>
+  <data name="BgSourceRandomBackground" xml:space="preserve">
+    <value>रैंडम BlueArchive छवि</value>
+  </data>
+  <data name="BgSourceRandomModeAll" xml:space="preserve">
+    <value>ग्लोबल रैंडम (≈70% लॉबी, 30% स्टोरी CG)</value>
+  </data>
+  <data name="BgSourceRandomModeHome" xml:space="preserve">
+    <value>मेमोरी लॉबी</value>
+  </data>
+  <data name="BgSourceRandomModeCg" xml:space="preserve">
+    <value>स्टोरी CG</value>
+  </data>
+  <data name="NavImageSources" xml:space="preserve">
+    <value>Image Sources</value>
+  </data>
+  <data name="ImageSource_Title" xml:space="preserve">
+    <value>Image Sources</value>
+  </data>
+  <data name="ImageSource_Subtitle" xml:space="preserve">
+    <value>Choose an image source and preview it. The image shown here is also applied as the main background.</value>
+  </data>
+  <data name="ImageSource_SourceOfficial" xml:space="preserve">
+    <value>Official</value>
+  </data>
+  <data name="ImageSource_SourceRandom" xml:space="preserve">
+    <value>Random BlueArchive</value>
+  </data>
+  <data name="ImageSource_SourceBing" xml:space="preserve">
+    <value>Bing Wallpaper</value>
+  </data>
+  <data name="ImageSource_SourceCustom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="ImageSource_SourceSlideshow" xml:space="preserve">
+    <value>Slideshow</value>
+  </data>
+  <data name="ImageSource_Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="ImageSource_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="ImageSource_Refresh" xml:space="preserve">
+    <value>Next image</value>
+  </data>
+  <data name="ImageSource_RandomScope" xml:space="preserve">
+    <value>Random scope</value>
+  </data>
+  <data name="ImageSource_RandomHint" xml:space="preserve">
+    <value>The arrow buttons load a new random BlueArchive image and apply it to the main background.</value>
+  </data>
+  <data name="ImageSource_BingChangeOnStartup" xml:space="preserve">
+    <value>स्टार्टअप पर Bing वॉलपेपर बदलें</value>
+  </data>
+  <data name="ImageSource_BingYear" xml:space="preserve">
+    <value>वर्ष</value>
+  </data>
+  <data name="ImageSource_BingYearAll" xml:space="preserve">
+    <value>सभी वर्ष</value>
+  </data>
+  <data name="ImageSource_BingOfficial" xml:space="preserve">
+    <value>आधिकारिक</value>
+  </data>
+  <data name="ImageSource_BingHint" xml:space="preserve">
+    <value>Bing संग्रह से वर्ष चुनें। केवल नवीनतम आधिकारिक वॉलपेपर उपयोग करने के लिए आधिकारिक चालू करें।</value>
+  </data>
+  <data name="ImageSource_CustomEmpty" xml:space="preserve">
+    <value>No custom background image selected.</value>
+  </data>
+  <data name="ImageSource_SlideshowEmpty" xml:space="preserve">
+    <value>No slideshow folder selected.</value>
+  </data>
+  <data name="ImageSource_BingEmpty" xml:space="preserve">
+    <value>Failed to load Bing wallpaper. Try again later.</value>
+  </data>
+  <data name="ImageSource_InvalidApiUrl" xml:space="preserve">
+    <value>The official background API URL is invalid. Enter a complete HTTP/HTTPS address.</value>
+  </data>
+  <data name="ImageSource_ApplyApi" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="BackgroundAntialiasTitle" xml:space="preserve">
+    <value>छवि एंटी-एलियासिंग</value>
+  </data>
+  <data name="BackgroundAntialiasCaption" xml:space="preserve">
+    <value>मुख्य पृष्ठभूमि छवि के किनारों को चिकना करता है। डिफ़ॉल्ट रूप से बंद।</value>
+  </data>
+  <data name="BackgroundAntialiasStrengthTitle" xml:space="preserve">
+    <value>एंटी-एलियासिंग तीव्रता</value>
+  </data>
+  <data name="BackgroundAntialiasStrengthCaption" xml:space="preserve">
+    <value>अधिक मान किनारों को अधिक चिकना करते हैं।</value>
+  </data>
+  <data name="ImageSource_RandomPinLocal" xml:space="preserve">
+    <value>वर्तमान छवि को स्थानीय रूप से पिन करें</value>
+  </data>
+  <data name="ImageSource_RandomPinLocalHint" xml:space="preserve">
+    <value>वर्तमान छवि को स्थानीय रूप से सहेजता है और केवल वही छवि दिखाता है। नई छवियाँ डाउनलोड नहीं होंगी।</value>
+  </data>
+  <data name="ImageSource_RandomPinFailed" xml:space="preserve">
+    <value>सहेजने के लिए कोई वर्तमान रैंडम पृष्ठभूमि छवि उपलब्ध नहीं है।</value>
+  </data>
+  <data name="SectionMcp" xml:space="preserve">
+    <value>खुला इंटरफ़ेस</value>
+  </data>
+  <data name="Mcp_RowTitle" xml:space="preserve">
+    <value>MCP इंटरफ़ेस</value>
+  </data>
+  <data name="Mcp_RowCaption" xml:space="preserve">
+    <value>LAN ऑटोमेशन इंटरफ़ेस, डिफ़ॉल्ट रूप से बंद।</value>
+  </data>
+  <data name="Mcp_OpenButton" xml:space="preserve">
+    <value>कॉन्फ़िगर करें</value>
+  </data>
+  <data name="Mcp_WindowTitle" xml:space="preserve">
+    <value>MCP इंटरफ़ेस</value>
+  </data>
+  <data name="Mcp_ServiceSection" xml:space="preserve">
+    <value>सेवा</value>
+  </data>
+  <data name="Mcp_EnableTitle" xml:space="preserve">
+    <value>MCP सेवा सक्षम करें</value>
+  </data>
+  <data name="Mcp_EnableCaption" xml:space="preserve">
+    <value>इसे सक्षम करने पर LAN डिवाइस लॉन्चर से जुड़ सकते हैं।</value>
+  </data>
+  <data name="Mcp_SecurityTitle" xml:space="preserve">
+    <value>केवल विश्वसनीय नेटवर्क</value>
+  </data>
+  <data name="Mcp_SecurityMessage" xml:space="preserve">
+    <value>इसे केवल विश्वसनीय नेटवर्क में सक्षम करें और एक्सेस नियंत्रण सेट करें।</value>
+  </data>
+  <data name="Mcp_ErrorTitle" xml:space="preserve">
+    <value>सेवा शुरू नहीं हो सकी</value>
+  </data>
+  <data name="Mcp_ServiceStatusSection" xml:space="preserve">
+    <value>स्थिति</value>
+  </data>
+  <data name="Mcp_StatusTitle" xml:space="preserve">
+    <value>कनेक्शन पता</value>
+  </data>
+  <data name="Mcp_StatusRunning" xml:space="preserve">
+    <value>सेवा चल रही है · पोर्ट {0}</value>
+  </data>
+  <data name="Mcp_StatusEnabledNotRunning" xml:space="preserve">
+    <value>सक्षम है, लेकिन सेवा नहीं चल रही</value>
+  </data>
+  <data name="Mcp_StatusStopped" xml:space="preserve">
+    <value>सेवा बंद है</value>
+  </data>
+  <data name="Mcp_EndpointPending" xml:space="preserve">
+    <value>सक्षम होने पर http://&lt;LAN IP&gt;:{0}/mcp पर उपलब्ध</value>
+  </data>
+  <data name="Mcp_PortTitle" xml:space="preserve">
+    <value>पोर्ट</value>
+  </data>
+  <data name="Mcp_PortCaption" xml:space="preserve">
+    <value>सीमा 1024 से 65535। बदलाव के बाद सेवा फिर से शुरू होती है।</value>
+  </data>
+  <data name="Mcp_TokenTitle" xml:space="preserve">
+    <value>एक्सेस टोकन</value>
+  </data>
+  <data name="Mcp_TokenCaption" xml:space="preserve">
+    <value>कनेक्ट करने वाले क्लाइंट को यह टोकन Authorization: Bearer में भेजना होगा।</value>
+  </data>
+  <data name="Mcp_Copy" xml:space="preserve">
+    <value>कॉपी करें</value>
+  </data>
+  <data name="Mcp_Regenerate" xml:space="preserve">
+    <value>फिर से बनाएँ</value>
+  </data>
+  <data name="Mcp_ToolsSection" xml:space="preserve">
+    <value>उपलब्ध टूल</value>
+  </data>
+  <data name="Mcp_ToolsCaption" xml:space="preserve">
+    <value>बंद किए गए टूल को कॉल नहीं किया जा सकता।</value>
+  </data>
+  <data name="Mcp_CategoryPlugins" xml:space="preserve">
+    <value>प्लगइन</value>
+  </data>
+  <data name="Mcp_CategoryGame" xml:space="preserve">
+    <value>गेम</value>
+  </data>
+  <data name="Mcp_CategoryInterface" xml:space="preserve">
+    <value>इंटरफ़ेस</value>
+  </data>
+  <data name="Mcp_CategorySystem" xml:space="preserve">
+    <value>सिस्टम</value>
+  </data>
+  <data name="McpTool_ListPlugins" xml:space="preserve">
+    <value>इंस्टॉल किए गए प्लगइन सूचीबद्ध करें</value>
+  </data>
+  <data name="McpTool_ListPluginsCaption" xml:space="preserve">
+    <value>आधिकारिक और तीसरे पक्ष के प्लगइन उनकी स्थिति और कॉन्फ़िग पथ के साथ दिखाता है।</value>
+  </data>
+  <data name="McpTool_SetPluginEnabled" xml:space="preserve">
+    <value>प्लगइन सक्षम या अक्षम करें</value>
+  </data>
+  <data name="McpTool_SetPluginEnabledCaption" xml:space="preserve">
+    <value>फ़ोल्डर, नाम या फ़ाइल नाम से आधिकारिक और तीसरे पक्ष के प्लगइन बदलें।</value>
+  </data>
+  <data name="McpTool_GetPluginConfig" xml:space="preserve">
+    <value>प्लगइन कॉन्फ़िग पढ़ें</value>
+  </data>
+  <data name="McpTool_GetPluginConfigCaption" xml:space="preserve">
+    <value>कॉन्फ़िगर करने योग्य विकल्प और मौजूदा मान संरचित रूप में दिखाता है।</value>
+  </data>
+  <data name="McpTool_SetPluginConfig" xml:space="preserve">
+    <value>प्लगइन कॉन्फ़िग बदलें</value>
+  </data>
+  <data name="McpTool_SetPluginConfigCaption" xml:space="preserve">
+    <value>केवल मौजूदा विकल्प बदलें; फ़ाइल सीधे संपादित नहीं की जाती।</value>
+  </data>
+  <data name="McpTool_SearchPluginStore" xml:space="preserve">
+    <value>प्लगइन स्टोर खोजें</value>
+  </data>
+  <data name="McpTool_SearchPluginStoreCaption" xml:space="preserve">
+    <value>कीवर्ड या श्रेणी से स्टोर प्लगइन खोजें।</value>
+  </data>
+  <data name="McpTool_InstallPlugin" xml:space="preserve">
+    <value>प्लगइन इंस्टॉल करें</value>
+  </data>
+  <data name="McpTool_InstallPluginCaption" xml:space="preserve">
+    <value>स्टोर, स्थानीय फ़ाइल या URL से इंस्टॉल करें; प्रगति देखी और रद्द की जा सकती है।</value>
+  </data>
+  <data name="McpTool_GetGameStatus" xml:space="preserve">
+    <value>गेम स्थिति</value>
+  </data>
+  <data name="McpTool_GetGameStatusCaption" xml:space="preserve">
+    <value>गेम पथ, चलने की स्थिति, सर्वर और संस्करण।</value>
+  </data>
+  <data name="McpTool_StartGame" xml:space="preserve">
+    <value>गेम शुरू करें</value>
+  </data>
+  <data name="McpTool_StartGameCaption" xml:space="preserve">
+    <value>वर्तमान लॉन्च कॉन्फ़िग से गेम शुरू करें।</value>
+  </data>
+  <data name="McpTool_StopGame" xml:space="preserve">
+    <value>गेम बंद करें</value>
+  </data>
+  <data name="McpTool_StopGameCaption" xml:space="preserve">
+    <value>चल रही गेम प्रक्रिया समाप्त करें।</value>
+  </data>
+  <data name="McpTool_ListServers" xml:space="preserve">
+    <value>सर्वर सूची</value>
+  </data>
+  <data name="McpTool_ListServersCaption" xml:space="preserve">
+    <value>उपलब्ध सर्वर स्कीम और सक्रिय स्कीम दिखाएँ।</value>
+  </data>
+  <data name="McpTool_SwitchServer" xml:space="preserve">
+    <value>सर्वर बदलें</value>
+  </data>
+  <data name="McpTool_SwitchServerCaption" xml:space="preserve">
+    <value>चुनी गई स्कीम के लिए चैनल सेटिंग फिर से लिखें।</value>
+  </data>
+  <data name="McpTool_OpenPage" xml:space="preserve">
+    <value>पेज खोलें</value>
+  </data>
+  <data name="McpTool_OpenPageCaption" xml:space="preserve">
+    <value>मुख्य विंडो को किसी पेज पर ले जाएँ।</value>
+  </data>
+  <data name="McpTool_OpenToolWindow" xml:space="preserve">
+    <value>टूल विंडो खोलें</value>
+  </data>
+  <data name="McpTool_OpenToolWindowCaption" xml:space="preserve">
+    <value>गाचा विश्लेषण, डेटा सेंटर, कैलकुलेटर जैसे टूल खोलें।</value>
+  </data>
+  <data name="McpTool_SetWindowState" xml:space="preserve">
+    <value>विंडो स्थिति</value>
+  </data>
+  <data name="McpTool_SetWindowStateCaption" xml:space="preserve">
+    <value>लॉन्चर विंडो को अधिकतम, न्यूनतम या पुनर्स्थापित करें।</value>
+  </data>
+  <data name="McpTool_ReadCrashLog" xml:space="preserve">
+    <value>क्रैश लॉग पढ़ें</value>
+  </data>
+  <data name="McpTool_ReadCrashLogCaption" xml:space="preserve">
+    <value>CrashLog.txt का अंतिम भाग दिखाएँ।</value>
+  </data>
+  <data name="McpTool_CheckUpdate" xml:space="preserve">
+    <value>अपडेट जाँचें</value>
+  </data>
+  <data name="McpTool_CheckUpdateCaption" xml:space="preserve">
+    <value>केवल सर्वर से जाँच करता है; अपडेटर कभी नहीं चलाया जाता।</value>
+  </data>
+  <data name="Mcp_AccessSection" xml:space="preserve">
+    <value>एक्सेस नियंत्रण</value>
+  </data>
+  <data name="Mcp_AuthTitle" xml:space="preserve">
+    <value>प्रमाणीकरण आवश्यक करें</value>
+  </data>
+  <data name="Mcp_AuthCaption" xml:space="preserve">
+    <value>बंद होने पर टोकन जाँचे नहीं जाते।</value>
+  </data>
+  <data name="Mcp_AuthOffWarning" xml:space="preserve">
+    <value>प्रमाणीकरण बंद है: जो भी डिवाइस इस पते तक पहुँच सकता है, वह लॉन्चर चला सकता है।</value>
+  </data>
+  <data name="Mcp_TokenModeTitle" xml:space="preserve">
+    <value>टोकन मोड</value>
+  </data>
+  <data name="Mcp_TokenModeAuto" xml:space="preserve">
+    <value>स्वतः बनाया गया</value>
+  </data>
+  <data name="Mcp_TokenModeCustom" xml:space="preserve">
+    <value>कस्टम</value>
+  </data>
+  <data name="Mcp_CustomTokenTitle" xml:space="preserve">
+    <value>कस्टम टोकन</value>
+  </data>
+  <data name="Mcp_CustomTokenCaption" xml:space="preserve">
+    <value>16–128 अक्षर: अक्षर, अंक और - _ .</value>
+  </data>
+  <data name="Mcp_Save" xml:space="preserve">
+    <value>सहेजें</value>
+  </data>
+  <data name="Mcp_TokenInvalid" xml:space="preserve">
+    <value>अमान्य टोकन: 16–128 अक्षर, अंक या - _ .</value>
+  </data>
+  <data name="Mcp_IpFilterTitle" xml:space="preserve">
+    <value>IP फ़िल्टर सक्षम करें</value>
+  </data>
+  <data name="Mcp_IpFilterCaption" xml:space="preserve">
+    <value>यह कंप्यूटर सदैव अनुमत है।</value>
+  </data>
+  <data name="Mcp_IpModeTitle" xml:space="preserve">
+    <value>सूची मोड</value>
+  </data>
+  <data name="Mcp_IpModeAllow" xml:space="preserve">
+    <value>अनुमति सूची</value>
+  </data>
+  <data name="Mcp_IpModeDeny" xml:space="preserve">
+    <value>निषेध सूची</value>
+  </data>
+  <data name="Mcp_IpRulesTitle" xml:space="preserve">
+    <value>IP सूची</value>
+  </data>
+  <data name="Mcp_IpRulesCaption" xml:space="preserve">
+    <value>प्रति पंक्ति एक IP या सबनेट, जैसे 192.168.1.10 या 192.168.1.0/24।</value>
+  </data>
+  <data name="Mcp_IpRulesInvalid" xml:space="preserve">
+    <value>अमान्य प्रविष्टियाँ: {0}</value>
+  </data>
+  <data name="Mcp_IpRulesEmpty" xml:space="preserve">
+    <value>अनुमति सूची खाली होने पर केवल यह कंप्यूटर कनेक्ट कर सकता है।</value>
+  </data>
+  <data name="Mcp_AuditSection" xml:space="preserve">
+    <value>ऑडिट लॉग</value>
+  </data>
+  <data name="Mcp_AuditToggleTitle" xml:space="preserve">
+    <value>ऑडिट लॉग रिकॉर्ड करें</value>
+  </data>
+  <data name="Mcp_AuditCaption" xml:space="preserve">
+    <value>केवल इस सत्र के लिए।</value>
+  </data>
+  <data name="Mcp_AuditClear" xml:space="preserve">
+    <value>साफ़ करें</value>
+  </data>
+  <data name="Mcp_AuditEmpty" xml:space="preserve">
+    <value>अभी कोई रिकॉर्ड नहीं</value>
+  </data>
+  <data name="Mcp_AuditConnections" xml:space="preserve">
+    <value>कनेक्शन</value>
+  </data>
+  <data name="Mcp_AuditCalls" xml:space="preserve">
+    <value>टूल कॉल</value>
+  </data>
+  <data name="Mcp_AuditFailures" xml:space="preserve">
+    <value>विफलता</value>
+  </data>
+  <data name="Mcp_AuditResultSuccess" xml:space="preserve">
+    <value>सफल</value>
+  </data>
+  <data name="Mcp_AuditResultFailure" xml:space="preserve">
+    <value>विफल</value>
+  </data>
+  <data name="Mcp_AuditEventConnect" xml:space="preserve">
+    <value>जुड़ा</value>
+  </data>
+  <data name="Mcp_AuditEventAuthFailed" xml:space="preserve">
+    <value>प्रमाणीकरण विफल</value>
+  </data>
+  <data name="Mcp_AuditEventIpBlocked" xml:space="preserve">
+    <value>IP अवरुद्ध</value>
+  </data>
+  <data name="Mcp_PortInvalid" xml:space="preserve">
+    <value>पोर्ट {0} और {1} के बीच होना चाहिए।</value>
+  </data>
+  <data name="Mcp_AuditWindowTitle" xml:space="preserve">
+    <value>ऑडिट लॉग</value>
+  </data>
+  <data name="Mcp_AuditOpenButton" xml:space="preserve">
+    <value>देखें</value>
+  </data>
+  <data name="Mcp_AuditSummaryFormat" xml:space="preserve">
+    <value>{0} कनेक्शन · {1} कॉल · {2} विफल</value>
+  </data>
+  <data name="Mcp_AuditArchivedCount" xml:space="preserve">
+    <value>{0} प्रविष्टियाँ संग्रहीत</value>
+  </data>
+  <data name="Mcp_AuditOpenFolder" xml:space="preserve">
+    <value>संग्रह फ़ोल्डर खोलें</value>
+  </data>
+  <data name="Mcp_AuditArchiveHint" xml:space="preserve">
+    <value>{0} से अधिक प्रविष्टियाँ स्वतः टेक्स्ट फ़ाइल में संग्रहीत होती हैं।</value>
+  </data>
+  <data name="McpTool_GetInstallStatus" xml:space="preserve">
+    <value>इंस्टॉल स्थिति</value>
+  </data>
+  <data name="McpTool_GetInstallStatusCaption" xml:space="preserve">
+    <value>इंस्टॉल टूल से शुरू किए गए कार्य की प्रगति और स्थिति देखें।</value>
+  </data>
+  <data name="McpTool_CancelInstall" xml:space="preserve">
+    <value>इंस्टॉल रद्द करें</value>
+  </data>
+  <data name="McpTool_CancelInstallCaption" xml:space="preserve">
+    <value>चल रहा या सत्यापन की प्रतीक्षा कर रहा इंस्टॉल रद्द करें और सत्यापन विंडो बंद करें।</value>
+  </data>
+  <data name="PluginGameVersion_Blocked_Format" xml:space="preserve">
+    <value>गेम संस्करण {0} प्लगइन की आवश्यकता में शामिल नहीं है: {1}</value>
+  </data>
+  <data name="PluginGameVersion_Malformed_Format" xml:space="preserve">
+    <value>प्लगइन config.ini में गेम संस्करण आवश्यकता को पढ़ा नहीं जा सका: {0} (अपरिचित: {1})</value>
+  </data>
+  <data name="PluginGameVersion_BlockedTitle" xml:space="preserve">
+    <value>प्लगइन वर्तमान गेम संस्करण के साथ असंगत है</value>
+  </data>
+  <data name="Settings_IgnoreGameVersion_Title" xml:space="preserve">
+    <value>प्लगइन संस्करण प्रतिबंधों को अनदेखा करें</value>
+  </data>
+  <data name="Settings_IgnoreGameVersion_Caption" xml:space="preserve">
+    <value>सक्षम होने पर प्लगइन घोषित गेम संस्करण के आधार पर स्वतः अक्षम या सक्षम होने से नहीं रोके जाएंगे। असंगत प्लगइन से गेम क्रैश हो सकता है; सावधानी से उपयोग करें।</value>
+  </data>
+  <data name="PluginGameVersion_Supported_Format" xml:space="preserve">
+    <value>समर्थित {0}</value>
+  </data>
+  <data name="PluginGameVersion_CardUnsupported_Format" xml:space="preserve">
+    <value>संस्करण {0} असमर्थित</value>
+  </data>
+  <data name="PluginGameVersion_CardMalformed" xml:space="preserve">
+    <value>संस्करण आवश्यकता अमान्य</value>
+  </data>
+  <data name="TrayCheckin" xml:space="preserve">
+    <value>Check-in</value>
+  </data>
+  <data name="TrayMcp" xml:space="preserve">
+    <value>MCP Management</value>
+  </data>
+  <data name="Mcp_CategoryPlayer" xml:space="preserve">
+    <value>खिलाड़ी डेटा</value>
+  </data>
+  <data name="McpTool_GetGachaRecords" xml:space="preserve">
+    <value>गचा इतिहास देखें</value>
+  </data>
+  <data name="McpTool_GetGachaRecordsCaption" xml:space="preserve">
+    <value>पूल, दुर्लभता, आइटम नाम और समय सीमा के आधार पर स्थानीय रूप से सहेजा गया गचा इतिहास खोजें। एक पृष्ठ के रिकॉर्ड और सारांश लौटाता है।</value>
+  </data>
+  <data name="McpTool_GetGachaOverview" xml:space="preserve">
+    <value>गचा विश्लेषण सारांश</value>
+  </data>
+  <data name="McpTool_GetGachaOverviewCaption" xml:space="preserve">
+    <value>गचा इतिहास का सारांश लौटाता है: कुल पुल, दुर्लभता अनुपात, प्रिमोजेम खर्च, पिटी आँकड़े, प्रति पूल आँकड़े और हाल के पाँच-स्टार पुल।</value>
+  </data>
+  <data name="McpTool_SearchGachaPools" xml:space="preserve">
+    <value>बैनर अवधि खोजें</value>
+  </data>
+  <data name="McpTool_SearchGachaPoolsCaption" xml:space="preserve">
+    <value>संस्करण, बैनर नाम या फीचर्ड आइटम के आधार पर पुरानी बैनर अवधियाँ खोजें, साथ में प्रत्येक अवधि के पुल और पाँच-स्टार परिणाम।</value>
+  </data>
+  <data name="McpTool_GetGachaPoolRecords" xml:space="preserve">
+    <value>किसी अवधि का गचा इतिहास</value>
+  </data>
+  <data name="McpTool_GetGachaPoolRecordsCaption" xml:space="preserve">
+    <value>किसी एक बैनर अवधि के सभी गचा रिकॉर्ड लौटाता है, जिसमें पिटी गिनती और प्राप्त आइटम का कुल योग शामिल है।</value>
+  </data>
+  <data name="McpTool_GetAchievementOverview" xml:space="preserve">
+    <value>उपलब्धि सारांश</value>
+  </data>
+  <data name="McpTool_GetAchievementOverviewCaption" xml:space="preserve">
+    <value>कुल और पूर्ण उपलब्धियों की संख्या, समग्र पूर्णता दर और प्रिमोजेम पुरस्कार लौटाता है।</value>
+  </data>
+  <data name="McpTool_GetAchievementCategories" xml:space="preserve">
+    <value>श्रेणी के अनुसार उपलब्धि प्रगति</value>
+  </data>
+  <data name="McpTool_GetAchievementCategoriesCaption" xml:space="preserve">
+    <value>प्रत्येक उपलब्धि श्रेणी की पूर्णता प्रगति लौटाता है। श्रेणी नाम से फ़िल्टर किया जा सकता है।</value>
+  </data>
+  <data name="McpTool_SearchAchievements" xml:space="preserve">
+    <value>उपलब्धियाँ खोजें</value>
+  </data>
+  <data name="McpTool_SearchAchievementsCaption" xml:space="preserve">
+    <value>आईडी, शीर्षक कीवर्ड, श्रेणी, संस्करण या पूर्णता स्थिति के आधार पर उपलब्धियाँ खोजें और सटीक स्थिति तथा प्रगति लौटाएँ।</value>
+  </data>
+  <data name="TranslatePluginContentTitle" xml:space="preserve">
+    <value>प्लगइन सामग्री का अनुवाद करें</value>
+  </data>
+  <data name="TranslatePluginContentCaption" xml:space="preserve">
+    <value>ऑनलाइन अनुवाद सेवा का उपयोग करके प्लगइन विवरण और कॉन्फ़िगरेशन विकल्प नामों को ऐप की भाषा में अनुवादित करें (इंटरनेट कनेक्शन आवश्यक है)।</value>
+  </data>
+  <data name="PluginConfigGuard_Title" xml:space="preserve">
+    <value>प्लगइन कॉन्फ़िग जाँच</value>
+  </data>
+  <data name="PluginConfigGuard_Caption" xml:space="preserve">
+    <value>मुख्य प्लगइन कॉन्फ़िग बदलने पर अतिरिक्त या गुम विकल्पों को आधिकारिक config.ini के अनुसार स्वतः ठीक किया जाता है</value>
+  </data>
+  <data name="PluginConfigGuard_CaptionBypassed" xml:space="preserve">
+    <value>जाँच रोकी गई, {0} में फिर शुरू होगी</value>
+  </data>
+  <data name="PluginConfigGuard_CaptionExempt" xml:space="preserve">
+    <value>डेव और पूर्वावलोकन बिल्ड में जाँच बंद रहती है</value>
+  </data>
+  <data name="PluginConfigGuard_NeedDevAuth" xml:space="preserve">
+    <value>केवल सत्यापित डेवलपर ही जाँच को अस्थायी रूप से बंद कर सकते हैं</value>
+  </data>
+  <data name="PluginConfigGuard_BypassStarted" xml:space="preserve">
+    <value>इस सत्र में जाँच 10 मिनट के लिए रोकी गई है और फिर स्वतः शुरू हो जाएगी</value>
+  </data>
+  <data name="PluginConfigGuard_BypassEnded" xml:space="preserve">
+    <value>रोक की अवधि समाप्त हो गई; कॉन्फ़िग बदलावों की फिर जाँच होगी</value>
+  </data>
+  <data name="PluginConfigGuard_RepairedTitle" xml:space="preserve">
+    <value>प्लगइन कॉन्फ़िग स्वतः ठीक किया गया</value>
+  </data>
+  <data name="PluginConfigGuard_RepairedMessage" xml:space="preserve">
+    <value>{0} विकल्प जोड़े गए, {1} विकल्प हटाए गए</value>
+  </data>
+  <data name="Settings_Telemetry_Title" xml:space="preserve">
+    <value>टेलीमेट्री का उपयोग करें</value>
+  </data>
+  <data name="Settings_Telemetry_Caption" xml:space="preserve">
+    <value>सांख्यिकी और समस्या निवारण के लिए उपयोग जानकारी भेजें</value>
   </data>
 </root>

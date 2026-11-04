@@ -21,6 +21,7 @@
             <Setter Property="Padding" Value="8,3" />
         </Style>
         <Style x:Key="ModeTabButtonStyle" TargetType="ToggleButton">
+            <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
             <Setter Property="Height" Value="40" />
             <Setter Property="Padding" Value="12,0" />
             <Setter Property="CornerRadius" Value="8" />
@@ -130,7 +131,8 @@
                         Style="{StaticResource ModeTabButtonStyle}"
                         Tag="SpiralAbyss">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Image Width="18" Height="18" Source="ms-appx:///Assets/CycleChallenge/Icons/SpiralAbyss.png" />
+                            <Image Width="18" Height="18"
+                                   Source="ms-appx:///Assets/CycleChallenge/Icons/SpiralAbyss.png" />
                             <TextBlock Text="{helpers:Loc Key=CycleChallenge_TabAbyss}" />
                         </StackPanel>
                     </ToggleButton>
@@ -141,7 +143,8 @@
                         Style="{StaticResource ModeTabButtonStyle}"
                         Tag="Theater">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Image Width="18" Height="18" Source="ms-appx:///Assets/CycleChallenge/Icons/RoleCombat.png" />
+                            <Image Width="18" Height="18"
+                                   Source="ms-appx:///Assets/CycleChallenge/Icons/RoleCombat.png" />
                             <TextBlock Text="{helpers:Loc Key=CycleChallenge_TabTheater}" />
                         </StackPanel>
                     </ToggleButton>
@@ -152,7 +155,8 @@
                         Style="{StaticResource ModeTabButtonStyle}"
                         Tag="Stygian">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Image Width="18" Height="18" Source="ms-appx:///Assets/CycleChallenge/Icons/HardChallenge.png" />
+                            <Image Width="18" Height="18"
+                                   Source="ms-appx:///Assets/CycleChallenge/Icons/HardChallenge.png" />
                             <TextBlock Text="{helpers:Loc Key=CycleChallenge_TabStygian}" />
                         </StackPanel>
                     </ToggleButton>
@@ -191,11 +195,11 @@
 
                     <StackPanel Margin="16,14,16,10" Spacing="3">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon
+                            <FontIcon FontFamily="{StaticResource FluentIconsFont}"
                                 VerticalAlignment="Center"
-                                FontSize="14"
+                                FontSize="17.5"
                                 Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                                Glyph="&#xE787;" />
+                                Glyph="&#xE24E;" />
                             <TextBlock
                                 FontSize="15"
                                 FontWeight="SemiBold"
@@ -221,6 +225,7 @@
                             ScrollViewer.VerticalScrollMode="Enabled">
                             <ListView.ItemContainerStyle>
                                 <Style TargetType="ListViewItem">
+                                    <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
                                     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                                     <Setter Property="VerticalContentAlignment" Value="Stretch" />
                                     <Setter Property="Padding" Value="0" />
@@ -447,12 +452,12 @@
                             Margin="18,10,18,0"
                             Spacing="8"
                             Visibility="{x:Bind ViewModel.HasBanner, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <InfoBar
+                            <InfoBar FontFamily="{StaticResource AppGlobalFont}"
                                 IsClosable="False"
                                 IsOpen="{x:Bind ViewModel.HasError, Mode=OneWay}"
                                 Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}"
                                 Severity="Error" />
-                            <InfoBar
+                            <InfoBar FontFamily="{StaticResource AppGlobalFont}"
                                 IsClosable="False"
                                 IsOpen="{x:Bind ViewModel.IsOffline, Mode=OneWay}"
                                 Message="{helpers:Loc Key=CycleChallenge_OfflineBanner}"

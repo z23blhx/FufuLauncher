@@ -1739,6 +1739,9 @@
   <data name="Home_WidgetBBS" xml:space="preserve">
     <value>Хроника</value>
   </data>
+  <data name="Home_CalculatorTooltip" xml:space="preserve">
+    <value>Калькулятор: Рассчитайте материалы, необходимые для развития персонажей и оружия</value>
+  </data>
   <data name="Home_AddWidget" xml:space="preserve">
     <value>Добавить виджет</value>
   </data>
@@ -2089,6 +2092,15 @@
   </data>
   <data name="LoginQR_RefreshQR" xml:space="preserve">
     <value>Обновить QR</value>
+  </data>
+  <data name="LoginQR_AutoRefreshHint" xml:space="preserve">
+    <value>QR-код автоматически обновляется каждые 60 секунд</value>
+  </data>
+  <data name="LoginQR_AutoRefreshed" xml:space="preserve">
+    <value>QR-код обновлён автоматически. Отсканируйте его заново.</value>
+  </data>
+  <data name="LoginQR_AutoRefreshPaused" xml:space="preserve">
+    <value>Автообновление приостановлено. Нажмите «Обновить QR».</value>
   </data>
   <data name="LoginQR_WebLoginWarning" xml:space="preserve">
     <value>Примечание: вход через веб не даёт Stoken, часть функций недоступна.</value>
@@ -5085,7 +5097,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>Установить</value>
   </data>
   <data name="PluginStoreInstalled" xml:space="preserve">
-    <value>Установлено</value>
+    <value>Удалить</value>
   </data>
   <data name="PluginStoreUpdate" xml:space="preserve">
     <value>Обновить</value>
@@ -5754,6 +5766,12 @@ UIGF v4.x/3.0/2.x</value>
   <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
     <value>Get Plugins</value>
   </data>
+  <data name="PluginPage_ListViewTooltip" xml:space="preserve">
+    <value>Список</value>
+  </data>
+  <data name="PluginPage_GridViewTooltip" xml:space="preserve">
+    <value>Сетка</value>
+  </data>
   <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
     <value>Download / Update Plugin</value>
   </data>
@@ -6390,10 +6408,7 @@ Click the button below to open your browser and download manually.</value>
     <value>Выберите аккаунт ниже для настройки параметров отметки</value>
   </data>
   <data name="Checkin_AccountListCaption" xml:space="preserve">
-    <value>Отметьте аккаунты для пакетной отметки, выберите аккаунт для редактирования параметров или перетащите для изменения порядка</value>
-  </data>
-  <data name="Checkin_DragToReorder" xml:space="preserve">
-    <value>Перетащите, чтобы изменить порядок отметки</value>
+    <value>Отметьте аккаунты для пакетной отметки, выберите аккаунт для редактирования параметров</value>
   </data>
   <data name="Label_ShortcutName" xml:space="preserve">
     <value>Название ярлыка</value>
@@ -8601,5 +8616,554 @@ Click the button below to open your browser and download manually.</value>
   </data>
   <data name="Gacha_ItemType_Weapon" xml:space="preserve">
     <value>Оружие</value>
+  </data>
+  <data name="Account_MenuTitle" xml:space="preserve">
+    <value>Аккаунт</value>
+  </data>
+  <data name="Account_Flyout_CommunityUid" xml:space="preserve">
+    <value>UID сообщества</value>
+  </data>
+  <data name="Account_Flyout_GameUid" xml:space="preserve">
+    <value>UID игры</value>
+  </data>
+  <data name="Account_Flyout_Level" xml:space="preserve">
+    <value>Уровень</value>
+  </data>
+  <data name="Account_Flyout_SwitchAccount" xml:space="preserve">
+    <value>Сменить аккаунт</value>
+  </data>
+  <data name="Account_Flyout_SwitchRole" xml:space="preserve">
+    <value>Сменить персонажа</value>
+  </data>
+  <data name="BgSourceRandomBackground" xml:space="preserve">
+    <value>Случайное изображение BlueArchive</value>
+  </data>
+  <data name="BgSourceRandomModeAll" xml:space="preserve">
+    <value>Глобальный случайный (≈70% лобби, 30% CG сюжета)</value>
+  </data>
+  <data name="BgSourceRandomModeHome" xml:space="preserve">
+    <value>Лобби воспоминаний</value>
+  </data>
+  <data name="BgSourceRandomModeCg" xml:space="preserve">
+    <value>CG сюжета</value>
+  </data>
+  <data name="NavImageSources" xml:space="preserve">
+    <value>Image Sources</value>
+  </data>
+  <data name="ImageSource_Title" xml:space="preserve">
+    <value>Image Sources</value>
+  </data>
+  <data name="ImageSource_Subtitle" xml:space="preserve">
+    <value>Choose an image source and preview it. The image shown here is also applied as the main background.</value>
+  </data>
+  <data name="ImageSource_SourceOfficial" xml:space="preserve">
+    <value>Official</value>
+  </data>
+  <data name="ImageSource_SourceRandom" xml:space="preserve">
+    <value>Random BlueArchive</value>
+  </data>
+  <data name="ImageSource_SourceBing" xml:space="preserve">
+    <value>Bing Wallpaper</value>
+  </data>
+  <data name="ImageSource_SourceCustom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="ImageSource_SourceSlideshow" xml:space="preserve">
+    <value>Slideshow</value>
+  </data>
+  <data name="ImageSource_Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="ImageSource_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="ImageSource_Refresh" xml:space="preserve">
+    <value>Next image</value>
+  </data>
+  <data name="ImageSource_RandomScope" xml:space="preserve">
+    <value>Random scope</value>
+  </data>
+  <data name="ImageSource_RandomHint" xml:space="preserve">
+    <value>The arrow buttons load a new random BlueArchive image and apply it to the main background.</value>
+  </data>
+  <data name="ImageSource_BingChangeOnStartup" xml:space="preserve">
+    <value>Менять обои Bing при запуске</value>
+  </data>
+  <data name="ImageSource_BingYear" xml:space="preserve">
+    <value>Год</value>
+  </data>
+  <data name="ImageSource_BingYearAll" xml:space="preserve">
+    <value>Все годы</value>
+  </data>
+  <data name="ImageSource_BingOfficial" xml:space="preserve">
+    <value>Официально</value>
+  </data>
+  <data name="ImageSource_BingHint" xml:space="preserve">
+    <value>Выберите год в архиве Bing. Включите «Официально», чтобы использовать только последние официальные обои.</value>
+  </data>
+  <data name="ImageSource_CustomEmpty" xml:space="preserve">
+    <value>No custom background image selected.</value>
+  </data>
+  <data name="ImageSource_SlideshowEmpty" xml:space="preserve">
+    <value>No slideshow folder selected.</value>
+  </data>
+  <data name="ImageSource_BingEmpty" xml:space="preserve">
+    <value>Failed to load Bing wallpaper. Try again later.</value>
+  </data>
+  <data name="ImageSource_InvalidApiUrl" xml:space="preserve">
+    <value>The official background API URL is invalid. Enter a complete HTTP/HTTPS address.</value>
+  </data>
+  <data name="ImageSource_ApplyApi" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="BackgroundAntialiasTitle" xml:space="preserve">
+    <value>Сглаживание изображения</value>
+  </data>
+  <data name="BackgroundAntialiasCaption" xml:space="preserve">
+    <value>Сглаживает края основного фонового изображения. По умолчанию выключено.</value>
+  </data>
+  <data name="BackgroundAntialiasStrengthTitle" xml:space="preserve">
+    <value>Сила сглаживания</value>
+  </data>
+  <data name="BackgroundAntialiasStrengthCaption" xml:space="preserve">
+    <value>Чем выше значение, тем сильнее сглаживаются края.</value>
+  </data>
+  <data name="ImageSource_RandomPinLocal" xml:space="preserve">
+    <value>Закрепить текущее изображение локально</value>
+  </data>
+  <data name="ImageSource_RandomPinLocalHint" xml:space="preserve">
+    <value>Сохраняет текущее изображение локально и показывает только его. Новые изображения не загружаются.</value>
+  </data>
+  <data name="ImageSource_RandomPinFailed" xml:space="preserve">
+    <value>Нет текущего случайного фонового изображения для сохранения.</value>
+  </data>
+  <data name="SectionMcp" xml:space="preserve">
+    <value>Открытый интерфейс</value>
+  </data>
+  <data name="Mcp_RowTitle" xml:space="preserve">
+    <value>Интерфейс MCP</value>
+  </data>
+  <data name="Mcp_RowCaption" xml:space="preserve">
+    <value>Интерфейс автоматизации в локальной сети, по умолчанию выключен.</value>
+  </data>
+  <data name="Mcp_OpenButton" xml:space="preserve">
+    <value>Настроить</value>
+  </data>
+  <data name="Mcp_WindowTitle" xml:space="preserve">
+    <value>Интерфейс MCP</value>
+  </data>
+  <data name="Mcp_ServiceSection" xml:space="preserve">
+    <value>Служба</value>
+  </data>
+  <data name="Mcp_EnableTitle" xml:space="preserve">
+    <value>Включить службу MCP</value>
+  </data>
+  <data name="Mcp_EnableCaption" xml:space="preserve">
+    <value>Устройства в локальной сети смогут подключаться к лаунчеру.</value>
+  </data>
+  <data name="Mcp_SecurityTitle" xml:space="preserve">
+    <value>Только доверенные сети</value>
+  </data>
+  <data name="Mcp_SecurityMessage" xml:space="preserve">
+    <value>Включайте только в доверенной сети и настройте контроль доступа.</value>
+  </data>
+  <data name="Mcp_ErrorTitle" xml:space="preserve">
+    <value>Не удалось запустить службу</value>
+  </data>
+  <data name="Mcp_ServiceStatusSection" xml:space="preserve">
+    <value>Состояние</value>
+  </data>
+  <data name="Mcp_StatusTitle" xml:space="preserve">
+    <value>Адрес подключения</value>
+  </data>
+  <data name="Mcp_StatusRunning" xml:space="preserve">
+    <value>Служба работает · порт {0}</value>
+  </data>
+  <data name="Mcp_StatusEnabledNotRunning" xml:space="preserve">
+    <value>Включено, но служба не запущена</value>
+  </data>
+  <data name="Mcp_StatusStopped" xml:space="preserve">
+    <value>Служба остановлена</value>
+  </data>
+  <data name="Mcp_EndpointPending" xml:space="preserve">
+    <value>Доступно по адресу http://&lt;IP в сети&gt;:{0}/mcp</value>
+  </data>
+  <data name="Mcp_PortTitle" xml:space="preserve">
+    <value>Порт</value>
+  </data>
+  <data name="Mcp_PortCaption" xml:space="preserve">
+    <value>Диапазон 1024–65535. После изменения служба перезапускается.</value>
+  </data>
+  <data name="Mcp_TokenTitle" xml:space="preserve">
+    <value>Токен доступа</value>
+  </data>
+  <data name="Mcp_TokenCaption" xml:space="preserve">
+    <value>Клиенты должны передавать этот токен в Authorization: Bearer.</value>
+  </data>
+  <data name="Mcp_Copy" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="Mcp_Regenerate" xml:space="preserve">
+    <value>Создать заново</value>
+  </data>
+  <data name="Mcp_ToolsSection" xml:space="preserve">
+    <value>Инструменты</value>
+  </data>
+  <data name="Mcp_ToolsCaption" xml:space="preserve">
+    <value>Отключённые инструменты недоступны для вызова.</value>
+  </data>
+  <data name="Mcp_CategoryPlugins" xml:space="preserve">
+    <value>Плагины</value>
+  </data>
+  <data name="Mcp_CategoryGame" xml:space="preserve">
+    <value>Игра</value>
+  </data>
+  <data name="Mcp_CategoryInterface" xml:space="preserve">
+    <value>Интерфейс</value>
+  </data>
+  <data name="Mcp_CategorySystem" xml:space="preserve">
+    <value>Система</value>
+  </data>
+  <data name="McpTool_ListPlugins" xml:space="preserve">
+    <value>Список установленных плагинов</value>
+  </data>
+  <data name="McpTool_ListPluginsCaption" xml:space="preserve">
+    <value>Показывает официальные и сторонние плагины с состоянием и путём конфигурации.</value>
+  </data>
+  <data name="McpTool_SetPluginEnabled" xml:space="preserve">
+    <value>Включить или отключить плагин</value>
+  </data>
+  <data name="McpTool_SetPluginEnabledCaption" xml:space="preserve">
+    <value>Переключает официальные и сторонние плагины по папке, имени или файлу.</value>
+  </data>
+  <data name="McpTool_GetPluginConfig" xml:space="preserve">
+    <value>Чтение конфигурации плагина</value>
+  </data>
+  <data name="McpTool_GetPluginConfigCaption" xml:space="preserve">
+    <value>Показывает параметры и текущие значения в структурированном виде.</value>
+  </data>
+  <data name="McpTool_SetPluginConfig" xml:space="preserve">
+    <value>Изменение конфигурации плагина</value>
+  </data>
+  <data name="McpTool_SetPluginConfigCaption" xml:space="preserve">
+    <value>Меняются только существующие параметры; файл напрямую не редактируется.</value>
+  </data>
+  <data name="McpTool_SearchPluginStore" xml:space="preserve">
+    <value>Поиск в магазине плагинов</value>
+  </data>
+  <data name="McpTool_SearchPluginStoreCaption" xml:space="preserve">
+    <value>Ищет плагины по ключевому слову или категории.</value>
+  </data>
+  <data name="McpTool_InstallPlugin" xml:space="preserve">
+    <value>Установить плагин</value>
+  </data>
+  <data name="McpTool_InstallPluginCaption" xml:space="preserve">
+    <value>Установка из магазина, локального файла или по ссылке; прогресс можно проверить и отменить.</value>
+  </data>
+  <data name="McpTool_GetGameStatus" xml:space="preserve">
+    <value>Состояние игры</value>
+  </data>
+  <data name="McpTool_GetGameStatusCaption" xml:space="preserve">
+    <value>Путь к игре, состояние запуска, сервер и версия.</value>
+  </data>
+  <data name="McpTool_StartGame" xml:space="preserve">
+    <value>Запустить игру</value>
+  </data>
+  <data name="McpTool_StartGameCaption" xml:space="preserve">
+    <value>Запускает игру с текущими параметрами запуска.</value>
+  </data>
+  <data name="McpTool_StopGame" xml:space="preserve">
+    <value>Завершить игру</value>
+  </data>
+  <data name="McpTool_StopGameCaption" xml:space="preserve">
+    <value>Завершает процесс запущенной игры.</value>
+  </data>
+  <data name="McpTool_ListServers" xml:space="preserve">
+    <value>Список серверов</value>
+  </data>
+  <data name="McpTool_ListServersCaption" xml:space="preserve">
+    <value>Показывает доступные схемы серверов и активную.</value>
+  </data>
+  <data name="McpTool_SwitchServer" xml:space="preserve">
+    <value>Смена сервера</value>
+  </data>
+  <data name="McpTool_SwitchServerCaption" xml:space="preserve">
+    <value>Перезаписывает настройки канала для выбранной схемы.</value>
+  </data>
+  <data name="McpTool_OpenPage" xml:space="preserve">
+    <value>Открыть страницу</value>
+  </data>
+  <data name="McpTool_OpenPageCaption" xml:space="preserve">
+    <value>Переходит к странице главного окна.</value>
+  </data>
+  <data name="McpTool_OpenToolWindow" xml:space="preserve">
+    <value>Открыть окно инструмента</value>
+  </data>
+  <data name="McpTool_OpenToolWindowCaption" xml:space="preserve">
+    <value>Открывает инструменты: анализ гачи, центр данных, калькулятор.</value>
+  </data>
+  <data name="McpTool_SetWindowState" xml:space="preserve">
+    <value>Состояние окна</value>
+  </data>
+  <data name="McpTool_SetWindowStateCaption" xml:space="preserve">
+    <value>Разворачивает, сворачивает или восстанавливает окно лаунчера.</value>
+  </data>
+  <data name="McpTool_ReadCrashLog" xml:space="preserve">
+    <value>Чтение журнала сбоев</value>
+  </data>
+  <data name="McpTool_ReadCrashLogCaption" xml:space="preserve">
+    <value>Показывает конец файла CrashLog.txt.</value>
+  </data>
+  <data name="McpTool_CheckUpdate" xml:space="preserve">
+    <value>Проверить обновления</value>
+  </data>
+  <data name="McpTool_CheckUpdateCaption" xml:space="preserve">
+    <value>Только запрашивает сервер; программа обновления не запускается.</value>
+  </data>
+  <data name="Mcp_AccessSection" xml:space="preserve">
+    <value>Контроль доступа</value>
+  </data>
+  <data name="Mcp_AuthTitle" xml:space="preserve">
+    <value>Требовать аутентификацию</value>
+  </data>
+  <data name="Mcp_AuthCaption" xml:space="preserve">
+    <value>Если выключено, токены не проверяются.</value>
+  </data>
+  <data name="Mcp_AuthOffWarning" xml:space="preserve">
+    <value>Аутентификация выключена: любое устройство с доступом к этому адресу может управлять лаунчером.</value>
+  </data>
+  <data name="Mcp_TokenModeTitle" xml:space="preserve">
+    <value>Режим токена</value>
+  </data>
+  <data name="Mcp_TokenModeAuto" xml:space="preserve">
+    <value>Автоматически</value>
+  </data>
+  <data name="Mcp_TokenModeCustom" xml:space="preserve">
+    <value>Свой токен</value>
+  </data>
+  <data name="Mcp_CustomTokenTitle" xml:space="preserve">
+    <value>Свой токен</value>
+  </data>
+  <data name="Mcp_CustomTokenCaption" xml:space="preserve">
+    <value>16–128 символов: буквы, цифры и - _ .</value>
+  </data>
+  <data name="Mcp_Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Mcp_TokenInvalid" xml:space="preserve">
+    <value>Неверный токен: 16–128 букв, цифр или - _ .</value>
+  </data>
+  <data name="Mcp_IpFilterTitle" xml:space="preserve">
+    <value>Включить фильтр IP</value>
+  </data>
+  <data name="Mcp_IpFilterCaption" xml:space="preserve">
+    <value>Этот компьютер разрешён всегда.</value>
+  </data>
+  <data name="Mcp_IpModeTitle" xml:space="preserve">
+    <value>Режим списка</value>
+  </data>
+  <data name="Mcp_IpModeAllow" xml:space="preserve">
+    <value>Белый список</value>
+  </data>
+  <data name="Mcp_IpModeDeny" xml:space="preserve">
+    <value>Чёрный список</value>
+  </data>
+  <data name="Mcp_IpRulesTitle" xml:space="preserve">
+    <value>Список IP</value>
+  </data>
+  <data name="Mcp_IpRulesCaption" xml:space="preserve">
+    <value>По одному IP или подсети в строке, например 192.168.1.10 или 192.168.1.0/24.</value>
+  </data>
+  <data name="Mcp_IpRulesInvalid" xml:space="preserve">
+    <value>Неверные записи: {0}</value>
+  </data>
+  <data name="Mcp_IpRulesEmpty" xml:space="preserve">
+    <value>При пустом белом списке подключаться может только этот компьютер.</value>
+  </data>
+  <data name="Mcp_AuditSection" xml:space="preserve">
+    <value>Журнал аудита</value>
+  </data>
+  <data name="Mcp_AuditToggleTitle" xml:space="preserve">
+    <value>Вести журнал аудита</value>
+  </data>
+  <data name="Mcp_AuditCaption" xml:space="preserve">
+    <value>Только текущий сеанс.</value>
+  </data>
+  <data name="Mcp_AuditClear" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="Mcp_AuditEmpty" xml:space="preserve">
+    <value>Записей нет</value>
+  </data>
+  <data name="Mcp_AuditConnections" xml:space="preserve">
+    <value>Подключения</value>
+  </data>
+  <data name="Mcp_AuditCalls" xml:space="preserve">
+    <value>Вызовы инструментов</value>
+  </data>
+  <data name="Mcp_AuditFailures" xml:space="preserve">
+    <value>Ошибки</value>
+  </data>
+  <data name="Mcp_AuditResultSuccess" xml:space="preserve">
+    <value>Успешно</value>
+  </data>
+  <data name="Mcp_AuditResultFailure" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="Mcp_AuditEventConnect" xml:space="preserve">
+    <value>Подключено</value>
+  </data>
+  <data name="Mcp_AuditEventAuthFailed" xml:space="preserve">
+    <value>Ошибка аутентификации</value>
+  </data>
+  <data name="Mcp_AuditEventIpBlocked" xml:space="preserve">
+    <value>IP заблокирован</value>
+  </data>
+  <data name="Mcp_PortInvalid" xml:space="preserve">
+    <value>Порт должен быть от {0} до {1}.</value>
+  </data>
+  <data name="Mcp_AuditWindowTitle" xml:space="preserve">
+    <value>Журнал аудита</value>
+  </data>
+  <data name="Mcp_AuditOpenButton" xml:space="preserve">
+    <value>Просмотр</value>
+  </data>
+  <data name="Mcp_AuditSummaryFormat" xml:space="preserve">
+    <value>Подключения: {0} · Вызовы: {1} · Ошибки: {2}</value>
+  </data>
+  <data name="Mcp_AuditArchivedCount" xml:space="preserve">
+    <value>Архивировано записей: {0}</value>
+  </data>
+  <data name="Mcp_AuditOpenFolder" xml:space="preserve">
+    <value>Открыть папку архива</value>
+  </data>
+  <data name="Mcp_AuditArchiveHint" xml:space="preserve">
+    <value>При превышении {0} записей архив автоматически сохраняется в текстовый файл.</value>
+  </data>
+  <data name="McpTool_GetInstallStatus" xml:space="preserve">
+    <value>Состояние установки</value>
+  </data>
+  <data name="McpTool_GetInstallStatusCaption" xml:space="preserve">
+    <value>Проверить ход установки, запущенной через install_plugin.</value>
+  </data>
+  <data name="McpTool_CancelInstall" xml:space="preserve">
+    <value>Отменить установку</value>
+  </data>
+  <data name="McpTool_CancelInstallCaption" xml:space="preserve">
+    <value>Отменить текущую или ожидающую установку и закрыть окно подтверждения.</value>
+  </data>
+  <data name="PluginGameVersion_Blocked_Format" xml:space="preserve">
+    <value>Версия игры {0} не входит в требуемый диапазон плагина: {1}</value>
+  </data>
+  <data name="PluginGameVersion_Malformed_Format" xml:space="preserve">
+    <value>Не удалось разобрать требование к версии игры в config.ini плагина: {0} (не распознано: {1})</value>
+  </data>
+  <data name="PluginGameVersion_BlockedTitle" xml:space="preserve">
+    <value>Плагин несовместим с текущей версией игры</value>
+  </data>
+  <data name="Settings_IgnoreGameVersion_Title" xml:space="preserve">
+    <value>Игнорировать ограничения версии плагинов</value>
+  </data>
+  <data name="Settings_IgnoreGameVersion_Caption" xml:space="preserve">
+    <value>При включении плагины больше не отключаются автоматически и не блокируются для включения по заявленной версии игры. Несовместимый плагин может привести к сбою игры; используйте с осторожностью.</value>
+  </data>
+  <data name="PluginGameVersion_Supported_Format" xml:space="preserve">
+    <value>Поддержка {0}</value>
+  </data>
+  <data name="PluginGameVersion_CardUnsupported_Format" xml:space="preserve">
+    <value>Версия {0} не поддерживается</value>
+  </data>
+  <data name="PluginGameVersion_CardMalformed" xml:space="preserve">
+    <value>Неверное требование к версии</value>
+  </data>
+  <data name="TrayCheckin" xml:space="preserve">
+    <value>Check-in</value>
+  </data>
+  <data name="TrayMcp" xml:space="preserve">
+    <value>MCP Management</value>
+  </data>
+  <data name="Mcp_CategoryPlayer" xml:space="preserve">
+    <value>Данные игрока</value>
+  </data>
+  <data name="McpTool_GetGachaRecords" xml:space="preserve">
+    <value>Запрос истории желаний</value>
+  </data>
+  <data name="McpTool_GetGachaRecordsCaption" xml:space="preserve">
+    <value>Запрашивает сохранённую локально историю желаний по баннеру, редкости, названию предмета и периоду. Возвращает страницу записей и сводку.</value>
+  </data>
+  <data name="McpTool_GetGachaOverview" xml:space="preserve">
+    <value>Обзор анализа желаний</value>
+  </data>
+  <data name="McpTool_GetGachaOverviewCaption" xml:space="preserve">
+    <value>Возвращает обзор истории желаний: общее число круток, распределение редкостей, затраты примогемов, статистику гаранта, статистику по баннерам и последние пятизвёздочные крутки.</value>
+  </data>
+  <data name="McpTool_SearchGachaPools" xml:space="preserve">
+    <value>Поиск периодов баннеров</value>
+  </data>
+  <data name="McpTool_SearchGachaPoolsCaption" xml:space="preserve">
+    <value>Ищет прошлые периоды баннеров по версии, названию баннера или выделенному предмету, вместе с крутками и результатами пяти звёзд за период.</value>
+  </data>
+  <data name="McpTool_GetGachaPoolRecords" xml:space="preserve">
+    <value>История желаний за период</value>
+  </data>
+  <data name="McpTool_GetGachaPoolRecordsCaption" xml:space="preserve">
+    <value>Возвращает каждую крутку периода баннера, включая счётчики гаранта и итоги полученных предметов.</value>
+  </data>
+  <data name="McpTool_GetAchievementOverview" xml:space="preserve">
+    <value>Обзор достижений</value>
+  </data>
+  <data name="McpTool_GetAchievementOverviewCaption" xml:space="preserve">
+    <value>Возвращает общее число и число выполненных достижений, общий процент выполнения и награды в примогемах.</value>
+  </data>
+  <data name="McpTool_GetAchievementCategories" xml:space="preserve">
+    <value>Прогресс по категориям достижений</value>
+  </data>
+  <data name="McpTool_GetAchievementCategoriesCaption" xml:space="preserve">
+    <value>Возвращает прогресс каждой категории достижений. Название категории можно отфильтровать.</value>
+  </data>
+  <data name="McpTool_SearchAchievements" xml:space="preserve">
+    <value>Поиск достижений</value>
+  </data>
+  <data name="McpTool_SearchAchievementsCaption" xml:space="preserve">
+    <value>Ищет достижения по id, ключевому слову названия, категории, версии или состоянию выполнения и возвращает точный статус и прогресс.</value>
+  </data>
+  <data name="TranslatePluginContentTitle" xml:space="preserve">
+    <value>Переводить текст плагинов</value>
+  </data>
+  <data name="TranslatePluginContentCaption" xml:space="preserve">
+    <value>Переводить описания плагинов и названия параметров конфигурации на язык приложения с помощью онлайн-сервиса перевода (требуется подключение к Интернету).</value>
+  </data>
+  <data name="PluginConfigGuard_Title" xml:space="preserve">
+    <value>Проверка конфигурации плагина</value>
+  </data>
+  <data name="PluginConfigGuard_Caption" xml:space="preserve">
+    <value>При изменении конфигурации основного плагина лишние или отсутствующие параметры автоматически исправляются по официальному config.ini</value>
+  </data>
+  <data name="PluginConfigGuard_CaptionBypassed" xml:space="preserve">
+    <value>Проверка приостановлена, возобновится через {0}</value>
+  </data>
+  <data name="PluginConfigGuard_CaptionExempt" xml:space="preserve">
+    <value>В dev- и preview-сборках проверка конфигурации отключена</value>
+  </data>
+  <data name="PluginConfigGuard_NeedDevAuth" xml:space="preserve">
+    <value>Только пользователи с подтверждённым статусом разработчика могут временно отключить проверку</value>
+  </data>
+  <data name="PluginConfigGuard_BypassStarted" xml:space="preserve">
+    <value>Проверка конфигурации приостановлена на 10 минут в этом сеансе, затем возобновится автоматически</value>
+  </data>
+  <data name="PluginConfigGuard_BypassEnded" xml:space="preserve">
+    <value>Время приостановки истекло; изменения конфигурации снова проверяются</value>
+  </data>
+  <data name="PluginConfigGuard_RepairedTitle" xml:space="preserve">
+    <value>Конфигурация плагина исправлена</value>
+  </data>
+  <data name="PluginConfigGuard_RepairedMessage" xml:space="preserve">
+    <value>Добавлено параметров: {0}, удалено: {1}</value>
+  </data>
+  <data name="Settings_Telemetry_Title" xml:space="preserve">
+    <value>Использовать телеметрию</value>
+  </data>
+  <data name="Settings_Telemetry_Caption" xml:space="preserve">
+    <value>Отправлять сведения об использовании для статистики и диагностики</value>
   </data>
 </root>

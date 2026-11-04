@@ -17,6 +17,7 @@ using FufuLauncher.Services;
 using FufuLauncher.Services.Background;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Media;
 
 namespace FufuLauncher.ViewModels;
 
@@ -54,6 +55,7 @@ public partial class SettingsViewModel : ObservableRecipient
     #region 服务、字段与命令
 
     private readonly IThemeSelectorService _themeSelectorService;
+    private readonly IAutoThemeColorService _autoThemeColorService;
     private readonly IBackgroundRenderer _backgroundRenderer;
     private readonly IDevBuildDetectionService _devBuildDetectionService;
     private readonly ILocalSettingsService _localSettingsService;
@@ -70,6 +72,8 @@ public partial class SettingsViewModel : ObservableRecipient
     public bool IsPreviewBuild => AppVersionHelper.IsPreviewBuild;
     [ObservableProperty] private ServerType _selectedServer;
     [ObservableProperty] private bool _isBackgroundEnabled = true;
+    [ObservableProperty] private bool _isRandomBackgroundEnabled;
+    [ObservableProperty] private RandomBackgroundType _randomBackgroundType = RandomBackgroundType.All;
     [ObservableProperty] private AppLanguage _selectedLanguage;
     [ObservableProperty] private bool _minimizeToTray;
     [ObservableProperty] private bool _isStartupEnabled;
@@ -84,6 +88,29 @@ public partial class SettingsViewModel : ObservableRecipient
 
     [ObservableProperty] private string _appThemeColor = "";
     [ObservableProperty] private Windows.UI.Color _appThemeColorObj = Windows.UI.Color.FromArgb(255, 0, 120, 215);
+    [ObservableProperty] private SolidColorBrush _autoThemeColorPreviewBrush = new(Microsoft.UI.Colors.Transparent);
+    [ObservableProperty] private string _autoThemeColorPreviewText = string.Empty;
+    [ObservableProperty] private Visibility _autoThemeColorPreviewVisibility = Visibility.Collapsed;
+    private Windows.UI.Color _launchButtonOverlayColorObj = Windows.UI.Color.FromArgb(255, 0, 120, 215);
+
+    [ObservableProperty] [NotifyPropertyChangedFor(nameof(IsManualThemeColorEnabled))]
+    private bool _isAutoThemeColorEnabled;
+
+    public bool IsManualThemeColorEnabled => !IsAutoThemeColorEnabled;
+
+    public Windows.UI.Color LaunchButtonOverlayColorObj
+    {
+        get => _launchButtonOverlayColorObj;
+        set
+        {
+            if (_launchButtonOverlayColorObj == value)
+                return;
+
+            _launchButtonOverlayColorObj = value;
+            OnPropertyChanged();
+            OnLaunchButtonOverlayColorObjChanged(value);
+        }
+    }
 
     [ObservableProperty] private double _panelBackgroundOpacity = 0.5;
     [ObservableProperty] private bool _isShortTermSupportEnabled;
@@ -115,6 +142,8 @@ public partial class SettingsViewModel : ObservableRecipient
     [ObservableProperty] private bool _isPageOverlaySemiTransparentEnabled;
     [ObservableProperty] private double _pageOverlayTargetOpacity = 0.7;
     [ObservableProperty] private bool _isHamburgerButtonEnabled;
+
+    [ObservableProperty] private bool _isPluginContentTranslationEnabled = true;
 
     [ObservableProperty] private bool _isHideGameNewsCardEnabled;
     [ObservableProperty] private bool _isHideCheckinCardEnabled;
@@ -171,9 +200,13 @@ public partial class SettingsViewModel : ObservableRecipient
 
     [ObservableProperty] private bool _ignoreConstraintRestrictions;
 
+    [ObservableProperty] private bool _ignorePluginGameVersionRestriction;
+
     [ObservableProperty] private bool _isCaptchaPopupDisabled;
 
     [ObservableProperty] private bool _isCaptchaNoticeEnabled = true;
+
+    [ObservableProperty] private bool _isTelemetryEnabled = true;
 
     public IAsyncRelayCommand SelectScreenshotFolderCommand
     {
@@ -293,6 +326,11 @@ public partial class SettingsViewModel : ObservableRecipient
         get;
     }
 
+    public IAsyncRelayCommand ResetAppThemeColorCommand
+    {
+        get;
+    }
+
     public IAsyncRelayCommand ResetCpuUsageWarningSettingsCommand
     {
         get;
@@ -313,6 +351,7 @@ public partial class SettingsViewModel : ObservableRecipient
 
     public SettingsViewModel(
         IThemeSelectorService themeSelectorService,
+        IAutoThemeColorService autoThemeColorService,
         IBackgroundRenderer backgroundRenderer,
         IDevBuildDetectionService devBuildDetectionService,
         ILocalSettingsService localSettingsService,
@@ -324,6 +363,7 @@ public partial class SettingsViewModel : ObservableRecipient
         LaunchConfigurationViewModel launchConfiguration)
     {
         _themeSelectorService = themeSelectorService;
+        _autoThemeColorService = autoThemeColorService;
         _backgroundRenderer = backgroundRenderer;
         _devBuildDetectionService = devBuildDetectionService;
         _localSettingsService = localSettingsService;
@@ -351,17 +391,16 @@ public partial class SettingsViewModel : ObservableRecipient
         ResetCpuUsageWarningSettingsCommand = new AsyncRelayCommand(ResetCpuUsageWarningSettingsAsync);
 
         ResetLaunchButtonOverlayColorCommand = new AsyncRelayCommand(ResetLaunchButtonOverlayColorAsync);
+        ResetAppThemeColorCommand = new AsyncRelayCommand(ResetAppThemeColorAsync);
+
+        WeakReferenceMessenger.Default.Register<TextStyleChangedMessage>(this, (r, m) =>
+        {
+            _dispatcherQueue.TryEnqueue(ApplyAutoThemeColorPreview);
+        });
 
         WeakReferenceMessenger.Default.Register<CloudCredentialUpdatedMessage>(this, (r, m) =>
         {
-            if (CheckinAccounts != null)
-            {
-                var account = CheckinAccounts.FirstOrDefault(a => a.Uid == m.Value);
-                if (account != null)
-                {
-                    account.HasCloudCredential = true;
-                }
-            }
+            _dispatcherQueue.TryEnqueue(() => ApplyCloudCredentialState(m));
         });
 
         SwitchThemeCommand = new RelayCommand<ElementTheme>(async (param) =>
@@ -380,7 +419,7 @@ public partial class SettingsViewModel : ObservableRecipient
                 int languageCode = Convert.ToInt32(param);
                 var language = (AppLanguage)languageCode;
 
-                Debug.WriteLine(
+                DebugLog.Info("SettingsViewModel",
                     $"[SettingsVM] SwitchLanguageCommand: param={param}, language={language}, current SelectedLanguage={SelectedLanguage}");
 
 
@@ -389,7 +428,7 @@ public partial class SettingsViewModel : ObservableRecipient
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"语言切换失败: {ex.Message}");
+                DebugLog.Info("SettingsViewModel", $"Language switch failed: {ex.Message}");
             }
         });
 

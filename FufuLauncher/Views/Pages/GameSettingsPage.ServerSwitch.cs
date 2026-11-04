@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) FufuLauncher Dev Team. All rights reserved.
 Licensed under the MIT License.
 */
@@ -26,6 +26,7 @@ public sealed partial class GameSettingsPage
         }
 
         string gameDir = _currentConfig.GamePath;
+        gameDir = gameDir.Trim().Trim('"');
         if (File.Exists(gameDir))
         {
             gameDir = Path.GetDirectoryName(gameDir) ?? gameDir;
@@ -35,18 +36,8 @@ public sealed partial class GameSettingsPage
 
         if (!File.Exists(configPath))
         {
-            string parentDir = Directory.GetParent(gameDir)?.FullName ?? "";
-            string parentConfig = Path.Combine(parentDir, "config.ini");
-            if (File.Exists(parentConfig))
-            {
-                gameDir = parentDir;
-                configPath = parentConfig;
-            }
-            else
-            {
-                await ShowError(string.Format("Err_ConfigIniNotFound_Format".GetLocalized(), configPath));
-                return;
-            }
+            await ShowError(string.Format("Err_ConfigIniNotFound_Format".GetLocalized(), configPath));
+            return;
         }
 
         bool isGlobalExe = File.Exists(Path.Combine(gameDir, "GenshinImpact.exe"));
@@ -130,14 +121,14 @@ public sealed partial class GameSettingsPage
         }
     }
 
-    private void OpenAdvancedServerSwitchWindow(string gameDir, string targetServer = "")
+    internal static void OpenAdvancedServerSwitchWindow(string gameDir, string targetServer = "")
     {
         var newWindow = new Window();
 
         newWindow.SystemBackdrop = new Microsoft.UI.Xaml.Media.MicaBackdrop();
         newWindow.ExtendsContentIntoTitleBar = true;
 
-        newWindow.Title = "Title_Convert".GetLocalized();
+        newWindow.Title = "SwitchServerTitle".GetLocalized();
 
         var hWnd = WindowNative.GetWindowHandle(newWindow);
         var winId = Win32Interop.GetWindowIdFromWindow(hWnd);

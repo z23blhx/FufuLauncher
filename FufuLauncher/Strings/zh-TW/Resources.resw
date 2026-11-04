@@ -1674,7 +1674,7 @@
     <value>資訊</value>
   </data>
   <data name="Home_CheckinCard" xml:space="preserve">
-    <value>原神簽到</value>
+    <value>簽到</value>
   </data>
   <data name="Home_RefreshCookie" xml:space="preserve">
     <value>重新整理 Token</value>
@@ -1686,7 +1686,7 @@
     <value>獎勵日曆</value>
   </data>
   <data name="Home_DailyNotesCard" xml:space="preserve">
-    <value>原神便箋</value>
+    <value>便箋</value>
   </data>
   <data name="Home_RefreshNotes" xml:space="preserve">
     <value>重新整理便箋</value>
@@ -1738,6 +1738,9 @@
   </data>
   <data name="Home_WidgetBBS" xml:space="preserve">
     <value>戰績資訊</value>
+  </data>
+  <data name="Home_CalculatorTooltip" xml:space="preserve">
+    <value>養成計算：計算角色與武器養成所需的材料</value>
   </data>
   <data name="Home_AddWidget" xml:space="preserve">
     <value>加入小工具</value>
@@ -2089,6 +2092,15 @@
   </data>
   <data name="LoginQR_RefreshQR" xml:space="preserve">
     <value>重新整理 QR Code</value>
+  </data>
+  <data name="LoginQR_AutoRefreshHint" xml:space="preserve">
+    <value>二維碼每 60 秒自動重新整理一次</value>
+  </data>
+  <data name="LoginQR_AutoRefreshed" xml:space="preserve">
+    <value>二維碼已自動重新整理，請重新掃描</value>
+  </data>
+  <data name="LoginQR_AutoRefreshPaused" xml:space="preserve">
+    <value>自動重新整理已暫停，請點擊「重新整理 QR Code」</value>
   </data>
   <data name="LoginQR_WebLoginWarning" xml:space="preserve">
     <value>注意：網頁通行證登入無法取得 Stoken，部分功能會無法使用</value>
@@ -5085,7 +5097,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>安裝</value>
   </data>
   <data name="PluginStoreInstalled" xml:space="preserve">
-    <value>已安裝</value>
+    <value>解除安裝</value>
   </data>
   <data name="PluginStoreUpdate" xml:space="preserve">
     <value>更新</value>
@@ -5754,6 +5766,12 @@ UIGF v4.x/3.0/2.x</value>
   <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
     <value>取得插件</value>
   </data>
+  <data name="PluginPage_ListViewTooltip" xml:space="preserve">
+    <value>清單檢視</value>
+  </data>
+  <data name="PluginPage_GridViewTooltip" xml:space="preserve">
+    <value>網格檢視</value>
+  </data>
   <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
     <value>下載/更新插件</value>
   </data>
@@ -6390,10 +6408,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>請選擇下方帳號以設定簽到選項</value>
   </data>
   <data name="Checkin_AccountListCaption" xml:space="preserve">
-    <value>勾選參與批次簽到的帳號，點擊帳號編輯選項；拖曳帳號可調整簽到順序</value>
-  </data>
-  <data name="Checkin_DragToReorder" xml:space="preserve">
-    <value>拖曳調整簽到順序</value>
+    <value>勾選參與批次簽到的帳號，點擊帳號編輯選項</value>
   </data>
   <data name="Label_ShortcutName" xml:space="preserve">
     <value>捷徑名稱</value>
@@ -8601,5 +8616,554 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Gacha_ItemType_Weapon" xml:space="preserve">
     <value>武器</value>
+  </data>
+  <data name="Account_MenuTitle" xml:space="preserve">
+    <value>帳戶</value>
+  </data>
+  <data name="Account_Flyout_CommunityUid" xml:space="preserve">
+    <value>米遊社 UID</value>
+  </data>
+  <data name="Account_Flyout_GameUid" xml:space="preserve">
+    <value>遊戲 UID</value>
+  </data>
+  <data name="Account_Flyout_Level" xml:space="preserve">
+    <value>等級</value>
+  </data>
+  <data name="Account_Flyout_SwitchAccount" xml:space="preserve">
+    <value>切換帳戶</value>
+  </data>
+  <data name="Account_Flyout_SwitchRole" xml:space="preserve">
+    <value>切換角色</value>
+  </data>
+  <data name="BgSourceRandomBackground" xml:space="preserve">
+    <value>隨機 BlueArchive 圖</value>
+  </data>
+  <data name="BgSourceRandomModeAll" xml:space="preserve">
+    <value>全域隨機（約 70% 大廳、30% 劇情 CG）</value>
+  </data>
+  <data name="BgSourceRandomModeHome" xml:space="preserve">
+    <value>記憶大廳</value>
+  </data>
+  <data name="BgSourceRandomModeCg" xml:space="preserve">
+    <value>劇情 CG</value>
+  </data>
+  <data name="NavImageSources" xml:space="preserve">
+    <value>圖像來源</value>
+  </data>
+  <data name="ImageSource_Title" xml:space="preserve">
+    <value>圖像來源</value>
+  </data>
+  <data name="ImageSource_Subtitle" xml:space="preserve">
+    <value>選擇圖像來源並預覽；此處顯示的圖片會同時套用為主背景。</value>
+  </data>
+  <data name="ImageSource_SourceOfficial" xml:space="preserve">
+    <value>官方背景</value>
+  </data>
+  <data name="ImageSource_SourceRandom" xml:space="preserve">
+    <value>隨機 BlueArchive</value>
+  </data>
+  <data name="ImageSource_SourceBing" xml:space="preserve">
+    <value>Bing 桌布</value>
+  </data>
+  <data name="ImageSource_SourceCustom" xml:space="preserve">
+    <value>自訂背景</value>
+  </data>
+  <data name="ImageSource_SourceSlideshow" xml:space="preserve">
+    <value>背景輪播</value>
+  </data>
+  <data name="ImageSource_Previous" xml:space="preserve">
+    <value>上一張</value>
+  </data>
+  <data name="ImageSource_Next" xml:space="preserve">
+    <value>下一張</value>
+  </data>
+  <data name="ImageSource_Refresh" xml:space="preserve">
+    <value>換一張</value>
+  </data>
+  <data name="ImageSource_RandomScope" xml:space="preserve">
+    <value>隨機範圍</value>
+  </data>
+  <data name="ImageSource_RandomHint" xml:space="preserve">
+    <value>左右按鈕會取得一張新的隨機 BlueArchive 圖片並套用為主背景。</value>
+  </data>
+  <data name="ImageSource_BingChangeOnStartup" xml:space="preserve">
+    <value>啟動時更換 Bing 桌布</value>
+  </data>
+  <data name="ImageSource_BingYear" xml:space="preserve">
+    <value>年份</value>
+  </data>
+  <data name="ImageSource_BingYearAll" xml:space="preserve">
+    <value>全部年份</value>
+  </data>
+  <data name="ImageSource_BingOfficial" xml:space="preserve">
+    <value>官方</value>
+  </data>
+  <data name="ImageSource_BingHint" xml:space="preserve">
+    <value>可選擇年份從 Bing 封存中切換；開啟「官方」後只使用最近的官方桌布。</value>
+  </data>
+  <data name="ImageSource_CustomEmpty" xml:space="preserve">
+    <value>尚未選擇自訂背景圖片。</value>
+  </data>
+  <data name="ImageSource_SlideshowEmpty" xml:space="preserve">
+    <value>尚未選擇輪播圖片資料夾。</value>
+  </data>
+  <data name="ImageSource_BingEmpty" xml:space="preserve">
+    <value>Bing 桌布載入失敗，請稍後再試。</value>
+  </data>
+  <data name="ImageSource_InvalidApiUrl" xml:space="preserve">
+    <value>官方背景 API 位址無效，請填寫完整的 HTTP/HTTPS 位址。</value>
+  </data>
+  <data name="ImageSource_ApplyApi" xml:space="preserve">
+    <value>套用</value>
+  </data>
+  <data name="BackgroundAntialiasTitle" xml:space="preserve">
+    <value>影像抗鋸齒</value>
+  </data>
+  <data name="BackgroundAntialiasCaption" xml:space="preserve">
+    <value>平滑主背景影像邊緣；預設關閉。</value>
+  </data>
+  <data name="BackgroundAntialiasStrengthTitle" xml:space="preserve">
+    <value>抗鋸齒強度</value>
+  </data>
+  <data name="BackgroundAntialiasStrengthCaption" xml:space="preserve">
+    <value>數值越高，邊緣越平滑。</value>
+  </data>
+  <data name="ImageSource_RandomPinLocal" xml:space="preserve">
+    <value>固定使用本機圖片</value>
+  </data>
+  <data name="ImageSource_RandomPinLocalHint" xml:space="preserve">
+    <value>將目前圖片儲存到本機，只顯示這張圖片；開啟後不再下載新圖片。</value>
+  </data>
+  <data name="ImageSource_RandomPinFailed" xml:space="preserve">
+    <value>目前沒有可儲存的隨機背景圖片。</value>
+  </data>
+  <data name="SectionMcp" xml:space="preserve">
+    <value>開放介面</value>
+  </data>
+  <data name="Mcp_RowTitle" xml:space="preserve">
+    <value>MCP 開放介面</value>
+  </data>
+  <data name="Mcp_RowCaption" xml:space="preserve">
+    <value>區域網路自動化介面，預設關閉。</value>
+  </data>
+  <data name="Mcp_OpenButton" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Mcp_WindowTitle" xml:space="preserve">
+    <value>MCP 開放介面</value>
+  </data>
+  <data name="Mcp_ServiceSection" xml:space="preserve">
+    <value>服務</value>
+  </data>
+  <data name="Mcp_EnableTitle" xml:space="preserve">
+    <value>啟用 MCP 服務</value>
+  </data>
+  <data name="Mcp_EnableCaption" xml:space="preserve">
+    <value>啟用後區域網路內的裝置可連線本啟動器。</value>
+  </data>
+  <data name="Mcp_SecurityTitle" xml:space="preserve">
+    <value>僅限可信任網路</value>
+  </data>
+  <data name="Mcp_SecurityMessage" xml:space="preserve">
+    <value>請在可信任網路中啟用，並設定存取控制。</value>
+  </data>
+  <data name="Mcp_ErrorTitle" xml:space="preserve">
+    <value>服務啟動失敗</value>
+  </data>
+  <data name="Mcp_ServiceStatusSection" xml:space="preserve">
+    <value>執行狀態</value>
+  </data>
+  <data name="Mcp_StatusTitle" xml:space="preserve">
+    <value>連線位址</value>
+  </data>
+  <data name="Mcp_StatusRunning" xml:space="preserve">
+    <value>服務執行中 · 連接埠 {0}</value>
+  </data>
+  <data name="Mcp_StatusEnabledNotRunning" xml:space="preserve">
+    <value>已啟用，但服務未能啟動</value>
+  </data>
+  <data name="Mcp_StatusStopped" xml:space="preserve">
+    <value>服務已停止</value>
+  </data>
+  <data name="Mcp_EndpointPending" xml:space="preserve">
+    <value>啟用後透過 http://&lt;區域網路 IP&gt;:{0}/mcp 存取</value>
+  </data>
+  <data name="Mcp_PortTitle" xml:space="preserve">
+    <value>監聽連接埠</value>
+  </data>
+  <data name="Mcp_PortCaption" xml:space="preserve">
+    <value>範圍 1024 至 65535，修改後服務會重新啟動。</value>
+  </data>
+  <data name="Mcp_TokenTitle" xml:space="preserve">
+    <value>存取權杖</value>
+  </data>
+  <data name="Mcp_TokenCaption" xml:space="preserve">
+    <value>連線端需在 Authorization: Bearer 中攜帶此權杖。</value>
+  </data>
+  <data name="Mcp_Copy" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="Mcp_Regenerate" xml:space="preserve">
+    <value>重新產生</value>
+  </data>
+  <data name="Mcp_ToolsSection" xml:space="preserve">
+    <value>可用工具</value>
+  </data>
+  <data name="Mcp_ToolsCaption" xml:space="preserve">
+    <value>關閉的工具不會被呼叫。</value>
+  </data>
+  <data name="Mcp_CategoryPlugins" xml:space="preserve">
+    <value>外掛</value>
+  </data>
+  <data name="Mcp_CategoryGame" xml:space="preserve">
+    <value>遊戲</value>
+  </data>
+  <data name="Mcp_CategoryInterface" xml:space="preserve">
+    <value>介面</value>
+  </data>
+  <data name="Mcp_CategorySystem" xml:space="preserve">
+    <value>系統</value>
+  </data>
+  <data name="McpTool_ListPlugins" xml:space="preserve">
+    <value>列出已安裝外掛</value>
+  </data>
+  <data name="McpTool_ListPluginsCaption" xml:space="preserve">
+    <value>讀取官方與第三方外掛清單、啟用狀態與設定路徑。</value>
+  </data>
+  <data name="McpTool_SetPluginEnabled" xml:space="preserve">
+    <value>啟用或停用外掛</value>
+  </data>
+  <data name="McpTool_SetPluginEnabledCaption" xml:space="preserve">
+    <value>依資料夾、名稱或檔名切換官方與第三方外掛的啟用狀態。</value>
+  </data>
+  <data name="McpTool_GetPluginConfig" xml:space="preserve">
+    <value>讀取外掛設定</value>
+  </data>
+  <data name="McpTool_GetPluginConfigCaption" xml:space="preserve">
+    <value>以結構化選項形式回傳外掛的可設定項與目前值。</value>
+  </data>
+  <data name="McpTool_SetPluginConfig" xml:space="preserve">
+    <value>修改外掛設定</value>
+  </data>
+  <data name="McpTool_SetPluginConfigCaption" xml:space="preserve">
+    <value>只修改設定檔中既有的選項值，不支援直接編輯檔案。</value>
+  </data>
+  <data name="McpTool_SearchPluginStore" xml:space="preserve">
+    <value>搜尋外掛商城</value>
+  </data>
+  <data name="McpTool_SearchPluginStoreCaption" xml:space="preserve">
+    <value>依關鍵字或分類查詢外掛商城中的外掛。</value>
+  </data>
+  <data name="McpTool_InstallPlugin" xml:space="preserve">
+    <value>安裝外掛</value>
+  </data>
+  <data name="McpTool_InstallPluginCaption" xml:space="preserve">
+    <value>從外掛商城、本機檔案或下載網址安裝外掛，可查詢進度並取消。</value>
+  </data>
+  <data name="McpTool_GetGameStatus" xml:space="preserve">
+    <value>查詢遊戲狀態</value>
+  </data>
+  <data name="McpTool_GetGameStatusCaption" xml:space="preserve">
+    <value>回傳遊戲路徑、執行狀態、目前伺服器與版本。</value>
+  </data>
+  <data name="McpTool_StartGame" xml:space="preserve">
+    <value>啟動遊戲</value>
+  </data>
+  <data name="McpTool_StartGameCaption" xml:space="preserve">
+    <value>使用目前啟動設定啟動遊戲。</value>
+  </data>
+  <data name="McpTool_StopGame" xml:space="preserve">
+    <value>結束遊戲</value>
+  </data>
+  <data name="McpTool_StopGameCaption" xml:space="preserve">
+    <value>結束執行中的遊戲處理程序。</value>
+  </data>
+  <data name="McpTool_ListServers" xml:space="preserve">
+    <value>列出伺服器</value>
+  </data>
+  <data name="McpTool_ListServersCaption" xml:space="preserve">
+    <value>列出可用伺服器方案與目前方案。</value>
+  </data>
+  <data name="McpTool_SwitchServer" xml:space="preserve">
+    <value>切換伺服器</value>
+  </data>
+  <data name="McpTool_SwitchServerCaption" xml:space="preserve">
+    <value>依選定的伺服器方案重寫遊戲設定中的頻道資訊。</value>
+  </data>
+  <data name="McpTool_OpenPage" xml:space="preserve">
+    <value>開啟頁面</value>
+  </data>
+  <data name="McpTool_OpenPageCaption" xml:space="preserve">
+    <value>將主視窗切換至指定頁面。</value>
+  </data>
+  <data name="McpTool_OpenToolWindow" xml:space="preserve">
+    <value>開啟工具視窗</value>
+  </data>
+  <data name="McpTool_OpenToolWindowCaption" xml:space="preserve">
+    <value>開啟工具箱中的抽卡分析、資料中心、計算機等工具。</value>
+  </data>
+  <data name="McpTool_SetWindowState" xml:space="preserve">
+    <value>視窗狀態</value>
+  </data>
+  <data name="McpTool_SetWindowStateCaption" xml:space="preserve">
+    <value>最大化、最小化或還原啟動器主視窗。</value>
+  </data>
+  <data name="McpTool_ReadCrashLog" xml:space="preserve">
+    <value>讀取當機日誌</value>
+  </data>
+  <data name="McpTool_ReadCrashLogCaption" xml:space="preserve">
+    <value>檢視 CrashLog.txt 的末尾內容。</value>
+  </data>
+  <data name="McpTool_CheckUpdate" xml:space="preserve">
+    <value>檢查更新</value>
+  </data>
+  <data name="McpTool_CheckUpdateCaption" xml:space="preserve">
+    <value>僅查詢更新伺服器，不會啟動更新程式。</value>
+  </data>
+  <data name="Mcp_AccessSection" xml:space="preserve">
+    <value>存取控制</value>
+  </data>
+  <data name="Mcp_AuthTitle" xml:space="preserve">
+    <value>啟用驗證</value>
+  </data>
+  <data name="Mcp_AuthCaption" xml:space="preserve">
+    <value>關閉後不再驗證權杖。</value>
+  </data>
+  <data name="Mcp_AuthOffWarning" xml:space="preserve">
+    <value>已關閉驗證：能存取此位址的裝置都可以操作本啟動器。</value>
+  </data>
+  <data name="Mcp_TokenModeTitle" xml:space="preserve">
+    <value>權杖方式</value>
+  </data>
+  <data name="Mcp_TokenModeAuto" xml:space="preserve">
+    <value>自動產生</value>
+  </data>
+  <data name="Mcp_TokenModeCustom" xml:space="preserve">
+    <value>自訂</value>
+  </data>
+  <data name="Mcp_CustomTokenTitle" xml:space="preserve">
+    <value>自訂權杖</value>
+  </data>
+  <data name="Mcp_CustomTokenCaption" xml:space="preserve">
+    <value>16–128 位，僅限字母、數字與 - _ .</value>
+  </data>
+  <data name="Mcp_Save" xml:space="preserve">
+    <value>儲存</value>
+  </data>
+  <data name="Mcp_TokenInvalid" xml:space="preserve">
+    <value>權杖無效：需 16–128 位字母、數字或 - _ .</value>
+  </data>
+  <data name="Mcp_IpFilterTitle" xml:space="preserve">
+    <value>啟用 IP 過濾</value>
+  </data>
+  <data name="Mcp_IpFilterCaption" xml:space="preserve">
+    <value>本機位址始終允許存取。</value>
+  </data>
+  <data name="Mcp_IpModeTitle" xml:space="preserve">
+    <value>名單模式</value>
+  </data>
+  <data name="Mcp_IpModeAllow" xml:space="preserve">
+    <value>允許名單</value>
+  </data>
+  <data name="Mcp_IpModeDeny" xml:space="preserve">
+    <value>拒絕名單</value>
+  </data>
+  <data name="Mcp_IpRulesTitle" xml:space="preserve">
+    <value>IP 名單</value>
+  </data>
+  <data name="Mcp_IpRulesCaption" xml:space="preserve">
+    <value>每行一個 IP 或網段，例如 192.168.1.10、192.168.1.0/24。</value>
+  </data>
+  <data name="Mcp_IpRulesInvalid" xml:space="preserve">
+    <value>以下項目無效：{0}</value>
+  </data>
+  <data name="Mcp_IpRulesEmpty" xml:space="preserve">
+    <value>允許名單為空時，僅允許本機連線。</value>
+  </data>
+  <data name="Mcp_AuditSection" xml:space="preserve">
+    <value>稽核日誌</value>
+  </data>
+  <data name="Mcp_AuditToggleTitle" xml:space="preserve">
+    <value>記錄稽核日誌</value>
+  </data>
+  <data name="Mcp_AuditCaption" xml:space="preserve">
+    <value>僅記錄本次執行。</value>
+  </data>
+  <data name="Mcp_AuditClear" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="Mcp_AuditEmpty" xml:space="preserve">
+    <value>尚無記錄</value>
+  </data>
+  <data name="Mcp_AuditConnections" xml:space="preserve">
+    <value>連線</value>
+  </data>
+  <data name="Mcp_AuditCalls" xml:space="preserve">
+    <value>工具呼叫</value>
+  </data>
+  <data name="Mcp_AuditFailures" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="Mcp_AuditResultSuccess" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="Mcp_AuditResultFailure" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="Mcp_AuditEventConnect" xml:space="preserve">
+    <value>已連線</value>
+  </data>
+  <data name="Mcp_AuditEventAuthFailed" xml:space="preserve">
+    <value>驗證失敗</value>
+  </data>
+  <data name="Mcp_AuditEventIpBlocked" xml:space="preserve">
+    <value>IP 被拒絕</value>
+  </data>
+  <data name="Mcp_PortInvalid" xml:space="preserve">
+    <value>連接埠必須介於 {0} 與 {1} 之間。</value>
+  </data>
+  <data name="Mcp_AuditWindowTitle" xml:space="preserve">
+    <value>稽核日誌</value>
+  </data>
+  <data name="Mcp_AuditOpenButton" xml:space="preserve">
+    <value>檢視</value>
+  </data>
+  <data name="Mcp_AuditSummaryFormat" xml:space="preserve">
+    <value>連線 {0} · 呼叫 {1} · 失敗 {2}</value>
+  </data>
+  <data name="Mcp_AuditArchivedCount" xml:space="preserve">
+    <value>已封存 {0} 筆</value>
+  </data>
+  <data name="Mcp_AuditOpenFolder" xml:space="preserve">
+    <value>開啟封存資料夾</value>
+  </data>
+  <data name="Mcp_AuditArchiveHint" xml:space="preserve">
+    <value>超過 {0} 筆時自動封存為文字檔。</value>
+  </data>
+  <data name="McpTool_GetInstallStatus" xml:space="preserve">
+    <value>查詢安裝進度</value>
+  </data>
+  <data name="McpTool_GetInstallStatusCaption" xml:space="preserve">
+    <value>檢視由安裝工具啟動的工作進度與目前狀態。</value>
+  </data>
+  <data name="McpTool_CancelInstall" xml:space="preserve">
+    <value>取消安裝</value>
+  </data>
+  <data name="McpTool_CancelInstallCaption" xml:space="preserve">
+    <value>取消執行中或等待驗證的安裝工作，並關閉驗證視窗。</value>
+  </data>
+  <data name="PluginGameVersion_Blocked_Format" xml:space="preserve">
+    <value>目前遊戲版本 {0} 不在外掛支援範圍內，外掛宣告為：{1}</value>
+  </data>
+  <data name="PluginGameVersion_Malformed_Format" xml:space="preserve">
+    <value>外掛 config.ini 中的遊戲版本宣告無法解析：{0}（無法辨識「{1}」）</value>
+  </data>
+  <data name="PluginGameVersion_BlockedTitle" xml:space="preserve">
+    <value>外掛與目前遊戲版本不相容</value>
+  </data>
+  <data name="Settings_IgnoreGameVersion_Title" xml:space="preserve">
+    <value>忽略外掛版本限制</value>
+  </data>
+  <data name="Settings_IgnoreGameVersion_Caption" xml:space="preserve">
+    <value>開啟後不再依外掛宣告的遊戲版本自動停用外掛，也不再阻止啟用。不相容的外掛可能導致遊戲崩潰，請謹慎操作。</value>
+  </data>
+  <data name="PluginGameVersion_Supported_Format" xml:space="preserve">
+    <value>支援 {0}</value>
+  </data>
+  <data name="PluginGameVersion_CardUnsupported_Format" xml:space="preserve">
+    <value>目前版本 {0} 不支援</value>
+  </data>
+  <data name="PluginGameVersion_CardMalformed" xml:space="preserve">
+    <value>版本宣告無效</value>
+  </data>
+  <data name="TrayCheckin" xml:space="preserve">
+    <value>簽到</value>
+  </data>
+  <data name="TrayMcp" xml:space="preserve">
+    <value>MCP 管理</value>
+  </data>
+  <data name="Mcp_CategoryPlayer" xml:space="preserve">
+    <value>玩家資料</value>
+  </data>
+  <data name="McpTool_GetGachaRecords" xml:space="preserve">
+    <value>查詢抽卡紀錄</value>
+  </data>
+  <data name="McpTool_GetGachaRecordsCaption" xml:space="preserve">
+    <value>依卡池、稀有度、物品名稱與時間範圍查詢本機抽卡紀錄，回傳分頁紀錄與統計摘要。</value>
+  </data>
+  <data name="McpTool_GetGachaOverview" xml:space="preserve">
+    <value>抽卡分析總覽</value>
+  </data>
+  <data name="McpTool_GetGachaOverviewCaption" xml:space="preserve">
+    <value>回傳抽卡總覽分析：總抽數、稀有度佔比、原石消耗、保底統計、各卡池統計與最近五星紀錄。</value>
+  </data>
+  <data name="McpTool_SearchGachaPools" xml:space="preserve">
+    <value>搜尋卡池期數</value>
+  </data>
+  <data name="McpTool_SearchGachaPoolsCaption" xml:space="preserve">
+    <value>依版本、卡池名稱或 UP 物品搜尋歷史卡池期數，並回傳該期的抽數與五星結果。</value>
+  </data>
+  <data name="McpTool_GetGachaPoolRecords" xml:space="preserve">
+    <value>查詢某期抽卡紀錄</value>
+  </data>
+  <data name="McpTool_GetGachaPoolRecordsCaption" xml:space="preserve">
+    <value>回傳指定卡池期數內的每一筆抽卡紀錄，含保底次數與獲得物品統計。</value>
+  </data>
+  <data name="McpTool_GetAchievementOverview" xml:space="preserve">
+    <value>成就總覽</value>
+  </data>
+  <data name="McpTool_GetAchievementOverviewCaption" xml:space="preserve">
+    <value>回傳成就總數、完成數量、完成進度與原石收益等總覽資訊。</value>
+  </data>
+  <data name="McpTool_GetAchievementCategories" xml:space="preserve">
+    <value>成就分區進度</value>
+  </data>
+  <data name="McpTool_GetAchievementCategoriesCaption" xml:space="preserve">
+    <value>回傳各成就分區的完成進度，可依分區名稱篩選。</value>
+  </data>
+  <data name="McpTool_SearchAchievements" xml:space="preserve">
+    <value>搜尋成就</value>
+  </data>
+  <data name="McpTool_SearchAchievementsCaption" xml:space="preserve">
+    <value>依成就 ID、名稱關鍵字、分區、版本或完成狀態搜尋成就，回傳具體完成狀態與進度。</value>
+  </data>
+  <data name="TranslatePluginContentTitle" xml:space="preserve">
+    <value>翻譯外掛內容</value>
+  </data>
+  <data name="TranslatePluginContentCaption" xml:space="preserve">
+    <value>使用線上翻譯服務將外掛簡介與設定項目名稱翻譯為目前介面語言（需要連網）。</value>
+  </data>
+  <data name="PluginConfigGuard_Title" xml:space="preserve">
+    <value>外掛配置校驗</value>
+  </data>
+  <data name="PluginConfigGuard_Caption" xml:space="preserve">
+    <value>修改主要外掛配置時，依官方 config.ini 自動校正多餘或缺少的配置項目</value>
+  </data>
+  <data name="PluginConfigGuard_CaptionBypassed" xml:space="preserve">
+    <value>已臨時關閉校驗，{0} 後自動恢復</value>
+  </data>
+  <data name="PluginConfigGuard_CaptionExempt" xml:space="preserve">
+    <value>開發版與預覽版不啟用配置校驗</value>
+  </data>
+  <data name="PluginConfigGuard_NeedDevAuth" xml:space="preserve">
+    <value>只有已通過開發者認證的使用者才能臨時關閉配置校驗</value>
+  </data>
+  <data name="PluginConfigGuard_BypassStarted" xml:space="preserve">
+    <value>本次執行內 10 分鐘不再校驗配置，到期後自動恢復</value>
+  </data>
+  <data name="PluginConfigGuard_BypassEnded" xml:space="preserve">
+    <value>臨時關閉已到期，修改配置時會重新校驗</value>
+  </data>
+  <data name="PluginConfigGuard_RepairedTitle" xml:space="preserve">
+    <value>外掛配置已自動校正</value>
+  </data>
+  <data name="PluginConfigGuard_RepairedMessage" xml:space="preserve">
+    <value>新增 {0} 個配置項目，移除 {1} 個配置項目</value>
+  </data>
+  <data name="Settings_Telemetry_Title" xml:space="preserve">
+    <value>使用遙測</value>
+  </data>
+  <data name="Settings_Telemetry_Caption" xml:space="preserve">
+    <value>傳送使用情況，用於統計與問題排查</value>
   </data>
 </root>

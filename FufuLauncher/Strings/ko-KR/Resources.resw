@@ -1686,7 +1686,7 @@ Microsoft 웹사이트로 이동하여 다운로드 및 설치하시겠습니까
     <value>보상 달력</value>
   </data>
   <data name="Home_DailyNotesCard" xml:space="preserve">
-    <value>원신 노트</value>
+    <value>노트</value>
   </data>
   <data name="Home_RefreshNotes" xml:space="preserve">
     <value>노트 새로고침</value>
@@ -1738,6 +1738,9 @@ Microsoft 웹사이트로 이동하여 다운로드 및 설치하시겠습니까
   </data>
   <data name="Home_WidgetBBS" xml:space="preserve">
     <value>전투 기록</value>
+  </data>
+  <data name="Home_CalculatorTooltip" xml:space="preserve">
+    <value>계산기: 캐릭터와 무기 육성에 필요한 재료를 계산</value>
   </data>
   <data name="Home_AddWidget" xml:space="preserve">
     <value>위젯 추가</value>
@@ -2089,6 +2092,15 @@ Microsoft 웹사이트로 이동하여 다운로드 및 설치하시겠습니까
   </data>
   <data name="LoginQR_RefreshQR" xml:space="preserve">
     <value>QR 코드 새로고침</value>
+  </data>
+  <data name="LoginQR_AutoRefreshHint" xml:space="preserve">
+    <value>QR 코드는 60초마다 자동으로 새로 고쳐집니다</value>
+  </data>
+  <data name="LoginQR_AutoRefreshed" xml:space="preserve">
+    <value>QR 코드가 자동으로 새로 고쳐졌습니다. 다시 스캔하세요.</value>
+  </data>
+  <data name="LoginQR_AutoRefreshPaused" xml:space="preserve">
+    <value>자동 새로 고침이 일시 중지되었습니다. "QR 코드 새로고침"을 클릭하세요.</value>
   </data>
   <data name="LoginQR_WebLoginWarning" xml:space="preserve">
     <value>참고: 웹 패스포트 로그인은 Stoken을 얻을 수 없어 일부 기능을 사용할 수 없습니다.</value>
@@ -5085,7 +5097,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>설치</value>
   </data>
   <data name="PluginStoreInstalled" xml:space="preserve">
-    <value>설치됨</value>
+    <value>제거</value>
   </data>
   <data name="PluginStoreUpdate" xml:space="preserve">
     <value>업데이트</value>
@@ -5754,6 +5766,12 @@ UIGF v4.x/3.0/2.x</value>
   <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
     <value>Get Plugins</value>
   </data>
+  <data name="PluginPage_ListViewTooltip" xml:space="preserve">
+    <value>목록 보기</value>
+  </data>
+  <data name="PluginPage_GridViewTooltip" xml:space="preserve">
+    <value>그리드 보기</value>
+  </data>
   <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
     <value>Download / Update Plugin</value>
   </data>
@@ -6390,10 +6408,7 @@ Click the button below to open your browser and download manually.</value>
     <value>아래에서 출석 체크 옵션을 설정할 계정을 선택하세요</value>
   </data>
   <data name="Checkin_AccountListCaption" xml:space="preserve">
-    <value>일괄 출석 체크에 포함할 계정을 선택하고, 계정을 클릭하여 옵션을 편집하세요. 드래그하여 순서를 변경할 수 있습니다</value>
-  </data>
-  <data name="Checkin_DragToReorder" xml:space="preserve">
-    <value>드래그하여 출석 순서 변경</value>
+    <value>일괄 출석 체크에 포함할 계정을 선택하고, 계정을 클릭하여 옵션을 편집하세요</value>
   </data>
   <data name="Label_ShortcutName" xml:space="preserve">
     <value>바로가기 이름</value>
@@ -8601,5 +8616,554 @@ Bilibili 서버 지원, 미호요 커뮤니티 로그인 불필요</value>
   </data>
   <data name="Gacha_ItemType_Weapon" xml:space="preserve">
     <value>무기</value>
+  </data>
+  <data name="Account_MenuTitle" xml:space="preserve">
+    <value>계정</value>
+  </data>
+  <data name="Account_Flyout_CommunityUid" xml:space="preserve">
+    <value>커뮤니티 UID</value>
+  </data>
+  <data name="Account_Flyout_GameUid" xml:space="preserve">
+    <value>게임 UID</value>
+  </data>
+  <data name="Account_Flyout_Level" xml:space="preserve">
+    <value>레벨</value>
+  </data>
+  <data name="Account_Flyout_SwitchAccount" xml:space="preserve">
+    <value>계정 전환</value>
+  </data>
+  <data name="Account_Flyout_SwitchRole" xml:space="preserve">
+    <value>캐릭터 전환</value>
+  </data>
+  <data name="BgSourceRandomBackground" xml:space="preserve">
+    <value>랜덤 BlueArchive 이미지</value>
+  </data>
+  <data name="BgSourceRandomModeAll" xml:space="preserve">
+    <value>전역 랜덤(약 70% 로비, 30% 스토리 CG)</value>
+  </data>
+  <data name="BgSourceRandomModeHome" xml:space="preserve">
+    <value>추억 로비</value>
+  </data>
+  <data name="BgSourceRandomModeCg" xml:space="preserve">
+    <value>스토리 CG</value>
+  </data>
+  <data name="NavImageSources" xml:space="preserve">
+    <value>Image Sources</value>
+  </data>
+  <data name="ImageSource_Title" xml:space="preserve">
+    <value>Image Sources</value>
+  </data>
+  <data name="ImageSource_Subtitle" xml:space="preserve">
+    <value>Choose an image source and preview it. The image shown here is also applied as the main background.</value>
+  </data>
+  <data name="ImageSource_SourceOfficial" xml:space="preserve">
+    <value>Official</value>
+  </data>
+  <data name="ImageSource_SourceRandom" xml:space="preserve">
+    <value>Random BlueArchive</value>
+  </data>
+  <data name="ImageSource_SourceBing" xml:space="preserve">
+    <value>Bing Wallpaper</value>
+  </data>
+  <data name="ImageSource_SourceCustom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="ImageSource_SourceSlideshow" xml:space="preserve">
+    <value>Slideshow</value>
+  </data>
+  <data name="ImageSource_Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="ImageSource_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="ImageSource_Refresh" xml:space="preserve">
+    <value>Next image</value>
+  </data>
+  <data name="ImageSource_RandomScope" xml:space="preserve">
+    <value>Random scope</value>
+  </data>
+  <data name="ImageSource_RandomHint" xml:space="preserve">
+    <value>The arrow buttons load a new random BlueArchive image and apply it to the main background.</value>
+  </data>
+  <data name="ImageSource_BingChangeOnStartup" xml:space="preserve">
+    <value>시작할 때 Bing 배경 화면 변경</value>
+  </data>
+  <data name="ImageSource_BingYear" xml:space="preserve">
+    <value>연도</value>
+  </data>
+  <data name="ImageSource_BingYearAll" xml:space="preserve">
+    <value>모든 연도</value>
+  </data>
+  <data name="ImageSource_BingOfficial" xml:space="preserve">
+    <value>공식</value>
+  </data>
+  <data name="ImageSource_BingHint" xml:space="preserve">
+    <value>Bing 아카이브에서 연도를 선택하세요. 공식을 켜면 최신 공식 배경만 사용합니다.</value>
+  </data>
+  <data name="ImageSource_CustomEmpty" xml:space="preserve">
+    <value>No custom background image selected.</value>
+  </data>
+  <data name="ImageSource_SlideshowEmpty" xml:space="preserve">
+    <value>No slideshow folder selected.</value>
+  </data>
+  <data name="ImageSource_BingEmpty" xml:space="preserve">
+    <value>Failed to load Bing wallpaper. Try again later.</value>
+  </data>
+  <data name="ImageSource_InvalidApiUrl" xml:space="preserve">
+    <value>The official background API URL is invalid. Enter a complete HTTP/HTTPS address.</value>
+  </data>
+  <data name="ImageSource_ApplyApi" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="BackgroundAntialiasTitle" xml:space="preserve">
+    <value>이미지 안티 앨리어싱</value>
+  </data>
+  <data name="BackgroundAntialiasCaption" xml:space="preserve">
+    <value>기본 배경 이미지의 가장자리를 부드럽게 합니다. 기본값은 꺼짐입니다.</value>
+  </data>
+  <data name="BackgroundAntialiasStrengthTitle" xml:space="preserve">
+    <value>안티 앨리어싱 강도</value>
+  </data>
+  <data name="BackgroundAntialiasStrengthCaption" xml:space="preserve">
+    <value>값이 높을수록 가장자리가 더 부드러워집니다.</value>
+  </data>
+  <data name="ImageSource_RandomPinLocal" xml:space="preserve">
+    <value>현재 이미지를 로컬에 고정</value>
+  </data>
+  <data name="ImageSource_RandomPinLocalHint" xml:space="preserve">
+    <value>현재 이미지를 로컬에 저장하고 해당 이미지만 표시합니다. 새 이미지는 다운로드되지 않습니다.</value>
+  </data>
+  <data name="ImageSource_RandomPinFailed" xml:space="preserve">
+    <value>저장할 현재 임의 배경 이미지가 없습니다.</value>
+  </data>
+  <data name="SectionMcp" xml:space="preserve">
+    <value>오픈 인터페이스</value>
+  </data>
+  <data name="Mcp_RowTitle" xml:space="preserve">
+    <value>MCP 인터페이스</value>
+  </data>
+  <data name="Mcp_RowCaption" xml:space="preserve">
+    <value>LAN 자동화 인터페이스, 기본값은 꺼짐.</value>
+  </data>
+  <data name="Mcp_OpenButton" xml:space="preserve">
+    <value>구성</value>
+  </data>
+  <data name="Mcp_WindowTitle" xml:space="preserve">
+    <value>MCP 인터페이스</value>
+  </data>
+  <data name="Mcp_ServiceSection" xml:space="preserve">
+    <value>서비스</value>
+  </data>
+  <data name="Mcp_EnableTitle" xml:space="preserve">
+    <value>MCP 서비스 사용</value>
+  </data>
+  <data name="Mcp_EnableCaption" xml:space="preserve">
+    <value>사용하면 LAN의 기기가 런처에 연결할 수 있습니다.</value>
+  </data>
+  <data name="Mcp_SecurityTitle" xml:space="preserve">
+    <value>신뢰할 수 있는 네트워크만</value>
+  </data>
+  <data name="Mcp_SecurityMessage" xml:space="preserve">
+    <value>신뢰할 수 있는 네트워크에서만 사용하고 접근 제어를 설정하세요.</value>
+  </data>
+  <data name="Mcp_ErrorTitle" xml:space="preserve">
+    <value>서비스를 시작하지 못했습니다</value>
+  </data>
+  <data name="Mcp_ServiceStatusSection" xml:space="preserve">
+    <value>상태</value>
+  </data>
+  <data name="Mcp_StatusTitle" xml:space="preserve">
+    <value>연결 주소</value>
+  </data>
+  <data name="Mcp_StatusRunning" xml:space="preserve">
+    <value>서비스 실행 중 · 포트 {0}</value>
+  </data>
+  <data name="Mcp_StatusEnabledNotRunning" xml:space="preserve">
+    <value>사용 중이지만 서비스가 실행되지 않음</value>
+  </data>
+  <data name="Mcp_StatusStopped" xml:space="preserve">
+    <value>서비스 중지됨</value>
+  </data>
+  <data name="Mcp_EndpointPending" xml:space="preserve">
+    <value>사용 시 http://&lt;LAN IP&gt;:{0}/mcp 에서 접속</value>
+  </data>
+  <data name="Mcp_PortTitle" xml:space="preserve">
+    <value>포트</value>
+  </data>
+  <data name="Mcp_PortCaption" xml:space="preserve">
+    <value>범위 1024~65535. 변경하면 서비스가 다시 시작됩니다.</value>
+  </data>
+  <data name="Mcp_TokenTitle" xml:space="preserve">
+    <value>액세스 토큰</value>
+  </data>
+  <data name="Mcp_TokenCaption" xml:space="preserve">
+    <value>연결하는 쪽은 Authorization: Bearer 에 이 토큰을 넣어야 합니다.</value>
+  </data>
+  <data name="Mcp_Copy" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="Mcp_Regenerate" xml:space="preserve">
+    <value>다시 생성</value>
+  </data>
+  <data name="Mcp_ToolsSection" xml:space="preserve">
+    <value>사용 가능한 도구</value>
+  </data>
+  <data name="Mcp_ToolsCaption" xml:space="preserve">
+    <value>꺼진 도구는 호출할 수 없습니다.</value>
+  </data>
+  <data name="Mcp_CategoryPlugins" xml:space="preserve">
+    <value>플러그인</value>
+  </data>
+  <data name="Mcp_CategoryGame" xml:space="preserve">
+    <value>게임</value>
+  </data>
+  <data name="Mcp_CategoryInterface" xml:space="preserve">
+    <value>인터페이스</value>
+  </data>
+  <data name="Mcp_CategorySystem" xml:space="preserve">
+    <value>시스템</value>
+  </data>
+  <data name="McpTool_ListPlugins" xml:space="preserve">
+    <value>설치된 플러그인 목록</value>
+  </data>
+  <data name="McpTool_ListPluginsCaption" xml:space="preserve">
+    <value>공식 및 서드파티 플러그인의 상태와 구성 경로를 표시합니다.</value>
+  </data>
+  <data name="McpTool_SetPluginEnabled" xml:space="preserve">
+    <value>플러그인 사용/사용 안 함</value>
+  </data>
+  <data name="McpTool_SetPluginEnabledCaption" xml:space="preserve">
+    <value>폴더, 이름 또는 파일 이름으로 공식/서드파티 플러그인을 전환합니다.</value>
+  </data>
+  <data name="McpTool_GetPluginConfig" xml:space="preserve">
+    <value>플러그인 구성 읽기</value>
+  </data>
+  <data name="McpTool_GetPluginConfigCaption" xml:space="preserve">
+    <value>설정 가능한 항목과 현재 값을 구조화하여 반환합니다.</value>
+  </data>
+  <data name="McpTool_SetPluginConfig" xml:space="preserve">
+    <value>플러그인 구성 변경</value>
+  </data>
+  <data name="McpTool_SetPluginConfigCaption" xml:space="preserve">
+    <value>기존 항목만 변경하며 파일을 직접 편집하지 않습니다.</value>
+  </data>
+  <data name="McpTool_SearchPluginStore" xml:space="preserve">
+    <value>플러그인 스토어 검색</value>
+  </data>
+  <data name="McpTool_SearchPluginStoreCaption" xml:space="preserve">
+    <value>키워드 또는 카테고리로 스토어 플러그인을 검색합니다.</value>
+  </data>
+  <data name="McpTool_InstallPlugin" xml:space="preserve">
+    <value>플러그인 설치</value>
+  </data>
+  <data name="McpTool_InstallPluginCaption" xml:space="preserve">
+    <value>스토어, 로컬 파일 또는 URL에서 설치합니다. 진행 상황 확인과 취소가 가능합니다.</value>
+  </data>
+  <data name="McpTool_GetGameStatus" xml:space="preserve">
+    <value>게임 상태</value>
+  </data>
+  <data name="McpTool_GetGameStatusCaption" xml:space="preserve">
+    <value>게임 경로, 실행 상태, 서버, 버전을 반환합니다.</value>
+  </data>
+  <data name="McpTool_StartGame" xml:space="preserve">
+    <value>게임 시작</value>
+  </data>
+  <data name="McpTool_StartGameCaption" xml:space="preserve">
+    <value>현재 실행 설정으로 게임을 시작합니다.</value>
+  </data>
+  <data name="McpTool_StopGame" xml:space="preserve">
+    <value>게임 종료</value>
+  </data>
+  <data name="McpTool_StopGameCaption" xml:space="preserve">
+    <value>실행 중인 게임 프로세스를 종료합니다.</value>
+  </data>
+  <data name="McpTool_ListServers" xml:space="preserve">
+    <value>서버 목록</value>
+  </data>
+  <data name="McpTool_ListServersCaption" xml:space="preserve">
+    <value>사용 가능한 서버 방식과 현재 방식을 표시합니다.</value>
+  </data>
+  <data name="McpTool_SwitchServer" xml:space="preserve">
+    <value>서버 전환</value>
+  </data>
+  <data name="McpTool_SwitchServerCaption" xml:space="preserve">
+    <value>선택한 방식으로 채널 설정을 다시 씁니다.</value>
+  </data>
+  <data name="McpTool_OpenPage" xml:space="preserve">
+    <value>페이지 열기</value>
+  </data>
+  <data name="McpTool_OpenPageCaption" xml:space="preserve">
+    <value>기본 창을 해당 페이지로 이동합니다.</value>
+  </data>
+  <data name="McpTool_OpenToolWindow" xml:space="preserve">
+    <value>도구 창 열기</value>
+  </data>
+  <data name="McpTool_OpenToolWindowCaption" xml:space="preserve">
+    <value>가챠 분석, 데이터 센터, 계산기 등의 도구를 엽니다.</value>
+  </data>
+  <data name="McpTool_SetWindowState" xml:space="preserve">
+    <value>창 상태</value>
+  </data>
+  <data name="McpTool_SetWindowStateCaption" xml:space="preserve">
+    <value>런처 창을 최대화, 최소화 또는 복원합니다.</value>
+  </data>
+  <data name="McpTool_ReadCrashLog" xml:space="preserve">
+    <value>충돌 로그 읽기</value>
+  </data>
+  <data name="McpTool_ReadCrashLogCaption" xml:space="preserve">
+    <value>CrashLog.txt의 마지막 부분을 표시합니다.</value>
+  </data>
+  <data name="McpTool_CheckUpdate" xml:space="preserve">
+    <value>업데이트 확인</value>
+  </data>
+  <data name="McpTool_CheckUpdateCaption" xml:space="preserve">
+    <value>업데이트 서버만 조회하며 업데이터를 실행하지 않습니다.</value>
+  </data>
+  <data name="Mcp_AccessSection" xml:space="preserve">
+    <value>접근 제어</value>
+  </data>
+  <data name="Mcp_AuthTitle" xml:space="preserve">
+    <value>인증 사용</value>
+  </data>
+  <data name="Mcp_AuthCaption" xml:space="preserve">
+    <value>끄면 토큰을 검사하지 않습니다.</value>
+  </data>
+  <data name="Mcp_AuthOffWarning" xml:space="preserve">
+    <value>인증이 꺼져 있습니다: 이 주소에 접근할 수 있는 기기는 런처를 조작할 수 있습니다.</value>
+  </data>
+  <data name="Mcp_TokenModeTitle" xml:space="preserve">
+    <value>토큰 방식</value>
+  </data>
+  <data name="Mcp_TokenModeAuto" xml:space="preserve">
+    <value>자동 생성</value>
+  </data>
+  <data name="Mcp_TokenModeCustom" xml:space="preserve">
+    <value>사용자 지정</value>
+  </data>
+  <data name="Mcp_CustomTokenTitle" xml:space="preserve">
+    <value>사용자 지정 토큰</value>
+  </data>
+  <data name="Mcp_CustomTokenCaption" xml:space="preserve">
+    <value>16~128자, 영문자, 숫자, - _ . 만 사용</value>
+  </data>
+  <data name="Mcp_Save" xml:space="preserve">
+    <value>저장</value>
+  </data>
+  <data name="Mcp_TokenInvalid" xml:space="preserve">
+    <value>잘못된 토큰: 16~128자의 영문자, 숫자 또는 - _ .</value>
+  </data>
+  <data name="Mcp_IpFilterTitle" xml:space="preserve">
+    <value>IP 필터 사용</value>
+  </data>
+  <data name="Mcp_IpFilterCaption" xml:space="preserve">
+    <value>이 컴퓨터는 항상 허용됩니다.</value>
+  </data>
+  <data name="Mcp_IpModeTitle" xml:space="preserve">
+    <value>목록 모드</value>
+  </data>
+  <data name="Mcp_IpModeAllow" xml:space="preserve">
+    <value>허용 목록</value>
+  </data>
+  <data name="Mcp_IpModeDeny" xml:space="preserve">
+    <value>거부 목록</value>
+  </data>
+  <data name="Mcp_IpRulesTitle" xml:space="preserve">
+    <value>IP 목록</value>
+  </data>
+  <data name="Mcp_IpRulesCaption" xml:space="preserve">
+    <value>한 줄에 하나의 IP 또는 서브넷 (예: 192.168.1.10, 192.168.1.0/24).</value>
+  </data>
+  <data name="Mcp_IpRulesInvalid" xml:space="preserve">
+    <value>잘못된 항목: {0}</value>
+  </data>
+  <data name="Mcp_IpRulesEmpty" xml:space="preserve">
+    <value>허용 목록이 비어 있으면 이 컴퓨터에서만 연결할 수 있습니다.</value>
+  </data>
+  <data name="Mcp_AuditSection" xml:space="preserve">
+    <value>감사 로그</value>
+  </data>
+  <data name="Mcp_AuditToggleTitle" xml:space="preserve">
+    <value>감사 로그 기록</value>
+  </data>
+  <data name="Mcp_AuditCaption" xml:space="preserve">
+    <value>이번 실행만 기록합니다.</value>
+  </data>
+  <data name="Mcp_AuditClear" xml:space="preserve">
+    <value>지우기</value>
+  </data>
+  <data name="Mcp_AuditEmpty" xml:space="preserve">
+    <value>기록 없음</value>
+  </data>
+  <data name="Mcp_AuditConnections" xml:space="preserve">
+    <value>연결</value>
+  </data>
+  <data name="Mcp_AuditCalls" xml:space="preserve">
+    <value>도구 호출</value>
+  </data>
+  <data name="Mcp_AuditFailures" xml:space="preserve">
+    <value>실패</value>
+  </data>
+  <data name="Mcp_AuditResultSuccess" xml:space="preserve">
+    <value>성공</value>
+  </data>
+  <data name="Mcp_AuditResultFailure" xml:space="preserve">
+    <value>실패</value>
+  </data>
+  <data name="Mcp_AuditEventConnect" xml:space="preserve">
+    <value>연결됨</value>
+  </data>
+  <data name="Mcp_AuditEventAuthFailed" xml:space="preserve">
+    <value>인증 실패</value>
+  </data>
+  <data name="Mcp_AuditEventIpBlocked" xml:space="preserve">
+    <value>IP 거부됨</value>
+  </data>
+  <data name="Mcp_PortInvalid" xml:space="preserve">
+    <value>포트는 {0}~{1} 범위여야 합니다.</value>
+  </data>
+  <data name="Mcp_AuditWindowTitle" xml:space="preserve">
+    <value>감사 로그</value>
+  </data>
+  <data name="Mcp_AuditOpenButton" xml:space="preserve">
+    <value>보기</value>
+  </data>
+  <data name="Mcp_AuditSummaryFormat" xml:space="preserve">
+    <value>연결 {0} · 호출 {1} · 실패 {2}</value>
+  </data>
+  <data name="Mcp_AuditArchivedCount" xml:space="preserve">
+    <value>{0}건 보관됨</value>
+  </data>
+  <data name="Mcp_AuditOpenFolder" xml:space="preserve">
+    <value>보관 폴더 열기</value>
+  </data>
+  <data name="Mcp_AuditArchiveHint" xml:space="preserve">
+    <value>{0}건을 초과하면 텍스트 파일로 자동 보관됩니다.</value>
+  </data>
+  <data name="McpTool_GetInstallStatus" xml:space="preserve">
+    <value>설치 상태</value>
+  </data>
+  <data name="McpTool_GetInstallStatusCaption" xml:space="preserve">
+    <value>설치 도구로 시작한 작업의 진행 상황과 상태를 확인합니다.</value>
+  </data>
+  <data name="McpTool_CancelInstall" xml:space="preserve">
+    <value>설치 취소</value>
+  </data>
+  <data name="McpTool_CancelInstallCaption" xml:space="preserve">
+    <value>실행 중이거나 검증을 기다리는 설치를 취소하고 검증 창을 닫습니다.</value>
+  </data>
+  <data name="PluginGameVersion_Blocked_Format" xml:space="preserve">
+    <value>게임 버전 {0}은(는) 플러그인 지원 범위에 없습니다. 선언: {1}</value>
+  </data>
+  <data name="PluginGameVersion_Malformed_Format" xml:space="preserve">
+    <value>플러그인 config.ini의 게임 버전 선언을 해석할 수 없습니다: {0} (인식할 수 없음: {1})</value>
+  </data>
+  <data name="PluginGameVersion_BlockedTitle" xml:space="preserve">
+    <value>플러그인이 현재 게임 버전과 호환되지 않습니다</value>
+  </data>
+  <data name="Settings_IgnoreGameVersion_Title" xml:space="preserve">
+    <value>플러그인 버전 제한 무시</value>
+  </data>
+  <data name="Settings_IgnoreGameVersion_Caption" xml:space="preserve">
+    <value>활성화하면 플러그인이 선언한 게임 버전에 따라 자동으로 비활성화되거나 활성화가 차단되지 않습니다. 호환되지 않는 플러그인은 게임이 비정상 종료될 수 있으니 주의하세요.</value>
+  </data>
+  <data name="PluginGameVersion_Supported_Format" xml:space="preserve">
+    <value>지원 {0}</value>
+  </data>
+  <data name="PluginGameVersion_CardUnsupported_Format" xml:space="preserve">
+    <value>버전 {0} 미지원</value>
+  </data>
+  <data name="PluginGameVersion_CardMalformed" xml:space="preserve">
+    <value>버전 선언이 잘못됨</value>
+  </data>
+  <data name="TrayCheckin" xml:space="preserve">
+    <value>Check-in</value>
+  </data>
+  <data name="TrayMcp" xml:space="preserve">
+    <value>MCP Management</value>
+  </data>
+  <data name="Mcp_CategoryPlayer" xml:space="preserve">
+    <value>플레이어 데이터</value>
+  </data>
+  <data name="McpTool_GetGachaRecords" xml:space="preserve">
+    <value>기원 기록 조회</value>
+  </data>
+  <data name="McpTool_GetGachaRecordsCaption" xml:space="preserve">
+    <value>기원 유형, 등급, 아이템 이름, 기간으로 저장된 기원 기록을 조회합니다. 한 페이지의 기록과 요약을 반환합니다.</value>
+  </data>
+  <data name="McpTool_GetGachaOverview" xml:space="preserve">
+    <value>기원 분석 개요</value>
+  </data>
+  <data name="McpTool_GetGachaOverviewCaption" xml:space="preserve">
+    <value>기원 기록의 개요를 반환합니다. 총 기원 횟수, 등급 분포, 원석 소모, 천장 통계, 유형별 통계, 최근 5성 기록을 포함합니다.</value>
+  </data>
+  <data name="McpTool_SearchGachaPools" xml:space="preserve">
+    <value>기원 기간 검색</value>
+  </data>
+  <data name="McpTool_SearchGachaPoolsCaption" xml:space="preserve">
+    <value>버전, 기원 이름, 픽업 아이템으로 과거 기원 기간을 검색하고 해당 기간의 기원 횟수와 5성 결과를 반환합니다.</value>
+  </data>
+  <data name="McpTool_GetGachaPoolRecords" xml:space="preserve">
+    <value>기간별 기원 기록</value>
+  </data>
+  <data name="McpTool_GetGachaPoolRecordsCaption" xml:space="preserve">
+    <value>지정한 기원 기간의 모든 기원 기록을 반환합니다. 천장 횟수와 획득 아이템 집계를 포함합니다.</value>
+  </data>
+  <data name="McpTool_GetAchievementOverview" xml:space="preserve">
+    <value>업적 개요</value>
+  </data>
+  <data name="McpTool_GetAchievementOverviewCaption" xml:space="preserve">
+    <value>업적 총 개수, 완료 개수, 전체 완료율, 원석 보상을 반환합니다.</value>
+  </data>
+  <data name="McpTool_GetAchievementCategories" xml:space="preserve">
+    <value>업적 카테고리 진행도</value>
+  </data>
+  <data name="McpTool_GetAchievementCategoriesCaption" xml:space="preserve">
+    <value>각 업적 카테고리의 완료 진행도를 반환합니다. 카테고리 이름으로 필터링할 수 있습니다.</value>
+  </data>
+  <data name="McpTool_SearchAchievements" xml:space="preserve">
+    <value>업적 검색</value>
+  </data>
+  <data name="McpTool_SearchAchievementsCaption" xml:space="preserve">
+    <value>업적 ID, 제목 키워드, 카테고리, 버전, 완료 상태로 업적을 검색하고 정확한 상태와 진행도를 반환합니다.</value>
+  </data>
+  <data name="TranslatePluginContentTitle" xml:space="preserve">
+    <value>플러그인 내용 번역</value>
+  </data>
+  <data name="TranslatePluginContentCaption" xml:space="preserve">
+    <value>온라인 번역 서비스를 사용하여 플러그인 설명과 설정 항목 이름을 앱 언어로 번역합니다(인터넷 연결 필요).</value>
+  </data>
+  <data name="PluginConfigGuard_Title" xml:space="preserve">
+    <value>플러그인 설정 검사</value>
+  </data>
+  <data name="PluginConfigGuard_Caption" xml:space="preserve">
+    <value>메인 플러그인 설정을 수정할 때마다 공식 config.ini와 비교하여 불필요하거나 누락된 항목을 자동으로 수정합니다</value>
+  </data>
+  <data name="PluginConfigGuard_CaptionBypassed" xml:space="preserve">
+    <value>일시 중지됨, {0} 후에 자동으로 다시 시작됩니다</value>
+  </data>
+  <data name="PluginConfigGuard_CaptionExempt" xml:space="preserve">
+    <value>개발 버전과 미리보기 버전에서는 설정 검사를 사용하지 않습니다</value>
+  </data>
+  <data name="PluginConfigGuard_NeedDevAuth" xml:space="preserve">
+    <value>개발자 인증을 받은 사용자만 설정 검사를 일시적으로 끌 수 있습니다</value>
+  </data>
+  <data name="PluginConfigGuard_BypassStarted" xml:space="preserve">
+    <value>이번 실행에서는 10분 동안 설정 검사를 중지하며 이후 자동으로 다시 시작됩니다</value>
+  </data>
+  <data name="PluginConfigGuard_BypassEnded" xml:space="preserve">
+    <value>일시 중지가 만료되었습니다. 설정을 수정하면 다시 검사합니다</value>
+  </data>
+  <data name="PluginConfigGuard_RepairedTitle" xml:space="preserve">
+    <value>플러그인 설정이 자동으로 수정되었습니다</value>
+  </data>
+  <data name="PluginConfigGuard_RepairedMessage" xml:space="preserve">
+    <value>{0}개 항목을 추가하고 {1}개 항목을 제거했습니다</value>
+  </data>
+  <data name="Settings_Telemetry_Title" xml:space="preserve">
+    <value>원격 측정 사용</value>
+  </data>
+  <data name="Settings_Telemetry_Caption" xml:space="preserve">
+    <value>통계 및 문제 진단을 위해 사용 정보를 전송합니다</value>
   </data>
 </root>

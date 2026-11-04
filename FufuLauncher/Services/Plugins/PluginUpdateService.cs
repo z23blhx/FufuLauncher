@@ -7,6 +7,7 @@ using System.IO.Compression;
 using System.Text;
 using FufuLauncher.Constants;
 using FufuLauncher.Contracts.Services;
+using FufuLauncher.Helpers;
 
 namespace FufuLauncher.Services
 {
@@ -150,6 +151,25 @@ namespace FufuLauncher.Services
                 {
                     File.Copy(backupConfigPath, configPath, true);
                     logBuilder?.AppendLine("[插件更新] 已将插件默认配置替换为预设配置");
+
+                    if (PluginConfigGuard.TryRepairFileInPlace(configPath))
+                    {
+                        logBuilder?.AppendLine("[插件更新] 已按官方配置校正预设配置项");
+                    }
+                }
+
+                var installedDllPath = LightweightPluginService.MainPluginDllPath;
+                if (File.Exists(installedDllPath) && !PluginGameVersionGuard.IsPluginUsable(installedDllPath))
+                {
+                    try
+                    {
+                        File.Move(installedDllPath, LightweightPluginService.MainPluginDisabledPath, true);
+                        logBuilder?.AppendLine("[插件更新] 主插件不支持当前游戏版本，已自动禁用");
+                    }
+                    catch (Exception ex)
+                    {
+                        logBuilder?.AppendLine($"[插件更新] 主插件自动禁用失败: {ex.Message}");
+                    }
                 }
 
                 logBuilder?.AppendLine("[插件更新] 主插件安装完成");
@@ -174,7 +194,8 @@ namespace FufuLauncher.Services
                 }
                 catch (Exception ex)
                 {
-                    System.Diagnostics.Debug.WriteLine($"[插件更新] 清理临时文件失败: {ex.Message}");
+                    DebugLog.Info("PluginUpdateService",
+                        $"[PluginUpdate] Failed to clean temporary files: {ex.Message}");
                 }
             }
         }

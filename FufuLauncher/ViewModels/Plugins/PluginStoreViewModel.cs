@@ -15,6 +15,7 @@ using FufuLauncher.Models;
 using FufuLauncher.Services;
 using FufuLauncher.Services.PluginMirror;
 using Microsoft.UI.Dispatching;
+using FufuLauncher.Helpers;
 
 namespace FufuLauncher.ViewModels;
 
@@ -62,6 +63,7 @@ public partial class PluginStoreViewModel : INotifyPropertyChanged
         _localSettingsService = localSettingsService;
 
         _luaInstaller.ProgressChanged += OnInstallProgress;
+        PluginContentTranslationService.Instance.EnabledChanged += OnContentTranslationSettingChanged;
 
         RefreshCommand = new RelayCommand(async () => await LoadPluginsAsync());
         SearchCommand = new RelayCommand(async () => await SearchAsync());
@@ -73,7 +75,6 @@ public partial class PluginStoreViewModel : INotifyPropertyChanged
         PrevPageCommand = new RelayCommand(async () => await GoToPageAsync(_currentPage - 1));
         AddPrivatePluginCommand = new RelayCommand(async () => await AddPrivatePluginAsync());
         LuaTestCommand = new RelayCommand(async () => await ExecuteLuaTestAsync());
-        CancelInstallCommand = new RelayCommand<PluginStoreItem>(item => CancelInstall(item!));
     }
 
     public ObservableCollection<PluginStoreItem> Plugins
@@ -246,6 +247,22 @@ public partial class PluginStoreViewModel : INotifyPropertyChanged
     public bool CanGoNext => CurrentPage < TotalPages;
     public string PageInfo => TotalPages > 0 ? $"{CurrentPage} / {TotalPages}" : "";
 
+    private bool _isStoreBusy;
+
+    public bool IsStoreBusy
+    {
+        get => _isStoreBusy;
+        private set
+        {
+            if (_isStoreBusy == value) return;
+            _isStoreBusy = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(CanInteractWithStore));
+        }
+    }
+
+    public bool CanInteractWithStore => !_isStoreBusy;
+
     public bool IsMirrorAccelerationEnabled
     {
         get => _isMirrorAccelerationEnabled;
@@ -258,6 +275,19 @@ public partial class PluginStoreViewModel : INotifyPropertyChanged
         }
     }
 
+    private void OnContentTranslationSettingChanged(object? sender, EventArgs e)
+    {
+        PluginContentTranslationService.RunOnUiThread(() =>
+        {
+            if (Plugins.Count == 0)
+            {
+                return;
+            }
+
+            _ = LoadPluginsAsync();
+        });
+    }
+
     private async Task LoadMirrorAccelerationSettingAsync()
     {
         try
@@ -268,7 +298,8 @@ public partial class PluginStoreViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"[PluginStoreVM] Failed to load mirror acceleration setting: {ex.Message}");
+            DebugLog.Info("PluginStoreViewModel",
+                $"[PluginStoreVM] Failed to load mirror acceleration setting: {ex.Message}");
         }
     }
 
@@ -318,11 +349,6 @@ public partial class PluginStoreViewModel : INotifyPropertyChanged
     }
 
     public ICommand LuaTestCommand
-    {
-        get;
-    }
-
-    public ICommand CancelInstallCommand
     {
         get;
     }

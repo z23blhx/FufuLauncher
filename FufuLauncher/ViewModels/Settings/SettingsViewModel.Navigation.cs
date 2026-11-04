@@ -31,7 +31,7 @@ public partial class SettingsViewModel
             },
             new()
             {
-                ViewModelKey = "FufuLauncher.ViewModels.ControlPanelViewModel", DisplayNameKey = "NavControlPanel",
+                ViewModelKey = "FufuLauncher.ViewModels.ControlPanelViewModel", DisplayNameKey = "Panel_Toolbox",
                 IconGlyph = "\uE80A"
             },
             new()
@@ -57,18 +57,13 @@ public partial class SettingsViewModel
             },
             new()
             {
-                ViewModelKey = "FufuLauncher.ViewModels.DataViewModel", DisplayNameKey = "NavDataCenter",
-                IconGlyph = "\uE9D9"
+                ViewModelKey = "FufuLauncher.ViewModels.PluginStoreViewModel", DisplayNameKey = "PluginStoreTitle",
+                IconGlyph = "\uE90F"
             },
             new()
             {
                 ViewModelKey = "FufuLauncher.ViewModels.HelpViewModel", DisplayNameKey = "NavHelpDocs",
                 IconGlyph = "\uE82D"
-            },
-            new()
-            {
-                ViewModelKey = "FufuLauncher.ViewModels.CalculatorViewModel", DisplayNameKey = "NavCalculator",
-                IconGlyph = "\uE1D0"
             },
             new()
             {

@@ -198,6 +198,12 @@
   <data name="CustomThemeColorCaption" xml:space="preserve">
     <value>选择或输入Hex颜色代码。留空并重启应用可恢复默认颜色</value>
   </data>
+  <data name="AutoThemeColorTitle" xml:space="preserve">
+    <value>自动取色</value>
+  </data>
+  <data name="AutoThemeColorCaption" xml:space="preserve">
+    <value>自动取色。</value>
+  </data>
   <data name="HomeCardDisplayTitle" xml:space="preserve">
     <value>主页卡片显示</value>
   </data>
@@ -715,10 +721,7 @@
     <value>请选择下方账号以配置签到选项</value>
   </data>
   <data name="Checkin_AccountListCaption" xml:space="preserve">
-    <value>勾选参与批量签到的账号，点击账号编辑选项；拖动账号可调整签到顺序</value>
-  </data>
-  <data name="Checkin_DragToReorder" xml:space="preserve">
-    <value>拖动调整签到顺序</value>
+    <value>勾选参与批量签到的账号，点击账号编辑选项</value>
   </data>
   <data name="AccountListTitle" xml:space="preserve">
     <value>账号列表</value>
@@ -984,8 +987,17 @@
   <data name="Fps_Missing_Title" xml:space="preserve">
     <value>FPS插件缺失</value>
   </data>
+  <data name="Fps_Repair_Cancelled" xml:space="preserve">
+    <value>已取消修复FPS插件</value>
+  </data>
   <data name="Fps_Repair_Fail_Title" xml:space="preserve">
     <value>修复失败</value>
+  </data>
+  <data name="Fps_Repair_Fetching" xml:space="preserve">
+    <value>正在从插件商城获取FPS插件...</value>
+  </data>
+  <data name="Fps_Repair_StoreUnavailable" xml:space="preserve">
+    <value>插件商城中未找到FPS插件，请稍后重试</value>
   </data>
   <data name="Fps_Repair_Success" xml:space="preserve">
     <value>FPS显示插件已成功修复并安装</value>
@@ -1730,7 +1742,7 @@
     <value>资讯</value>
   </data>
   <data name="Home_CheckinCard" xml:space="preserve">
-    <value>原神签到</value>
+    <value>签到</value>
   </data>
   <data name="Home_RefreshCookie" xml:space="preserve">
     <value>刷新Cookie</value>
@@ -1742,7 +1754,7 @@
     <value>奖励日历</value>
   </data>
   <data name="Home_DailyNotesCard" xml:space="preserve">
-    <value>原神便签</value>
+    <value>便签</value>
   </data>
   <data name="Home_RefreshNotes" xml:space="preserve">
     <value>刷新便签</value>
@@ -1794,6 +1806,9 @@
   </data>
   <data name="Home_WidgetBBS" xml:space="preserve">
     <value>战绩信息</value>
+  </data>
+  <data name="Home_CalculatorTooltip" xml:space="preserve">
+    <value>养成计算：计算角色与武器养成所需的材料</value>
   </data>
   <data name="Home_AddWidget" xml:space="preserve">
     <value>增加小工具</value>
@@ -2146,6 +2161,15 @@
   <data name="LoginQR_RefreshQR" xml:space="preserve">
     <value>刷新二维码</value>
   </data>
+  <data name="LoginQR_AutoRefreshHint" xml:space="preserve">
+    <value>二维码每 60 秒自动刷新一次</value>
+  </data>
+  <data name="LoginQR_AutoRefreshed" xml:space="preserve">
+    <value>二维码已自动刷新，请重新扫描</value>
+  </data>
+  <data name="LoginQR_AutoRefreshPaused" xml:space="preserve">
+    <value>自动刷新已暂停，请点击“刷新二维码”</value>
+  </data>
   <data name="LoginQR_WebLoginWarning" xml:space="preserve">
     <value>注意：网页通行证登录无法获取到Stoken，部分功能会无法使用</value>
   </data>
@@ -2461,6 +2485,21 @@
   <data name="GameUpdate_PredownloadCaption" xml:space="preserve">
     <value>提前下载更新资源</value>
   </data>
+  <data name="GameUpdate_PredownloadTargetTitle" xml:space="preserve">
+    <value>预下载目标服务器</value>
+  </data>
+  <data name="GameUpdate_PredownloadTargetCaption" xml:space="preserve">
+    <value>指定预下载与合并使用的服务器（开发者）</value>
+  </data>
+  <data name="GameUpdate_PredownloadTargetAuto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="GameUpdate_PredownloadTargetOversea" xml:space="preserve">
+    <value>国际服</value>
+  </data>
+  <data name="GameUpdate_PredownloadTargetChinese" xml:space="preserve">
+    <value>国服</value>
+  </data>
   <data name="GameUpdate_UpdateBtnTitle" xml:space="preserve">
     <value>更新</value>
   </data>
@@ -2532,6 +2571,12 @@
   </data>
   <data name="GameUpdate_PredownloadDone" xml:space="preserve">
     <value>预下载完成，等待正式更新。</value>
+  </data>
+  <data name="GameUpdate_ScanChunks" xml:space="preserve">
+    <value>正在校验已下载的分片…</value>
+  </data>
+  <data name="GameUpdate_ReuseCachedChunks" xml:space="preserve">
+    <value>已复用 {0} 个校验通过的分片（{1}），还需下载 {2} 个（{3}）。</value>
   </data>
   <data name="GameUpdate_NoPredownloadNeeded" xml:space="preserve">
     <value>当前版本没有可预下载的内容。</value>
@@ -4778,7 +4823,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>安装</value>
   </data>
   <data name="PluginStoreInstalled" xml:space="preserve">
-    <value>已安装</value>
+    <value>卸载</value>
   </data>
   <data name="PluginStoreUpdate" xml:space="preserve">
     <value>更新</value>
@@ -6235,7 +6280,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>轻量模式（YuanShen-UnlockerLite）</value>
   </data>
   <data name="LightweightMode_PluginComboLabel" xml:space="preserve">
-    <value>YuanShen-UnlockerLite (轻量插件)</value>
+    <value>UnlockerLite (轻量插件)</value>
   </data>
   <data name="LightweightMode_LiteEnabledLabel" xml:space="preserve">
     <value>轻量插件启用</value>
@@ -6383,6 +6428,12 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
     <value>获取插件</value>
+  </data>
+  <data name="PluginPage_ListViewTooltip" xml:space="preserve">
+    <value>列表视图</value>
+  </data>
+  <data name="PluginPage_GridViewTooltip" xml:space="preserve">
+    <value>网格视图</value>
   </data>
   <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
     <value>下载/更新插件</value>
@@ -8951,5 +9002,590 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="Abyss_BattleStats" xml:space="preserve">
     <value>战斗统计</value>
+  </data>
+  <data name="Account_MenuTitle" xml:space="preserve">
+    <value>账户</value>
+  </data>
+  <data name="Account_Flyout_CommunityUid" xml:space="preserve">
+    <value>米游社 UID</value>
+  </data>
+  <data name="Account_Flyout_GameUid" xml:space="preserve">
+    <value>游戏 UID</value>
+  </data>
+  <data name="Account_Flyout_Level" xml:space="preserve">
+    <value>等级</value>
+  </data>
+  <data name="Account_Flyout_SwitchAccount" xml:space="preserve">
+    <value>切换账户</value>
+  </data>
+  <data name="Account_Flyout_SwitchRole" xml:space="preserve">
+    <value>切换角色</value>
+  </data>
+  <data name="BgSourceRandomBackground" xml:space="preserve">
+    <value>随机 BlueArchive 图</value>
+  </data>
+  <data name="BgSourceRandomModeAll" xml:space="preserve">
+    <value>全局随机（约70%是大厅、30%是剧情CG）</value>
+  </data>
+  <data name="BgSourceRandomModeHome" xml:space="preserve">
+    <value>记忆大厅</value>
+  </data>
+  <data name="BgSourceRandomModeCg" xml:space="preserve">
+    <value>剧情CG</value>
+  </data>
+  <data name="NavImageSources" xml:space="preserve">
+    <value>图像源</value>
+  </data>
+  <data name="ImageSource_Title" xml:space="preserve">
+    <value>图像源</value>
+  </data>
+  <data name="ImageSource_Subtitle" xml:space="preserve">
+    <value>选择图像来源并预览；此处展示的图片会同时应用为主背景。</value>
+  </data>
+  <data name="ImageSource_SourceOfficial" xml:space="preserve">
+    <value>官方背景</value>
+  </data>
+  <data name="ImageSource_SourceRandom" xml:space="preserve">
+    <value>随机 BlueArchive</value>
+  </data>
+  <data name="ImageSource_SourceBing" xml:space="preserve">
+    <value>Bing 壁纸</value>
+  </data>
+  <data name="ImageSource_SourceCustom" xml:space="preserve">
+    <value>自定义背景</value>
+  </data>
+  <data name="ImageSource_SourceSlideshow" xml:space="preserve">
+    <value>背景轮播</value>
+  </data>
+  <data name="ImageSource_Previous" xml:space="preserve">
+    <value>上一张</value>
+  </data>
+  <data name="ImageSource_Next" xml:space="preserve">
+    <value>下一张</value>
+  </data>
+  <data name="ImageSource_Refresh" xml:space="preserve">
+    <value>换一张</value>
+  </data>
+  <data name="ImageSource_RandomScope" xml:space="preserve">
+    <value>随机范围</value>
+  </data>
+  <data name="ImageSource_RandomHint" xml:space="preserve">
+    <value>左右按钮会拉取一张新的随机 BlueArchive 图片并应用为主背景。</value>
+  </data>
+  <data name="ImageSource_BingChangeOnStartup" xml:space="preserve">
+    <value>启动时更换 Bing 壁纸</value>
+  </data>
+  <data name="ImageSource_BingYear" xml:space="preserve">
+    <value>年份</value>
+  </data>
+  <data name="ImageSource_BingYearAll" xml:space="preserve">
+    <value>全部年份</value>
+  </data>
+  <data name="ImageSource_BingOfficial" xml:space="preserve">
+    <value>官方</value>
+  </data>
+  <data name="ImageSource_BingHint" xml:space="preserve">
+    <value>可选择年份从 Bing 归档中切换；开启“官方”后只使用最近的官方壁纸。</value>
+  </data>
+  <data name="ImageSource_CustomEmpty" xml:space="preserve">
+    <value>尚未选择自定义背景图片。</value>
+  </data>
+  <data name="ImageSource_SlideshowEmpty" xml:space="preserve">
+    <value>尚未选择轮播图片文件夹。</value>
+  </data>
+  <data name="ImageSource_BingEmpty" xml:space="preserve">
+    <value>Bing 壁纸加载失败，请稍后重试。</value>
+  </data>
+  <data name="ImageSource_InvalidApiUrl" xml:space="preserve">
+    <value>官方背景 API 地址无效，请填写完整的 HTTP/HTTPS 地址。</value>
+  </data>
+  <data name="ImageSource_ApplyApi" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="BackgroundAntialiasTitle" xml:space="preserve">
+    <value>图像抗锯齿</value>
+  </data>
+  <data name="BackgroundAntialiasCaption" xml:space="preserve">
+    <value>平滑主背景图像边缘；默认关闭。</value>
+  </data>
+  <data name="BackgroundAntialiasStrengthTitle" xml:space="preserve">
+    <value>抗锯齿强度</value>
+  </data>
+  <data name="BackgroundAntialiasStrengthCaption" xml:space="preserve">
+    <value>数值越高，边缘越平滑。</value>
+  </data>
+  <data name="ImageSource_RandomPinLocal" xml:space="preserve">
+    <value>固定使用本地图片</value>
+  </data>
+  <data name="ImageSource_RandomPinLocalHint" xml:space="preserve">
+    <value>将当前图片保存到本地，只显示这张图片；开启后不再下载新图片。</value>
+  </data>
+  <data name="ImageSource_RandomPinFailed" xml:space="preserve">
+    <value>当前没有可保存的随机背景图片。</value>
+  </data>
+  <data name="SectionMcp" xml:space="preserve">
+    <value>开放接口</value>
+  </data>
+  <data name="Mcp_RowTitle" xml:space="preserve">
+    <value>MCP 开放接口</value>
+  </data>
+  <data name="Mcp_RowCaption" xml:space="preserve">
+    <value>局域网自动化接口，默认关闭。</value>
+  </data>
+  <data name="Mcp_OpenButton" xml:space="preserve">
+    <value>配置</value>
+  </data>
+  <data name="Mcp_WindowTitle" xml:space="preserve">
+    <value>MCP 开放接口</value>
+  </data>
+  <data name="Mcp_ServiceSection" xml:space="preserve">
+    <value>服务</value>
+  </data>
+  <data name="Mcp_EnableTitle" xml:space="preserve">
+    <value>启用 MCP 服务</value>
+  </data>
+  <data name="Mcp_EnableCaption" xml:space="preserve">
+    <value>开启后局域网内的设备可连接本启动器。</value>
+  </data>
+  <data name="Mcp_SecurityTitle" xml:space="preserve">
+    <value>仅限可信网络</value>
+  </data>
+  <data name="Mcp_SecurityMessage" xml:space="preserve">
+    <value>请在可信网络中开启，并设置访问控制。</value>
+  </data>
+  <data name="Mcp_ErrorTitle" xml:space="preserve">
+    <value>服务启动失败</value>
+  </data>
+  <data name="Mcp_ServiceStatusSection" xml:space="preserve">
+    <value>运行状态</value>
+  </data>
+  <data name="Mcp_StatusTitle" xml:space="preserve">
+    <value>连接地址</value>
+  </data>
+  <data name="Mcp_StatusRunning" xml:space="preserve">
+    <value>服务运行中 · 端口 {0}</value>
+  </data>
+  <data name="Mcp_StatusEnabledNotRunning" xml:space="preserve">
+    <value>已启用，但服务未能启动</value>
+  </data>
+  <data name="Mcp_StatusStopped" xml:space="preserve">
+    <value>服务已停止</value>
+  </data>
+  <data name="Mcp_EndpointPending" xml:space="preserve">
+    <value>启用后通过 http://&lt;局域网 IP&gt;:{0}/mcp 访问</value>
+  </data>
+  <data name="Mcp_PortTitle" xml:space="preserve">
+    <value>监听端口</value>
+  </data>
+  <data name="Mcp_PortCaption" xml:space="preserve">
+    <value>范围 1024 至 65535，修改后服务会重启。</value>
+  </data>
+  <data name="Mcp_TokenTitle" xml:space="preserve">
+    <value>访问令牌</value>
+  </data>
+  <data name="Mcp_TokenCaption" xml:space="preserve">
+    <value>连接端需在 Authorization: Bearer 中携带此令牌。</value>
+  </data>
+  <data name="Mcp_Copy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Mcp_Regenerate" xml:space="preserve">
+    <value>重新生成</value>
+  </data>
+  <data name="Mcp_ToolsSection" xml:space="preserve">
+    <value>可用工具</value>
+  </data>
+  <data name="Mcp_ToolsCaption" xml:space="preserve">
+    <value>关闭的工具不会被调用。</value>
+  </data>
+  <data name="Mcp_CategoryPlugins" xml:space="preserve">
+    <value>插件</value>
+  </data>
+  <data name="Mcp_CategoryGame" xml:space="preserve">
+    <value>游戏</value>
+  </data>
+  <data name="Mcp_CategoryInterface" xml:space="preserve">
+    <value>界面</value>
+  </data>
+  <data name="Mcp_CategorySystem" xml:space="preserve">
+    <value>系统</value>
+  </data>
+  <data name="McpTool_ListPlugins" xml:space="preserve">
+    <value>列出已安装插件</value>
+  </data>
+  <data name="McpTool_ListPluginsCaption" xml:space="preserve">
+    <value>读取官方与第三方插件列表、启用状态和配置路径。</value>
+  </data>
+  <data name="McpTool_SetPluginEnabled" xml:space="preserve">
+    <value>启用或禁用插件</value>
+  </data>
+  <data name="McpTool_SetPluginEnabledCaption" xml:space="preserve">
+    <value>按文件夹、名称或文件名切换官方与第三方插件的启用状态。</value>
+  </data>
+  <data name="McpTool_GetPluginConfig" xml:space="preserve">
+    <value>读取插件配置</value>
+  </data>
+  <data name="McpTool_GetPluginConfigCaption" xml:space="preserve">
+    <value>以结构化选项形式返回插件的可配置项与当前值。</value>
+  </data>
+  <data name="McpTool_SetPluginConfig" xml:space="preserve">
+    <value>修改插件配置</value>
+  </data>
+  <data name="McpTool_SetPluginConfigCaption" xml:space="preserve">
+    <value>只修改配置文件中已存在的选项值，不支持直接编辑文件。</value>
+  </data>
+  <data name="McpTool_SearchPluginStore" xml:space="preserve">
+    <value>搜索插件商城</value>
+  </data>
+  <data name="McpTool_SearchPluginStoreCaption" xml:space="preserve">
+    <value>按关键词或分类查询插件商城中的插件。</value>
+  </data>
+  <data name="McpTool_InstallPlugin" xml:space="preserve">
+    <value>安装插件</value>
+  </data>
+  <data name="McpTool_InstallPluginCaption" xml:space="preserve">
+    <value>从插件商城、本地文件或下载地址安装插件，可查询进度并取消。</value>
+  </data>
+  <data name="McpTool_GetGameStatus" xml:space="preserve">
+    <value>查询游戏状态</value>
+  </data>
+  <data name="McpTool_GetGameStatusCaption" xml:space="preserve">
+    <value>返回游戏路径、运行状态、当前服务器与版本。</value>
+  </data>
+  <data name="McpTool_StartGame" xml:space="preserve">
+    <value>启动游戏</value>
+  </data>
+  <data name="McpTool_StartGameCaption" xml:space="preserve">
+    <value>使用当前启动配置启动游戏。</value>
+  </data>
+  <data name="McpTool_StopGame" xml:space="preserve">
+    <value>结束游戏</value>
+  </data>
+  <data name="McpTool_StopGameCaption" xml:space="preserve">
+    <value>结束正在运行的游戏进程。</value>
+  </data>
+  <data name="McpTool_ListServers" xml:space="preserve">
+    <value>列出服务器</value>
+  </data>
+  <data name="McpTool_ListServersCaption" xml:space="preserve">
+    <value>列出可用服务器方案与当前方案。</value>
+  </data>
+  <data name="McpTool_SwitchServer" xml:space="preserve">
+    <value>切换服务器</value>
+  </data>
+  <data name="McpTool_SwitchServerCaption" xml:space="preserve">
+    <value>按选定的服务器方案重写游戏配置中的渠道信息。</value>
+  </data>
+  <data name="McpTool_OpenPage" xml:space="preserve">
+    <value>打开页面</value>
+  </data>
+  <data name="McpTool_OpenPageCaption" xml:space="preserve">
+    <value>将主窗口切换到指定页面。</value>
+  </data>
+  <data name="McpTool_OpenToolWindow" xml:space="preserve">
+    <value>打开工具窗口</value>
+  </data>
+  <data name="McpTool_OpenToolWindowCaption" xml:space="preserve">
+    <value>打开工具箱中的抽卡分析、数据中心、计算器等工具。</value>
+  </data>
+  <data name="McpTool_SetWindowState" xml:space="preserve">
+    <value>窗口状态</value>
+  </data>
+  <data name="McpTool_SetWindowStateCaption" xml:space="preserve">
+    <value>最大化、最小化或还原启动器主窗口。</value>
+  </data>
+  <data name="McpTool_ReadCrashLog" xml:space="preserve">
+    <value>读取崩溃日志</value>
+  </data>
+  <data name="McpTool_ReadCrashLogCaption" xml:space="preserve">
+    <value>查看 CrashLog.txt 的末尾内容。</value>
+  </data>
+  <data name="McpTool_CheckUpdate" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="McpTool_CheckUpdateCaption" xml:space="preserve">
+    <value>仅查询更新服务器，不会启动更新程序。</value>
+  </data>
+  <data name="Mcp_AccessSection" xml:space="preserve">
+    <value>访问控制</value>
+  </data>
+  <data name="Mcp_AuthTitle" xml:space="preserve">
+    <value>启用鉴权</value>
+  </data>
+  <data name="Mcp_AuthCaption" xml:space="preserve">
+    <value>关闭后不再校验令牌。</value>
+  </data>
+  <data name="Mcp_AuthOffWarning" xml:space="preserve">
+    <value>已关闭鉴权：能访问该地址的设备都可以操作本启动器。</value>
+  </data>
+  <data name="Mcp_TokenModeTitle" xml:space="preserve">
+    <value>令牌方式</value>
+  </data>
+  <data name="Mcp_TokenModeAuto" xml:space="preserve">
+    <value>自动生成</value>
+  </data>
+  <data name="Mcp_TokenModeCustom" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="Mcp_CustomTokenTitle" xml:space="preserve">
+    <value>自定义令牌</value>
+  </data>
+  <data name="Mcp_CustomTokenCaption" xml:space="preserve">
+    <value>16–128 位，仅限字母、数字与 - _ .</value>
+  </data>
+  <data name="Mcp_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Mcp_TokenInvalid" xml:space="preserve">
+    <value>令牌无效：需 16–128 位字母、数字或 - _ .</value>
+  </data>
+  <data name="Mcp_IpFilterTitle" xml:space="preserve">
+    <value>启用 IP 过滤</value>
+  </data>
+  <data name="Mcp_IpFilterCaption" xml:space="preserve">
+    <value>本机地址始终允许访问。</value>
+  </data>
+  <data name="Mcp_IpModeTitle" xml:space="preserve">
+    <value>名单模式</value>
+  </data>
+  <data name="Mcp_IpModeAllow" xml:space="preserve">
+    <value>允许名单</value>
+  </data>
+  <data name="Mcp_IpModeDeny" xml:space="preserve">
+    <value>拒绝名单</value>
+  </data>
+  <data name="Mcp_IpRulesTitle" xml:space="preserve">
+    <value>IP 名单</value>
+  </data>
+  <data name="Mcp_IpRulesCaption" xml:space="preserve">
+    <value>每行一个 IP 或网段，例如 192.168.1.10、192.168.1.0/24。</value>
+  </data>
+  <data name="Mcp_IpRulesInvalid" xml:space="preserve">
+    <value>以下条目无效：{0}</value>
+  </data>
+  <data name="Mcp_IpRulesEmpty" xml:space="preserve">
+    <value>允许名单为空时，仅允许本机连接。</value>
+  </data>
+  <data name="Mcp_AuditSection" xml:space="preserve">
+    <value>审计日志</value>
+  </data>
+  <data name="Mcp_AuditToggleTitle" xml:space="preserve">
+    <value>记录审计日志</value>
+  </data>
+  <data name="Mcp_AuditCaption" xml:space="preserve">
+    <value>仅记录本次运行。</value>
+  </data>
+  <data name="Mcp_AuditClear" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="Mcp_AuditEmpty" xml:space="preserve">
+    <value>暂无记录</value>
+  </data>
+  <data name="Mcp_AuditConnections" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="Mcp_AuditCalls" xml:space="preserve">
+    <value>工具调用</value>
+  </data>
+  <data name="Mcp_AuditFailures" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Mcp_AuditResultSuccess" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="Mcp_AuditResultFailure" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Mcp_AuditEventConnect" xml:space="preserve">
+    <value>连接成功</value>
+  </data>
+  <data name="Mcp_AuditEventAuthFailed" xml:space="preserve">
+    <value>鉴权失败</value>
+  </data>
+  <data name="Mcp_AuditEventIpBlocked" xml:space="preserve">
+    <value>IP 被拒绝</value>
+  </data>
+  <data name="Mcp_PortInvalid" xml:space="preserve">
+    <value>端口必须介于 {0} 与 {1} 之间。</value>
+  </data>
+  <data name="Mcp_AuditWindowTitle" xml:space="preserve">
+    <value>审计日志</value>
+  </data>
+  <data name="Mcp_AuditOpenButton" xml:space="preserve">
+    <value>查看</value>
+  </data>
+  <data name="Mcp_AuditSummaryFormat" xml:space="preserve">
+    <value>连接 {0} · 调用 {1} · 失败 {2}</value>
+  </data>
+  <data name="Mcp_AuditArchivedCount" xml:space="preserve">
+    <value>已归档 {0} 条</value>
+  </data>
+  <data name="Mcp_AuditOpenFolder" xml:space="preserve">
+    <value>打开归档目录</value>
+  </data>
+  <data name="Mcp_AuditArchiveHint" xml:space="preserve">
+    <value>超过 {0} 条时自动归档为文本文件。</value>
+  </data>
+  <data name="McpTool_GetInstallStatus" xml:space="preserve">
+    <value>查询安装进度</value>
+  </data>
+  <data name="McpTool_GetInstallStatusCaption" xml:space="preserve">
+    <value>查看由安装工具启动的任务进度与当前状态。</value>
+  </data>
+  <data name="McpTool_CancelInstall" xml:space="preserve">
+    <value>取消安装</value>
+  </data>
+  <data name="McpTool_CancelInstallCaption" xml:space="preserve">
+    <value>取消正在运行或等待验证的安装任务，并关闭验证窗口。</value>
+  </data>
+  <data name="GameServer_OperationInProgress" xml:space="preserve">
+    <value>此游戏目录正在切换服务器或修复，请等待当前操作完成。</value>
+  </data>
+  <data name="GameServer_CloseGameFirst" xml:space="preserve">
+    <value>请先关闭游戏，再切换服务器或修复游戏文件。</value>
+  </data>
+  <data name="GameServer_ClientConversionRequired" xml:space="preserve">
+    <value>当前客户端与目标服务器不兼容，请使用国服/国际服转换功能。</value>
+  </data>
+  <data name="CloudCredential_InitFailed" xml:space="preserve">
+    <value>无法打开凭证登录页面，请关闭窗口后重试。</value>
+  </data>
+  <data name="CloudCredential_IdentityUnavailable" xml:space="preserve">
+    <value>无法确认当前登录账号，请在网页中退出并重新登录所选账号后再试。</value>
+  </data>
+  <data name="CloudCredential_AccountMismatch" xml:space="preserve">
+    <value>当前登录账号（{0}）与所选账号（{1}）不一致。请在网页中退出后登录所选账号，凭证尚未保存。</value>
+  </data>
+  <data name="CloudCredential_SaveFailed" xml:space="preserve">
+    <value>凭证未能保存，请重试。</value>
+  </data>
+  <data name="CloudCredential_RemoveFailed" xml:space="preserve">
+    <value>凭证未能删除，请重试。</value>
+  </data>
+  <data name="Checkin_MoveFailed" xml:space="preserve">
+    <value>签到顺序保存失败</value>
+  </data>
+  <data name="Checkin_MoveFailedMessage" xml:space="preserve">
+    <value>无法保存新的签到顺序，已恢复原顺序。</value>
+  </data>
+  <data name="PluginGameVersion_Blocked_Format" xml:space="preserve">
+    <value>当前游戏版本 {0} 不在插件支持范围内，插件声明为：{1}</value>
+  </data>
+  <data name="PluginGameVersion_Malformed_Format" xml:space="preserve">
+    <value>插件 config.ini 中的游戏版本声明无法解析：{0}（无法识别“{1}”）</value>
+  </data>
+  <data name="PluginGameVersion_BlockedTitle" xml:space="preserve">
+    <value>插件与当前游戏版本不兼容</value>
+  </data>
+  <data name="Settings_IgnoreGameVersion_Title" xml:space="preserve">
+    <value>忽略插件版本限制</value>
+  </data>
+  <data name="Settings_IgnoreGameVersion_Caption" xml:space="preserve">
+    <value>开启后不再按插件声明的游戏版本自动禁用插件，也不再阻止启用。不兼容的插件可能导致游戏崩溃，请谨慎操作。</value>
+  </data>
+  <data name="PluginGameVersion_Supported_Format" xml:space="preserve">
+    <value>支持 {0}</value>
+  </data>
+  <data name="PluginGameVersion_CardUnsupported_Format" xml:space="preserve">
+    <value>当前版本 {0} 不支持</value>
+  </data>
+  <data name="PluginGameVersion_CardMalformed" xml:space="preserve">
+    <value>版本声明无效</value>
+  </data>
+  <data name="PluginInstallWindowTitle" xml:space="preserve">
+    <value>插件安装</value>
+  </data>
+  <data name="PluginInstallWindowUninstallTitle" xml:space="preserve">
+    <value>插件卸载</value>
+  </data>
+  <data name="TrayCheckin" xml:space="preserve">
+    <value>签到</value>
+  </data>
+  <data name="TrayMcp" xml:space="preserve">
+    <value>MCP管理</value>
+  </data>
+  <data name="Mcp_CategoryPlayer" xml:space="preserve">
+    <value>玩家数据</value>
+  </data>
+  <data name="McpTool_GetGachaRecords" xml:space="preserve">
+    <value>查询抽卡记录</value>
+  </data>
+  <data name="McpTool_GetGachaRecordsCaption" xml:space="preserve">
+    <value>按卡池、稀有度、物品名称与时间范围查询本地抽卡记录，返回分页记录与统计摘要。</value>
+  </data>
+  <data name="McpTool_GetGachaOverview" xml:space="preserve">
+    <value>抽卡分析总览</value>
+  </data>
+  <data name="McpTool_GetGachaOverviewCaption" xml:space="preserve">
+    <value>返回抽卡总览分析：总抽数、稀有度占比、原石消耗、保底统计、分卡池统计与最近五星记录。</value>
+  </data>
+  <data name="McpTool_SearchGachaPools" xml:space="preserve">
+    <value>搜索卡池期数</value>
+  </data>
+  <data name="McpTool_SearchGachaPoolsCaption" xml:space="preserve">
+    <value>按版本、卡池名称或 UP 物品搜索历史卡池期数，并返回该期的抽数与五星结果。</value>
+  </data>
+  <data name="McpTool_GetGachaPoolRecords" xml:space="preserve">
+    <value>查询某期抽卡记录</value>
+  </data>
+  <data name="McpTool_GetGachaPoolRecordsCaption" xml:space="preserve">
+    <value>返回指定卡池期数内的每一条抽卡记录，含保底次数与获得物品统计。</value>
+  </data>
+  <data name="McpTool_GetAchievementOverview" xml:space="preserve">
+    <value>成就总览</value>
+  </data>
+  <data name="McpTool_GetAchievementOverviewCaption" xml:space="preserve">
+    <value>返回成就总数、完成数量、完成进度与原石收益等总览信息。</value>
+  </data>
+  <data name="McpTool_GetAchievementCategories" xml:space="preserve">
+    <value>成就分区进度</value>
+  </data>
+  <data name="McpTool_GetAchievementCategoriesCaption" xml:space="preserve">
+    <value>返回各成就分区的完成进度，可按分区名称筛选。</value>
+  </data>
+  <data name="McpTool_SearchAchievements" xml:space="preserve">
+    <value>搜索成就</value>
+  </data>
+  <data name="McpTool_SearchAchievementsCaption" xml:space="preserve">
+    <value>按成就 ID、名称关键词、分区、版本或完成状态搜索成就，返回具体完成状态与进度。</value>
+  </data>
+  <data name="TranslatePluginContentTitle" xml:space="preserve">
+    <value>翻译插件内容</value>
+  </data>
+  <data name="TranslatePluginContentCaption" xml:space="preserve">
+    <value>使用在线翻译服务将插件简介与配置项名称翻译为当前界面语言（需要联网）。</value>
+  </data>
+  <data name="PluginConfigGuard_Title" xml:space="preserve">
+    <value>插件配置校验</value>
+  </data>
+  <data name="PluginConfigGuard_Caption" xml:space="preserve">
+    <value>修改主插件配置时，按官方 config.ini 自动校正多余或缺失的配置项</value>
+  </data>
+  <data name="PluginConfigGuard_CaptionBypassed" xml:space="preserve">
+    <value>已临时关闭校验，{0} 后自动恢复</value>
+  </data>
+  <data name="PluginConfigGuard_CaptionExempt" xml:space="preserve">
+    <value>开发版与预览版不启用配置校验</value>
+  </data>
+  <data name="PluginConfigGuard_NeedDevAuth" xml:space="preserve">
+    <value>只有已通过开发者认证的用户才能临时关闭配置校验</value>
+  </data>
+  <data name="PluginConfigGuard_BypassStarted" xml:space="preserve">
+    <value>本次运行内 10 分钟内不再校验配置，到期后自动恢复</value>
+  </data>
+  <data name="PluginConfigGuard_BypassEnded" xml:space="preserve">
+    <value>临时关闭已到期，修改配置时会重新校验</value>
+  </data>
+  <data name="PluginConfigGuard_RepairedTitle" xml:space="preserve">
+    <value>插件配置已自动校正</value>
+  </data>
+  <data name="PluginConfigGuard_RepairedMessage" xml:space="preserve">
+    <value>新增 {0} 个配置项，移除 {1} 个配置项</value>
+  </data>
+  <data name="Settings_Telemetry_Title" xml:space="preserve">
+    <value>使用遥测</value>
+  </data>
+  <data name="Settings_Telemetry_Caption" xml:space="preserve">
+    <value>发送使用情况，用于统计与问题排查</value>
   </data>
 </root>

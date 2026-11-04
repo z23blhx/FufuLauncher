@@ -28,16 +28,16 @@
             <DataTemplate x:Key="BoolTemplate" x:DataType="viewmodels:PluginSettingItem">
                 <StackPanel Width="240" HorizontalAlignment="Left">
                     <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,0,8">
-                        <TextBlock Text="{x:Bind DisplayName}" FontSize="12" Opacity="0.9" VerticalAlignment="Center" />
-                        <Button Visibility="{x:Bind HelpVisibility, Mode=OneWay}" Content="&#xE9CE;"
-                                FontFamily="Segoe Fluent Icons" FontSize="12" Width="20" Height="20" MinWidth="0"
-                                MinHeight="0" Padding="0" CornerRadius="10" Background="Transparent"
-                                BorderThickness="0" Opacity="0.5" VerticalAlignment="Center"
+                        <TextBlock Text="{x:Bind DisplayName, Mode=OneWay}" FontSize="12" Opacity="0.9"
+                                   MaxWidth="176" VerticalAlignment="Center" />
+                        <Button Visibility="{x:Bind HelpVisibility, Mode=OneWay}" Content="&#xE9CE;" FontFamily="Segoe Fluent Icons"
+                                Style="{StaticResource PluginSettingActionButtonStyle}"
                                 ToolTipService.ToolTip="{helpers:Loc Key=ViewHelpTooltip}">
                             <Button.Flyout>
                                 <Flyout Placement="Right" Opened="OnSettingHelpOpened" Closed="OnSettingHelpClosed">
                                     <Flyout.FlyoutPresenterStyle>
                                         <Style TargetType="FlyoutPresenter">
+                                            <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
                                             <Setter Property="Padding" Value="4" />
                                             <Setter Property="CornerRadius" Value="8" />
                                             <Setter Property="MaxWidth" Value="640" />
@@ -64,11 +64,8 @@
                         </Button>
                         <Button Click="OnPinSettingClick"
                                 Tag="{x:Bind}"
-                                FontSize="12" Width="20" Height="20" MinWidth="0" MinHeight="0" Padding="0"
-                                CornerRadius="10"
-                                Background="Transparent" BorderThickness="0"
+                                Style="{StaticResource PluginSettingActionButtonStyle}"
                                 Opacity="{x:Bind PinOpacity, Mode=OneWay}"
-                                VerticalAlignment="Center"
                                 ToolTipService.ToolTip="{x:Bind PinTooltip, Mode=OneWay}">
                             <FontIcon Glyph="{x:Bind PinGlyph, Mode=OneWay}" FontSize="12" />
                         </Button>
@@ -87,16 +84,16 @@
             <DataTemplate x:Key="KeyTemplate" x:DataType="viewmodels:PluginSettingItem">
                 <StackPanel Width="240" HorizontalAlignment="Left">
                     <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,0,8">
-                        <TextBlock Text="{x:Bind DisplayName}" FontSize="12" Opacity="0.9" VerticalAlignment="Center" />
-                        <Button Visibility="{x:Bind HelpVisibility, Mode=OneWay}" Content="&#xE9CE;"
-                                FontFamily="Segoe Fluent Icons" FontSize="12" Width="20" Height="20" MinWidth="0"
-                                MinHeight="0" Padding="0" CornerRadius="10" Background="Transparent"
-                                BorderThickness="0" Opacity="0.5" VerticalAlignment="Center"
+                        <TextBlock Text="{x:Bind DisplayName, Mode=OneWay}" FontSize="12" Opacity="0.9"
+                                   MaxWidth="176" VerticalAlignment="Center" />
+                        <Button Visibility="{x:Bind HelpVisibility, Mode=OneWay}" Content="&#xE9CE;" FontFamily="Segoe Fluent Icons"
+                                Style="{StaticResource PluginSettingActionButtonStyle}"
                                 ToolTipService.ToolTip="{helpers:Loc Key=ViewHelpTooltip}">
                             <Button.Flyout>
                                 <Flyout Placement="Right" Opened="OnSettingHelpOpened" Closed="OnSettingHelpClosed">
                                     <Flyout.FlyoutPresenterStyle>
                                         <Style TargetType="FlyoutPresenter">
+                                            <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
                                             <Setter Property="Padding" Value="4" />
                                             <Setter Property="CornerRadius" Value="8" />
                                             <Setter Property="MaxWidth" Value="640" />
@@ -123,11 +120,8 @@
                         </Button>
                         <Button Click="OnPinSettingClick"
                                 Tag="{x:Bind}"
-                                FontSize="12" Width="20" Height="20" MinWidth="0" MinHeight="0" Padding="0"
-                                CornerRadius="10"
-                                Background="Transparent" BorderThickness="0"
+                                Style="{StaticResource PluginSettingActionButtonStyle}"
                                 Opacity="{x:Bind PinOpacity, Mode=OneWay}"
-                                VerticalAlignment="Center"
                                 ToolTipService.ToolTip="{x:Bind PinTooltip, Mode=OneWay}">
                             <FontIcon Glyph="{x:Bind PinGlyph, Mode=OneWay}" FontSize="12" />
                         </Button>
@@ -157,16 +151,16 @@
             <DataTemplate x:Key="NumberTemplate" x:DataType="viewmodels:PluginSettingItem">
                 <StackPanel Width="240" HorizontalAlignment="Left">
                     <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,0,8">
-                        <TextBlock Text="{x:Bind DisplayName}" FontSize="12" Opacity="0.9" VerticalAlignment="Center" />
-                        <Button Visibility="{x:Bind HelpVisibility, Mode=OneWay}" Content="&#xE9CE;"
-                                FontFamily="Segoe Fluent Icons" FontSize="12" Width="20" Height="20" MinWidth="0"
-                                MinHeight="0" Padding="0" CornerRadius="10" Background="Transparent"
-                                BorderThickness="0" Opacity="0.5" VerticalAlignment="Center"
+                        <TextBlock Text="{x:Bind DisplayName, Mode=OneWay}" FontSize="12" Opacity="0.9"
+                                   MaxWidth="176" VerticalAlignment="Center" />
+                        <Button Visibility="{x:Bind HelpVisibility, Mode=OneWay}" Content="&#xE9CE;" FontFamily="Segoe Fluent Icons"
+                                Style="{StaticResource PluginSettingActionButtonStyle}"
                                 ToolTipService.ToolTip="{helpers:Loc Key=ViewHelpTooltip}">
                             <Button.Flyout>
                                 <Flyout Placement="Right" Opened="OnSettingHelpOpened" Closed="OnSettingHelpClosed">
                                     <Flyout.FlyoutPresenterStyle>
                                         <Style TargetType="FlyoutPresenter">
+                                            <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
                                             <Setter Property="Padding" Value="4" />
                                             <Setter Property="CornerRadius" Value="8" />
                                             <Setter Property="MaxWidth" Value="640" />
@@ -193,11 +187,8 @@
                         </Button>
                         <Button Click="OnPinSettingClick"
                                 Tag="{x:Bind}"
-                                FontSize="12" Width="20" Height="20" MinWidth="0" MinHeight="0" Padding="0"
-                                CornerRadius="10"
-                                Background="Transparent" BorderThickness="0"
+                                Style="{StaticResource PluginSettingActionButtonStyle}"
                                 Opacity="{x:Bind PinOpacity, Mode=OneWay}"
-                                VerticalAlignment="Center"
                                 ToolTipService.ToolTip="{x:Bind PinTooltip, Mode=OneWay}">
                             <FontIcon Glyph="{x:Bind PinGlyph, Mode=OneWay}" FontSize="12" />
                         </Button>
@@ -215,16 +206,16 @@
             <DataTemplate x:Key="StringTemplate" x:DataType="viewmodels:PluginSettingItem">
                 <StackPanel Width="240" HorizontalAlignment="Left">
                     <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,0,8">
-                        <TextBlock Text="{x:Bind DisplayName}" FontSize="12" Opacity="0.9" VerticalAlignment="Center" />
-                        <Button Visibility="{x:Bind HelpVisibility, Mode=OneWay}" Content="&#xE9CE;"
-                                FontFamily="Segoe Fluent Icons" FontSize="12" Width="20" Height="20" MinWidth="0"
-                                MinHeight="0" Padding="0" CornerRadius="10" Background="Transparent"
-                                BorderThickness="0" Opacity="0.5" VerticalAlignment="Center"
+                        <TextBlock Text="{x:Bind DisplayName, Mode=OneWay}" FontSize="12" Opacity="0.9"
+                                   MaxWidth="176" VerticalAlignment="Center" />
+                        <Button Visibility="{x:Bind HelpVisibility, Mode=OneWay}" Content="&#xE9CE;" FontFamily="Segoe Fluent Icons"
+                                Style="{StaticResource PluginSettingActionButtonStyle}"
                                 ToolTipService.ToolTip="{helpers:Loc Key=ViewHelpTooltip}">
                             <Button.Flyout>
                                 <Flyout Placement="Right" Opened="OnSettingHelpOpened" Closed="OnSettingHelpClosed">
                                     <Flyout.FlyoutPresenterStyle>
                                         <Style TargetType="FlyoutPresenter">
+                                            <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
                                             <Setter Property="Padding" Value="4" />
                                             <Setter Property="CornerRadius" Value="8" />
                                             <Setter Property="MaxWidth" Value="640" />
@@ -251,11 +242,8 @@
                         </Button>
                         <Button Click="OnPinSettingClick"
                                 Tag="{x:Bind}"
-                                FontSize="12" Width="20" Height="20" MinWidth="0" MinHeight="0" Padding="0"
-                                CornerRadius="10"
-                                Background="Transparent" BorderThickness="0"
+                                Style="{StaticResource PluginSettingActionButtonStyle}"
                                 Opacity="{x:Bind PinOpacity, Mode=OneWay}"
-                                VerticalAlignment="Center"
                                 ToolTipService.ToolTip="{x:Bind PinTooltip, Mode=OneWay}">
                             <FontIcon Glyph="{x:Bind PinGlyph, Mode=OneWay}" FontSize="12" />
                         </Button>
@@ -491,7 +479,8 @@
                                 HorizontalAlignment="Right" Margin="0,0,24,0">
                         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Right">
                             <TextBlock Text="{x:Bind ViewModel.PluginDeveloper, Mode=OneWay}" FontSize="12"
-                                       FontWeight="SemiBold" HorizontalAlignment="Right" Margin="0,0,0,4" />
+                                       FontWeight="SemiBold" HorizontalAlignment="Right" Margin="0,0,0,4"
+                                       MaxWidth="260" />
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                                 <TextBlock Text="{helpers:Loc Key=ModifiedDateLabel}" FontSize="12" Opacity="0.6" />
                                 <TextBlock Text="{x:Bind ViewModel.LastModifiedDate, Mode=OneWay}" FontSize="12"
@@ -505,7 +494,7 @@
                                 ToolTipService.ToolTip="安装平台代码签名证书（可随时在设置中卸载）"
                                 Click="OnInstallSignatureClick">
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <FontIcon Glyph="&#xE8D7;" FontSize="13" />
+                                <FontIcon FontFamily="{StaticResource FluentIconsFont}" Glyph="&#xF27E;" FontSize="16.25" />
                                 <TextBlock Text="安装签名" FontSize="12" />
                             </StackPanel>
                         </Button>
@@ -520,6 +509,7 @@
                                 <Flyout Placement="BottomEdgeAlignedRight" Opening="OnLaunchConfigurationFlyoutOpening">
                                     <Flyout.FlyoutPresenterStyle>
                                         <Style TargetType="FlyoutPresenter">
+                                            <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
                                             <Setter Property="Padding" Value="20" />
                                             <Setter Property="CornerRadius" Value="8" />
                                             <Setter Property="MaxWidth" Value="900" />
@@ -580,7 +570,6 @@
         <Grid x:Name="SettingsBodyViewport" Grid.Row="1">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
@@ -592,16 +581,7 @@
                            AutomationProperties.LiveSetting="Polite" />
             </StackPanel>
 
-            <InfoBar Grid.Row="1" IsOpen="{x:Bind ViewModel.HasConfigurationLoadError, Mode=TwoWay}"
-                     Title="{helpers:Loc Key=Settings_ConfigReadFailed}"
-                     Message="{x:Bind ViewModel.ConfigurationLoadError, Mode=OneWay}"
-                     Severity="Error" Margin="0,0,0,16">
-                <InfoBar.ActionButton>
-                    <Button Content="{helpers:Loc Key=PluginStoreRetry}" Click="OnRetryConfigurationClick" />
-                </InfoBar.ActionButton>
-            </InfoBar>
-
-            <Grid x:Name="SettingsViewport" Grid.Row="2">
+            <Grid x:Name="SettingsViewport" Grid.Row="1">
                 <ContentControl x:Name="SettingsContent"
                                 IsEnabled="{x:Bind ViewModel.IsSettingsInteractable, Mode=OneWay}"
                                 HorizontalContentAlignment="Stretch"
@@ -666,7 +646,7 @@
                                                             ToolTipService.ToolTip="{helpers:Loc Key=SwitchPresetTooltip}">
                                                         <Button.ContextFlyout>
                                                             <MenuFlyout>
-                                                                <MenuFlyoutItem Text="{helpers:Loc Key=Preset_Rename}"
+                                                                <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="{helpers:Loc Key=Preset_Rename}"
                                                                         Tag="{x:Bind}"
                                                                         Click="OnRenamePresetClick" />
                                                             </MenuFlyout>
@@ -711,23 +691,8 @@
                             </Grid>
                         </GridView.Header>
                         <GridView.GroupStyle>
-                            <GroupStyle HidesIfEmpty="True">
-                                <GroupStyle.HeaderContainerStyle>
-                                    <Style TargetType="GridViewHeaderItem">
-                                        <Setter Property="Padding" Value="0" />
-                                        <Setter Property="Margin" Value="0" />
-                                        <Setter Property="MinHeight" Value="0" />
-                                        <Setter Property="Template">
-                                            <Setter.Value>
-                                                <ControlTemplate TargetType="GridViewHeaderItem">
-                                                    <ContentPresenter Content="{TemplateBinding Content}"
-                                                                      ContentTemplate="{TemplateBinding ContentTemplate}"
-                                                                      HorizontalAlignment="Stretch" />
-                                                </ControlTemplate>
-                                            </Setter.Value>
-                                        </Setter>
-                                    </Style>
-                                </GroupStyle.HeaderContainerStyle>
+                            <GroupStyle HidesIfEmpty="True"
+                                        HeaderContainerStyle="{StaticResource PluginSettingGroupHeaderStyle}">
                                 <GroupStyle.HeaderTemplate>
                                     <DataTemplate x:DataType="viewmodels:PluginSettingsGroup">
                                         <Rectangle Height="1" Margin="0,0,0,24"
@@ -815,6 +780,26 @@
             </Grid>
         </Grid>
 
+        <Grid x:Name="ConfigurationErrorOverlay" Grid.RowSpan="2"
+              Visibility="{x:Bind ViewModel.HasConfigurationLoadError, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                        MaxWidth="600" Margin="24" Spacing="12">
+                <InfoBar FontFamily="{StaticResource AppGlobalFont}" IsOpen="{x:Bind ViewModel.HasConfigurationLoadError, Mode=OneWay}"
+                         Title="{helpers:Loc Key=Settings_ConfigReadFailed}"
+                         Message="{x:Bind ViewModel.ConfigurationLoadError, Mode=OneWay}"
+                         Severity="Error" IsClosable="False"
+                         AutomationProperties.LiveSetting="Assertive">
+                    <InfoBar.ActionButton>
+                        <Button Content="{helpers:Loc Key=PluginStoreRetry}" Click="OnRetryConfigurationClick" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
+                <InfoBar FontFamily="{StaticResource AppGlobalFont}" IsOpen="{x:Bind ViewModel.HasConfigurationFileLockProcesses, Mode=OneWay}"
+                         Title="{helpers:Loc Key=Plugin_FileLocked_Title}"
+                         Message="{x:Bind ViewModel.ConfigurationFileLockProcesses, Mode=OneWay}"
+                         Severity="Informational" IsClosable="False"
+                         AutomationProperties.LiveSetting="Polite" />
+            </StackPanel>
+        </Grid>
 
     </Grid>
 </Page>

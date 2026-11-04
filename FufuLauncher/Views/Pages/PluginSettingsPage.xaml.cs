@@ -80,9 +80,6 @@ public sealed partial class PluginSettingsPage : Page
             if (!IsLoaded) return;
         }
 
-        await VerifyFpsPluginHashAsync();
-        if (!IsLoaded) return;
-
         await CheckAndShowFpsWarningAsync();
         if (!IsLoaded) return;
 
@@ -193,7 +190,7 @@ public sealed partial class PluginSettingsPage : Page
     {
         if (IsLoaded)
         {
-            ViewModel.LoadConfiguration();
+            ViewModel.RetryConfigurationLoad();
         }
     }
 
@@ -216,7 +213,8 @@ public sealed partial class PluginSettingsPage : Page
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"[PluginSettings] 跳转签名安装失败: {ex.Message}");
+            DebugLog.Info("PluginSettingsPage",
+                $"[PluginSettings] Failed to navigate to signature install: {ex.Message}");
         }
     }
 

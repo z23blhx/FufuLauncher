@@ -1674,7 +1674,7 @@ Voulez-vous accéder au site officiel de Microsoft pour la télécharger et l'in
     <value>Actualités</value>
   </data>
   <data name="Home_CheckinCard" xml:space="preserve">
-    <value>Check-in Genshin</value>
+    <value>Check-in</value>
   </data>
   <data name="Home_RefreshCookie" xml:space="preserve">
     <value>Actualiser le Token</value>
@@ -1686,7 +1686,7 @@ Voulez-vous accéder au site officiel de Microsoft pour la télécharger et l'in
     <value>Calendrier des récompenses</value>
   </data>
   <data name="Home_DailyNotesCard" xml:space="preserve">
-    <value>Carnet Genshin</value>
+    <value>Carnet</value>
   </data>
   <data name="Home_RefreshNotes" xml:space="preserve">
     <value>Actualiser le carnet</value>
@@ -1738,6 +1738,9 @@ Voulez-vous accéder au site officiel de Microsoft pour la télécharger et l'in
   </data>
   <data name="Home_WidgetBBS" xml:space="preserve">
     <value>Données de combat</value>
+  </data>
+  <data name="Home_CalculatorTooltip" xml:space="preserve">
+    <value>Calculateur d'amélioration : Calculez les matériaux nécessaires à l'amélioration des personnages et des armes</value>
   </data>
   <data name="Home_AddWidget" xml:space="preserve">
     <value>Ajouter un widget</value>
@@ -2089,6 +2092,15 @@ Voulez-vous accéder au site officiel de Microsoft pour la télécharger et l'in
   </data>
   <data name="LoginQR_RefreshQR" xml:space="preserve">
     <value>Actualiser le QR code</value>
+  </data>
+  <data name="LoginQR_AutoRefreshHint" xml:space="preserve">
+    <value>Le QR code est actualisé automatiquement toutes les 60 secondes</value>
+  </data>
+  <data name="LoginQR_AutoRefreshed" xml:space="preserve">
+    <value>Le QR code a été actualisé automatiquement. Veuillez le scanner à nouveau.</value>
+  </data>
+  <data name="LoginQR_AutoRefreshPaused" xml:space="preserve">
+    <value>Actualisation automatique en pause. Cliquez sur « Actualiser le QR code ».</value>
   </data>
   <data name="LoginQR_WebLoginWarning" xml:space="preserve">
     <value>Attention : la connexion Web Passeport ne permet pas d'obtenir le Stoken, certaines fonctionnalités seront indisponibles.</value>
@@ -5084,7 +5096,7 @@ Rapport : {0}</value>
     <value>Installer</value>
   </data>
   <data name="PluginStoreInstalled" xml:space="preserve">
-    <value>Installé</value>
+    <value>Désinstaller</value>
   </data>
   <data name="PluginStoreUpdate" xml:space="preserve">
     <value>Mettre à jour</value>
@@ -5753,6 +5765,12 @@ Réessayez avec un autre nœud ou utilisez la source officielle directe.</value>
   <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
     <value>Get Plugins</value>
   </data>
+  <data name="PluginPage_ListViewTooltip" xml:space="preserve">
+    <value>Vue liste</value>
+  </data>
+  <data name="PluginPage_GridViewTooltip" xml:space="preserve">
+    <value>Vue grille</value>
+  </data>
   <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
     <value>Download / Update Plugin</value>
   </data>
@@ -6389,10 +6407,7 @@ Click the button below to open your browser and download manually.</value>
     <value>Sélectionnez un compte ci-dessous pour configurer ses options de check-in</value>
   </data>
   <data name="Checkin_AccountListCaption" xml:space="preserve">
-    <value>Cochez les comptes à inclure dans le check-in groupé, sélectionnez un compte pour modifier ses options, et faites glisser pour réorganiser</value>
-  </data>
-  <data name="Checkin_DragToReorder" xml:space="preserve">
-    <value>Faites glisser pour modifier l'ordre de check-in</value>
+    <value>Cochez les comptes à inclure dans le check-in groupé, sélectionnez un compte pour modifier ses options</value>
   </data>
   <data name="Label_ShortcutName" xml:space="preserve">
     <value>Nom du raccourci</value>
@@ -8604,5 +8619,554 @@ Détails : {0}</value>
   </data>
   <data name="Gacha_ItemType_Weapon" xml:space="preserve">
     <value>Arme</value>
+  </data>
+  <data name="Account_MenuTitle" xml:space="preserve">
+    <value>Compte</value>
+  </data>
+  <data name="Account_Flyout_CommunityUid" xml:space="preserve">
+    <value>UID communautaire</value>
+  </data>
+  <data name="Account_Flyout_GameUid" xml:space="preserve">
+    <value>UID de jeu</value>
+  </data>
+  <data name="Account_Flyout_Level" xml:space="preserve">
+    <value>Niveau</value>
+  </data>
+  <data name="Account_Flyout_SwitchAccount" xml:space="preserve">
+    <value>Changer de compte</value>
+  </data>
+  <data name="Account_Flyout_SwitchRole" xml:space="preserve">
+    <value>Changer de personnage</value>
+  </data>
+  <data name="BgSourceRandomBackground" xml:space="preserve">
+    <value>Image BlueArchive aléatoire</value>
+  </data>
+  <data name="BgSourceRandomModeAll" xml:space="preserve">
+    <value>Aléatoire global (≈70 % hall, 30 % CG d'histoire)</value>
+  </data>
+  <data name="BgSourceRandomModeHome" xml:space="preserve">
+    <value>Hall des souvenirs</value>
+  </data>
+  <data name="BgSourceRandomModeCg" xml:space="preserve">
+    <value>CG d'histoire</value>
+  </data>
+  <data name="NavImageSources" xml:space="preserve">
+    <value>Image Sources</value>
+  </data>
+  <data name="ImageSource_Title" xml:space="preserve">
+    <value>Image Sources</value>
+  </data>
+  <data name="ImageSource_Subtitle" xml:space="preserve">
+    <value>Choose an image source and preview it. The image shown here is also applied as the main background.</value>
+  </data>
+  <data name="ImageSource_SourceOfficial" xml:space="preserve">
+    <value>Official</value>
+  </data>
+  <data name="ImageSource_SourceRandom" xml:space="preserve">
+    <value>Random BlueArchive</value>
+  </data>
+  <data name="ImageSource_SourceBing" xml:space="preserve">
+    <value>Bing Wallpaper</value>
+  </data>
+  <data name="ImageSource_SourceCustom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="ImageSource_SourceSlideshow" xml:space="preserve">
+    <value>Slideshow</value>
+  </data>
+  <data name="ImageSource_Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="ImageSource_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="ImageSource_Refresh" xml:space="preserve">
+    <value>Next image</value>
+  </data>
+  <data name="ImageSource_RandomScope" xml:space="preserve">
+    <value>Random scope</value>
+  </data>
+  <data name="ImageSource_RandomHint" xml:space="preserve">
+    <value>The arrow buttons load a new random BlueArchive image and apply it to the main background.</value>
+  </data>
+  <data name="ImageSource_BingChangeOnStartup" xml:space="preserve">
+    <value>Changer le fond d’écran Bing au démarrage</value>
+  </data>
+  <data name="ImageSource_BingYear" xml:space="preserve">
+    <value>Année</value>
+  </data>
+  <data name="ImageSource_BingYearAll" xml:space="preserve">
+    <value>Toutes les années</value>
+  </data>
+  <data name="ImageSource_BingOfficial" xml:space="preserve">
+    <value>Officiel</value>
+  </data>
+  <data name="ImageSource_BingHint" xml:space="preserve">
+    <value>Choisissez une année dans les archives Bing. Activez Officiel pour utiliser uniquement les fonds officiels récents.</value>
+  </data>
+  <data name="ImageSource_CustomEmpty" xml:space="preserve">
+    <value>No custom background image selected.</value>
+  </data>
+  <data name="ImageSource_SlideshowEmpty" xml:space="preserve">
+    <value>No slideshow folder selected.</value>
+  </data>
+  <data name="ImageSource_BingEmpty" xml:space="preserve">
+    <value>Failed to load Bing wallpaper. Try again later.</value>
+  </data>
+  <data name="ImageSource_InvalidApiUrl" xml:space="preserve">
+    <value>The official background API URL is invalid. Enter a complete HTTP/HTTPS address.</value>
+  </data>
+  <data name="ImageSource_ApplyApi" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="BackgroundAntialiasTitle" xml:space="preserve">
+    <value>Anticrénelage de l'image</value>
+  </data>
+  <data name="BackgroundAntialiasCaption" xml:space="preserve">
+    <value>Lisse les bords de l'image d'arrière-plan principale. Désactivé par défaut.</value>
+  </data>
+  <data name="BackgroundAntialiasStrengthTitle" xml:space="preserve">
+    <value>Intensité de l'anticrénelage</value>
+  </data>
+  <data name="BackgroundAntialiasStrengthCaption" xml:space="preserve">
+    <value>Des valeurs plus élevées lissent davantage les bords.</value>
+  </data>
+  <data name="ImageSource_RandomPinLocal" xml:space="preserve">
+    <value>Épingler l'image actuelle en local</value>
+  </data>
+  <data name="ImageSource_RandomPinLocalHint" xml:space="preserve">
+    <value>Enregistre l'image actuelle en local et affiche uniquement cette image. Aucune nouvelle image n'est téléchargée.</value>
+  </data>
+  <data name="ImageSource_RandomPinFailed" xml:space="preserve">
+    <value>Aucune image d'arrière-plan aléatoire actuelle n'est disponible à enregistrer.</value>
+  </data>
+  <data name="SectionMcp" xml:space="preserve">
+    <value>Interface ouverte</value>
+  </data>
+  <data name="Mcp_RowTitle" xml:space="preserve">
+    <value>Interface MCP</value>
+  </data>
+  <data name="Mcp_RowCaption" xml:space="preserve">
+    <value>Point d'accès d'automatisation LAN, désactivé par défaut.</value>
+  </data>
+  <data name="Mcp_OpenButton" xml:space="preserve">
+    <value>Configurer</value>
+  </data>
+  <data name="Mcp_WindowTitle" xml:space="preserve">
+    <value>Interface MCP</value>
+  </data>
+  <data name="Mcp_ServiceSection" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="Mcp_EnableTitle" xml:space="preserve">
+    <value>Activer le service MCP</value>
+  </data>
+  <data name="Mcp_EnableCaption" xml:space="preserve">
+    <value>Les appareils du réseau local peuvent alors se connecter au lanceur.</value>
+  </data>
+  <data name="Mcp_SecurityTitle" xml:space="preserve">
+    <value>Réseaux de confiance uniquement</value>
+  </data>
+  <data name="Mcp_SecurityMessage" xml:space="preserve">
+    <value>Activez-le uniquement sur un réseau de confiance et configurez le contrôle d'accès.</value>
+  </data>
+  <data name="Mcp_ErrorTitle" xml:space="preserve">
+    <value>Échec du démarrage du service</value>
+  </data>
+  <data name="Mcp_ServiceStatusSection" xml:space="preserve">
+    <value>État</value>
+  </data>
+  <data name="Mcp_StatusTitle" xml:space="preserve">
+    <value>Adresse de connexion</value>
+  </data>
+  <data name="Mcp_StatusRunning" xml:space="preserve">
+    <value>Service en cours · port {0}</value>
+  </data>
+  <data name="Mcp_StatusEnabledNotRunning" xml:space="preserve">
+    <value>Activé, mais le service ne démarre pas</value>
+  </data>
+  <data name="Mcp_StatusStopped" xml:space="preserve">
+    <value>Service arrêté</value>
+  </data>
+  <data name="Mcp_EndpointPending" xml:space="preserve">
+    <value>Disponible sur http://&lt;IP LAN&gt;:{0}/mcp</value>
+  </data>
+  <data name="Mcp_PortTitle" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="Mcp_PortCaption" xml:space="preserve">
+    <value>Plage 1024 à 65535. Le service redémarre après modification.</value>
+  </data>
+  <data name="Mcp_TokenTitle" xml:space="preserve">
+    <value>Jeton d'accès</value>
+  </data>
+  <data name="Mcp_TokenCaption" xml:space="preserve">
+    <value>Les clients doivent envoyer ce jeton dans Authorization: Bearer.</value>
+  </data>
+  <data name="Mcp_Copy" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="Mcp_Regenerate" xml:space="preserve">
+    <value>Régénérer</value>
+  </data>
+  <data name="Mcp_ToolsSection" xml:space="preserve">
+    <value>Outils</value>
+  </data>
+  <data name="Mcp_ToolsCaption" xml:space="preserve">
+    <value>Les outils désactivés ne peuvent pas être appelés.</value>
+  </data>
+  <data name="Mcp_CategoryPlugins" xml:space="preserve">
+    <value>Plugins</value>
+  </data>
+  <data name="Mcp_CategoryGame" xml:space="preserve">
+    <value>Jeu</value>
+  </data>
+  <data name="Mcp_CategoryInterface" xml:space="preserve">
+    <value>Interface</value>
+  </data>
+  <data name="Mcp_CategorySystem" xml:space="preserve">
+    <value>Système</value>
+  </data>
+  <data name="McpTool_ListPlugins" xml:space="preserve">
+    <value>Lister les plugins installés</value>
+  </data>
+  <data name="McpTool_ListPluginsCaption" xml:space="preserve">
+    <value>Afficher les plugins officiels et tiers avec leur état et le chemin de configuration.</value>
+  </data>
+  <data name="McpTool_SetPluginEnabled" xml:space="preserve">
+    <value>Activer ou désactiver un plugin</value>
+  </data>
+  <data name="McpTool_SetPluginEnabledCaption" xml:space="preserve">
+    <value>Basculer les plugins officiels et tiers par dossier, nom ou fichier.</value>
+  </data>
+  <data name="McpTool_GetPluginConfig" xml:space="preserve">
+    <value>Lire la configuration d'un plugin</value>
+  </data>
+  <data name="McpTool_GetPluginConfigCaption" xml:space="preserve">
+    <value>Afficher les options configurables et leurs valeurs actuelles.</value>
+  </data>
+  <data name="McpTool_SetPluginConfig" xml:space="preserve">
+    <value>Modifier la configuration d'un plugin</value>
+  </data>
+  <data name="McpTool_SetPluginConfigCaption" xml:space="preserve">
+    <value>Modifier uniquement les options existantes ; le fichier n'est jamais édité.</value>
+  </data>
+  <data name="McpTool_SearchPluginStore" xml:space="preserve">
+    <value>Rechercher dans la boutique de plugins</value>
+  </data>
+  <data name="McpTool_SearchPluginStoreCaption" xml:space="preserve">
+    <value>Rechercher des plugins par mot-clé ou catégorie.</value>
+  </data>
+  <data name="McpTool_InstallPlugin" xml:space="preserve">
+    <value>Installer un plugin</value>
+  </data>
+  <data name="McpTool_InstallPluginCaption" xml:space="preserve">
+    <value>Installer depuis la boutique, un fichier local ou une URL ; suivi et annulation possibles.</value>
+  </data>
+  <data name="McpTool_GetGameStatus" xml:space="preserve">
+    <value>État du jeu</value>
+  </data>
+  <data name="McpTool_GetGameStatusCaption" xml:space="preserve">
+    <value>Chemin du jeu, état d'exécution, serveur et version.</value>
+  </data>
+  <data name="McpTool_StartGame" xml:space="preserve">
+    <value>Lancer le jeu</value>
+  </data>
+  <data name="McpTool_StartGameCaption" xml:space="preserve">
+    <value>Lancer le jeu avec la configuration de lancement actuelle.</value>
+  </data>
+  <data name="McpTool_StopGame" xml:space="preserve">
+    <value>Arrêter le jeu</value>
+  </data>
+  <data name="McpTool_StopGameCaption" xml:space="preserve">
+    <value>Terminer le processus du jeu en cours.</value>
+  </data>
+  <data name="McpTool_ListServers" xml:space="preserve">
+    <value>Lister les serveurs</value>
+  </data>
+  <data name="McpTool_ListServersCaption" xml:space="preserve">
+    <value>Afficher les schémas de serveur disponibles et le schéma actif.</value>
+  </data>
+  <data name="McpTool_SwitchServer" xml:space="preserve">
+    <value>Changer de serveur</value>
+  </data>
+  <data name="McpTool_SwitchServerCaption" xml:space="preserve">
+    <value>Réécrire les réglages de canal du schéma choisi.</value>
+  </data>
+  <data name="McpTool_OpenPage" xml:space="preserve">
+    <value>Ouvrir une page</value>
+  </data>
+  <data name="McpTool_OpenPageCaption" xml:space="preserve">
+    <value>Naviguer vers une page de la fenêtre principale.</value>
+  </data>
+  <data name="McpTool_OpenToolWindow" xml:space="preserve">
+    <value>Ouvrir une fenêtre d'outil</value>
+  </data>
+  <data name="McpTool_OpenToolWindowCaption" xml:space="preserve">
+    <value>Ouvrir des outils comme l'analyse de gacha, le centre de données ou la calculatrice.</value>
+  </data>
+  <data name="McpTool_SetWindowState" xml:space="preserve">
+    <value>État de la fenêtre</value>
+  </data>
+  <data name="McpTool_SetWindowStateCaption" xml:space="preserve">
+    <value>Agrandir, réduire ou restaurer la fenêtre du lanceur.</value>
+  </data>
+  <data name="McpTool_ReadCrashLog" xml:space="preserve">
+    <value>Lire le journal de plantage</value>
+  </data>
+  <data name="McpTool_ReadCrashLogCaption" xml:space="preserve">
+    <value>Afficher la fin de CrashLog.txt.</value>
+  </data>
+  <data name="McpTool_CheckUpdate" xml:space="preserve">
+    <value>Vérifier les mises à jour</value>
+  </data>
+  <data name="McpTool_CheckUpdateCaption" xml:space="preserve">
+    <value>Interroge seulement le serveur ; le programme de mise à jour n'est jamais lancé.</value>
+  </data>
+  <data name="Mcp_AccessSection" xml:space="preserve">
+    <value>Contrôle d'accès</value>
+  </data>
+  <data name="Mcp_AuthTitle" xml:space="preserve">
+    <value>Exiger une authentification</value>
+  </data>
+  <data name="Mcp_AuthCaption" xml:space="preserve">
+    <value>Les jetons ne sont pas vérifiés si désactivé.</value>
+  </data>
+  <data name="Mcp_AuthOffWarning" xml:space="preserve">
+    <value>Authentification désactivée : tout appareil atteignant cette adresse peut piloter le lanceur.</value>
+  </data>
+  <data name="Mcp_TokenModeTitle" xml:space="preserve">
+    <value>Mode du jeton</value>
+  </data>
+  <data name="Mcp_TokenModeAuto" xml:space="preserve">
+    <value>Généré automatiquement</value>
+  </data>
+  <data name="Mcp_TokenModeCustom" xml:space="preserve">
+    <value>Personnalisé</value>
+  </data>
+  <data name="Mcp_CustomTokenTitle" xml:space="preserve">
+    <value>Jeton personnalisé</value>
+  </data>
+  <data name="Mcp_CustomTokenCaption" xml:space="preserve">
+    <value>16 à 128 caractères : lettres, chiffres et - _ .</value>
+  </data>
+  <data name="Mcp_Save" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="Mcp_TokenInvalid" xml:space="preserve">
+    <value>Jeton invalide : utilisez 16 à 128 lettres, chiffres ou - _ .</value>
+  </data>
+  <data name="Mcp_IpFilterTitle" xml:space="preserve">
+    <value>Activer le filtre IP</value>
+  </data>
+  <data name="Mcp_IpFilterCaption" xml:space="preserve">
+    <value>Cet ordinateur est toujours autorisé.</value>
+  </data>
+  <data name="Mcp_IpModeTitle" xml:space="preserve">
+    <value>Mode de liste</value>
+  </data>
+  <data name="Mcp_IpModeAllow" xml:space="preserve">
+    <value>Liste d'autorisation</value>
+  </data>
+  <data name="Mcp_IpModeDeny" xml:space="preserve">
+    <value>Liste de refus</value>
+  </data>
+  <data name="Mcp_IpRulesTitle" xml:space="preserve">
+    <value>Liste IP</value>
+  </data>
+  <data name="Mcp_IpRulesCaption" xml:space="preserve">
+    <value>Une IP ou un sous-réseau par ligne, par ex. 192.168.1.10 ou 192.168.1.0/24.</value>
+  </data>
+  <data name="Mcp_IpRulesInvalid" xml:space="preserve">
+    <value>Entrées invalides : {0}</value>
+  </data>
+  <data name="Mcp_IpRulesEmpty" xml:space="preserve">
+    <value>Si la liste d'autorisation est vide, seul cet ordinateur peut se connecter.</value>
+  </data>
+  <data name="Mcp_AuditSection" xml:space="preserve">
+    <value>Journal d'audit</value>
+  </data>
+  <data name="Mcp_AuditToggleTitle" xml:space="preserve">
+    <value>Enregistrer le journal d'audit</value>
+  </data>
+  <data name="Mcp_AuditCaption" xml:space="preserve">
+    <value>Session actuelle uniquement.</value>
+  </data>
+  <data name="Mcp_AuditClear" xml:space="preserve">
+    <value>Effacer</value>
+  </data>
+  <data name="Mcp_AuditEmpty" xml:space="preserve">
+    <value>Aucun enregistrement</value>
+  </data>
+  <data name="Mcp_AuditConnections" xml:space="preserve">
+    <value>Connexions</value>
+  </data>
+  <data name="Mcp_AuditCalls" xml:space="preserve">
+    <value>Appels d'outils</value>
+  </data>
+  <data name="Mcp_AuditFailures" xml:space="preserve">
+    <value>Échecs</value>
+  </data>
+  <data name="Mcp_AuditResultSuccess" xml:space="preserve">
+    <value>Succès</value>
+  </data>
+  <data name="Mcp_AuditResultFailure" xml:space="preserve">
+    <value>Échec</value>
+  </data>
+  <data name="Mcp_AuditEventConnect" xml:space="preserve">
+    <value>Connecté</value>
+  </data>
+  <data name="Mcp_AuditEventAuthFailed" xml:space="preserve">
+    <value>Authentification échouée</value>
+  </data>
+  <data name="Mcp_AuditEventIpBlocked" xml:space="preserve">
+    <value>IP bloquée</value>
+  </data>
+  <data name="Mcp_PortInvalid" xml:space="preserve">
+    <value>Le port doit être compris entre {0} et {1}.</value>
+  </data>
+  <data name="Mcp_AuditWindowTitle" xml:space="preserve">
+    <value>Journal d'audit</value>
+  </data>
+  <data name="Mcp_AuditOpenButton" xml:space="preserve">
+    <value>Afficher</value>
+  </data>
+  <data name="Mcp_AuditSummaryFormat" xml:space="preserve">
+    <value>{0} connexions · {1} appels · {2} échecs</value>
+  </data>
+  <data name="Mcp_AuditArchivedCount" xml:space="preserve">
+    <value>{0} entrées archivées</value>
+  </data>
+  <data name="Mcp_AuditOpenFolder" xml:space="preserve">
+    <value>Ouvrir le dossier d'archives</value>
+  </data>
+  <data name="Mcp_AuditArchiveHint" xml:space="preserve">
+    <value>Au-delà de {0} entrées, l'archive texte se fait automatiquement.</value>
+  </data>
+  <data name="McpTool_GetInstallStatus" xml:space="preserve">
+    <value>État de l'installation</value>
+  </data>
+  <data name="McpTool_GetInstallStatusCaption" xml:space="preserve">
+    <value>Suivre l'état d'une installation lancée par install_plugin.</value>
+  </data>
+  <data name="McpTool_CancelInstall" xml:space="preserve">
+    <value>Annuler l'installation</value>
+  </data>
+  <data name="McpTool_CancelInstallCaption" xml:space="preserve">
+    <value>Annuler une installation en cours ou en attente et fermer la fenêtre de vérification.</value>
+  </data>
+  <data name="PluginGameVersion_Blocked_Format" xml:space="preserve">
+    <value>La version du jeu {0} n'est pas couverte par l'exigence du plugin : {1}</value>
+  </data>
+  <data name="PluginGameVersion_Malformed_Format" xml:space="preserve">
+    <value>L'exigence de version de jeu dans le config.ini du plugin est illisible : {0} (fragment non reconnu : {1})</value>
+  </data>
+  <data name="PluginGameVersion_BlockedTitle" xml:space="preserve">
+    <value>Le plugin est incompatible avec la version actuelle du jeu</value>
+  </data>
+  <data name="Settings_IgnoreGameVersion_Title" xml:space="preserve">
+    <value>Ignorer les restrictions de version des plugins</value>
+  </data>
+  <data name="Settings_IgnoreGameVersion_Caption" xml:space="preserve">
+    <value>Une fois activé, les plugins ne sont plus désactivés automatiquement ni bloqués à l'activation selon la version de jeu déclarée. Un plugin incompatible peut faire planter le jeu ; agissez avec prudence.</value>
+  </data>
+  <data name="PluginGameVersion_Supported_Format" xml:space="preserve">
+    <value>Prend en charge {0}</value>
+  </data>
+  <data name="PluginGameVersion_CardUnsupported_Format" xml:space="preserve">
+    <value>Version {0} non prise en charge</value>
+  </data>
+  <data name="PluginGameVersion_CardMalformed" xml:space="preserve">
+    <value>Exigence de version invalide</value>
+  </data>
+  <data name="TrayCheckin" xml:space="preserve">
+    <value>Check-in</value>
+  </data>
+  <data name="TrayMcp" xml:space="preserve">
+    <value>MCP Management</value>
+  </data>
+  <data name="Mcp_CategoryPlayer" xml:space="preserve">
+    <value>Données du joueur</value>
+  </data>
+  <data name="McpTool_GetGachaRecords" xml:space="preserve">
+    <value>Interroger l'historique des voeux</value>
+  </data>
+  <data name="McpTool_GetGachaRecordsCaption" xml:space="preserve">
+    <value>Interroge l'historique des voeux stocké localement par bannière, rareté, nom d'objet et période. Renvoie une page d'entrées et un résumé.</value>
+  </data>
+  <data name="McpTool_GetGachaOverview" xml:space="preserve">
+    <value>Aperçu de l'analyse des voeux</value>
+  </data>
+  <data name="McpTool_GetGachaOverviewCaption" xml:space="preserve">
+    <value>Renvoie un aperçu de l'historique des voeux : nombre de voeux, répartition des raretés, coût en primogemmes, statistiques de pitié, statistiques par bannière et derniers voeux cinq étoiles.</value>
+  </data>
+  <data name="McpTool_SearchGachaPools" xml:space="preserve">
+    <value>Rechercher des périodes de bannière</value>
+  </data>
+  <data name="McpTool_SearchGachaPoolsCaption" xml:space="preserve">
+    <value>Recherche les périodes de bannière passées par version, nom de bannière ou objet mis en avant, avec les voeux et les résultats cinq étoiles de chaque période.</value>
+  </data>
+  <data name="McpTool_GetGachaPoolRecords" xml:space="preserve">
+    <value>Historique des voeux d'une période</value>
+  </data>
+  <data name="McpTool_GetGachaPoolRecordsCaption" xml:space="preserve">
+    <value>Renvoie chaque voeu d'une période de bannière, avec les compteurs de pitié et le total des objets obtenus.</value>
+  </data>
+  <data name="McpTool_GetAchievementOverview" xml:space="preserve">
+    <value>Aperçu des succès</value>
+  </data>
+  <data name="McpTool_GetAchievementOverviewCaption" xml:space="preserve">
+    <value>Renvoie le nombre total et le nombre de succès terminés, le taux d'achèvement global et les récompenses en primogemmes.</value>
+  </data>
+  <data name="McpTool_GetAchievementCategories" xml:space="preserve">
+    <value>Progression par catégorie de succès</value>
+  </data>
+  <data name="McpTool_GetAchievementCategoriesCaption" xml:space="preserve">
+    <value>Renvoie la progression de chaque catégorie de succès. Le nom d'une catégorie peut être filtré.</value>
+  </data>
+  <data name="McpTool_SearchAchievements" xml:space="preserve">
+    <value>Rechercher des succès</value>
+  </data>
+  <data name="McpTool_SearchAchievementsCaption" xml:space="preserve">
+    <value>Recherche les succès par identifiant, mot-clé du titre, catégorie, version ou état d'achèvement et renvoie l'état et la progression exacts.</value>
+  </data>
+  <data name="TranslatePluginContentTitle" xml:space="preserve">
+    <value>Traduire le contenu des plugins</value>
+  </data>
+  <data name="TranslatePluginContentCaption" xml:space="preserve">
+    <value>Traduire les descriptions des plugins et les noms des options de configuration dans la langue de l'application via le service de traduction en ligne (connexion Internet requise).</value>
+  </data>
+  <data name="PluginConfigGuard_Title" xml:space="preserve">
+    <value>Vérification de la configuration du plugin</value>
+  </data>
+  <data name="PluginConfigGuard_Caption" xml:space="preserve">
+    <value>Les options en trop ou manquantes sont corrigées selon le config.ini officiel à chaque modification de la configuration du plugin principal</value>
+  </data>
+  <data name="PluginConfigGuard_CaptionBypassed" xml:space="preserve">
+    <value>Vérification suspendue, reprise dans {0}</value>
+  </data>
+  <data name="PluginConfigGuard_CaptionExempt" xml:space="preserve">
+    <value>La vérification est désactivée dans les versions de développement et d'aperçu</value>
+  </data>
+  <data name="PluginConfigGuard_NeedDevAuth" xml:space="preserve">
+    <value>Seuls les utilisateurs vérifiés comme développeurs peuvent désactiver temporairement la vérification</value>
+  </data>
+  <data name="PluginConfigGuard_BypassStarted" xml:space="preserve">
+    <value>La vérification est suspendue pendant 10 minutes dans cette session, puis reprend automatiquement</value>
+  </data>
+  <data name="PluginConfigGuard_BypassEnded" xml:space="preserve">
+    <value>La suspension a expiré ; les modifications de configuration sont de nouveau vérifiées</value>
+  </data>
+  <data name="PluginConfigGuard_RepairedTitle" xml:space="preserve">
+    <value>Configuration du plugin corrigée</value>
+  </data>
+  <data name="PluginConfigGuard_RepairedMessage" xml:space="preserve">
+    <value>{0} option(s) ajoutée(s), {1} option(s) supprimée(s)</value>
+  </data>
+  <data name="Settings_Telemetry_Title" xml:space="preserve">
+    <value>Utiliser la télémétrie</value>
+  </data>
+  <data name="Settings_Telemetry_Caption" xml:space="preserve">
+    <value>Envoyer des informations d'utilisation pour les statistiques et le dépannage</value>
   </data>
 </root>

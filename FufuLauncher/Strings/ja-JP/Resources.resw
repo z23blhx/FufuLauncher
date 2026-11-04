@@ -1686,7 +1686,7 @@ MicrosoftのWebサイトからダウンロードしてインストールしま�
     <value>報酬カレンダー</value>
   </data>
   <data name="Home_DailyNotesCard" xml:space="preserve">
-    <value>原神メモ</value>
+    <value>メモ</value>
   </data>
   <data name="Home_RefreshNotes" xml:space="preserve">
     <value>メモを更新</value>
@@ -1738,6 +1738,9 @@ MicrosoftのWebサイトからダウンロードしてインストールしま�
   </data>
   <data name="Home_WidgetBBS" xml:space="preserve">
     <value>戦績</value>
+  </data>
+  <data name="Home_CalculatorTooltip" xml:space="preserve">
+    <value>計算機：キャラクターと武器の育成に必要な素材を計算</value>
   </data>
   <data name="Home_AddWidget" xml:space="preserve">
     <value>ウィジェット追加</value>
@@ -2089,6 +2092,15 @@ MicrosoftのWebサイトからダウンロードしてインストールしま�
   </data>
   <data name="LoginQR_RefreshQR" xml:space="preserve">
     <value>QRコードを更新</value>
+  </data>
+  <data name="LoginQR_AutoRefreshHint" xml:space="preserve">
+    <value>QRコードは60秒ごとに自動更新されます</value>
+  </data>
+  <data name="LoginQR_AutoRefreshed" xml:space="preserve">
+    <value>QRコードを自動更新しました。もう一度スキャンしてください</value>
+  </data>
+  <data name="LoginQR_AutoRefreshPaused" xml:space="preserve">
+    <value>自動更新を停止しました。「QRコードを更新」をクリックしてください</value>
   </data>
   <data name="LoginQR_WebLoginWarning" xml:space="preserve">
     <value>注意: WebパスポートログインではStokenを取得できません。一部機能が利用不可になります。</value>
@@ -5085,7 +5097,7 @@ UIGF v4.x/3.0/2.x</value>
     <value>インストール</value>
   </data>
   <data name="PluginStoreInstalled" xml:space="preserve">
-    <value>インストール済み</value>
+    <value>アンインストール</value>
   </data>
   <data name="PluginStoreUpdate" xml:space="preserve">
     <value>更新</value>
@@ -5754,6 +5766,12 @@ UIGF v4.x/3.0/2.x</value>
   <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
     <value>Get Plugins</value>
   </data>
+  <data name="PluginPage_ListViewTooltip" xml:space="preserve">
+    <value>リスト表示</value>
+  </data>
+  <data name="PluginPage_GridViewTooltip" xml:space="preserve">
+    <value>グリッド表示</value>
+  </data>
   <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
     <value>Download / Update Plugin</value>
   </data>
@@ -6390,10 +6408,7 @@ Click the button below to open your browser and download manually.</value>
     <value>以下のアカウントを選択してチェックインオプションを設定してください</value>
   </data>
   <data name="Checkin_AccountListCaption" xml:space="preserve">
-    <value>一括チェックインに含めるアカウントにチェックを入れ、アカウントを選択して設定を編集します。ドラッグで順序を変更できます</value>
-  </data>
-  <data name="Checkin_DragToReorder" xml:space="preserve">
-    <value>ドラッグしてチェックイン順序を変更</value>
+    <value>一括チェックインに含めるアカウントにチェックを入れ、アカウントを選択して設定を編集します</value>
   </data>
   <data name="Label_ShortcutName" xml:space="preserve">
     <value>ショートカット名</value>
@@ -8605,5 +8620,554 @@ Bilibiliサーバー対応、MiYouSheログイン不要</value>
   </data>
   <data name="Gacha_ItemType_Weapon" xml:space="preserve">
     <value>武器</value>
+  </data>
+  <data name="Account_MenuTitle" xml:space="preserve">
+    <value>アカウント</value>
+  </data>
+  <data name="Account_Flyout_CommunityUid" xml:space="preserve">
+    <value>コミュニティ UID</value>
+  </data>
+  <data name="Account_Flyout_GameUid" xml:space="preserve">
+    <value>ゲーム UID</value>
+  </data>
+  <data name="Account_Flyout_Level" xml:space="preserve">
+    <value>レベル</value>
+  </data>
+  <data name="Account_Flyout_SwitchAccount" xml:space="preserve">
+    <value>アカウント切替</value>
+  </data>
+  <data name="Account_Flyout_SwitchRole" xml:space="preserve">
+    <value>キャラクター切替</value>
+  </data>
+  <data name="BgSourceRandomBackground" xml:space="preserve">
+    <value>ランダム BlueArchive 画像</value>
+  </data>
+  <data name="BgSourceRandomModeAll" xml:space="preserve">
+    <value>グローバルランダム（約70%ロビー、30%ストーリーCG）</value>
+  </data>
+  <data name="BgSourceRandomModeHome" xml:space="preserve">
+    <value>思い出ロビー</value>
+  </data>
+  <data name="BgSourceRandomModeCg" xml:space="preserve">
+    <value>ストーリーCG</value>
+  </data>
+  <data name="NavImageSources" xml:space="preserve">
+    <value>Image Sources</value>
+  </data>
+  <data name="ImageSource_Title" xml:space="preserve">
+    <value>Image Sources</value>
+  </data>
+  <data name="ImageSource_Subtitle" xml:space="preserve">
+    <value>Choose an image source and preview it. The image shown here is also applied as the main background.</value>
+  </data>
+  <data name="ImageSource_SourceOfficial" xml:space="preserve">
+    <value>Official</value>
+  </data>
+  <data name="ImageSource_SourceRandom" xml:space="preserve">
+    <value>Random BlueArchive</value>
+  </data>
+  <data name="ImageSource_SourceBing" xml:space="preserve">
+    <value>Bing Wallpaper</value>
+  </data>
+  <data name="ImageSource_SourceCustom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="ImageSource_SourceSlideshow" xml:space="preserve">
+    <value>Slideshow</value>
+  </data>
+  <data name="ImageSource_Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="ImageSource_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="ImageSource_Refresh" xml:space="preserve">
+    <value>Next image</value>
+  </data>
+  <data name="ImageSource_RandomScope" xml:space="preserve">
+    <value>Random scope</value>
+  </data>
+  <data name="ImageSource_RandomHint" xml:space="preserve">
+    <value>The arrow buttons load a new random BlueArchive image and apply it to the main background.</value>
+  </data>
+  <data name="ImageSource_BingChangeOnStartup" xml:space="preserve">
+    <value>起動時にBingの壁紙を変更</value>
+  </data>
+  <data name="ImageSource_BingYear" xml:space="preserve">
+    <value>年</value>
+  </data>
+  <data name="ImageSource_BingYearAll" xml:space="preserve">
+    <value>すべての年</value>
+  </data>
+  <data name="ImageSource_BingOfficial" xml:space="preserve">
+    <value>公式</value>
+  </data>
+  <data name="ImageSource_BingHint" xml:space="preserve">
+    <value>Bing アーカイブから年を選択します。「公式」をオンにすると最新の公式壁紙のみを使用します。</value>
+  </data>
+  <data name="ImageSource_CustomEmpty" xml:space="preserve">
+    <value>No custom background image selected.</value>
+  </data>
+  <data name="ImageSource_SlideshowEmpty" xml:space="preserve">
+    <value>No slideshow folder selected.</value>
+  </data>
+  <data name="ImageSource_BingEmpty" xml:space="preserve">
+    <value>Failed to load Bing wallpaper. Try again later.</value>
+  </data>
+  <data name="ImageSource_InvalidApiUrl" xml:space="preserve">
+    <value>The official background API URL is invalid. Enter a complete HTTP/HTTPS address.</value>
+  </data>
+  <data name="ImageSource_ApplyApi" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="BackgroundAntialiasTitle" xml:space="preserve">
+    <value>画像アンチエイリアス</value>
+  </data>
+  <data name="BackgroundAntialiasCaption" xml:space="preserve">
+    <value>メイン背景画像の輪郭を滑らかにします。既定ではオフです。</value>
+  </data>
+  <data name="BackgroundAntialiasStrengthTitle" xml:space="preserve">
+    <value>アンチエイリアス強度</value>
+  </data>
+  <data name="BackgroundAntialiasStrengthCaption" xml:space="preserve">
+    <value>値を大きくするほど輪郭が滑らかになります。</value>
+  </data>
+  <data name="ImageSource_RandomPinLocal" xml:space="preserve">
+    <value>現在の画像をローカルに固定</value>
+  </data>
+  <data name="ImageSource_RandomPinLocalHint" xml:space="preserve">
+    <value>現在の画像をローカルに保存し、その画像だけを表示します。新しい画像はダウンロードされません。</value>
+  </data>
+  <data name="ImageSource_RandomPinFailed" xml:space="preserve">
+    <value>保存できる現在のランダム背景画像がありません。</value>
+  </data>
+  <data name="SectionMcp" xml:space="preserve">
+    <value>オープンインターフェース</value>
+  </data>
+  <data name="Mcp_RowTitle" xml:space="preserve">
+    <value>MCP インターフェース</value>
+  </data>
+  <data name="Mcp_RowCaption" xml:space="preserve">
+    <value>LAN 自動化インターフェース（既定はオフ）。</value>
+  </data>
+  <data name="Mcp_OpenButton" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Mcp_WindowTitle" xml:space="preserve">
+    <value>MCP インターフェース</value>
+  </data>
+  <data name="Mcp_ServiceSection" xml:space="preserve">
+    <value>サービス</value>
+  </data>
+  <data name="Mcp_EnableTitle" xml:space="preserve">
+    <value>MCP サービスを有効にする</value>
+  </data>
+  <data name="Mcp_EnableCaption" xml:space="preserve">
+    <value>有効にすると、LAN 内の端末からランチャーに接続できます。</value>
+  </data>
+  <data name="Mcp_SecurityTitle" xml:space="preserve">
+    <value>信頼できるネットワークのみ</value>
+  </data>
+  <data name="Mcp_SecurityMessage" xml:space="preserve">
+    <value>信頼できるネットワークでのみ有効にし、アクセス制御を設定してください。</value>
+  </data>
+  <data name="Mcp_ErrorTitle" xml:space="preserve">
+    <value>サービスの起動に失敗しました</value>
+  </data>
+  <data name="Mcp_ServiceStatusSection" xml:space="preserve">
+    <value>状態</value>
+  </data>
+  <data name="Mcp_StatusTitle" xml:space="preserve">
+    <value>接続アドレス</value>
+  </data>
+  <data name="Mcp_StatusRunning" xml:space="preserve">
+    <value>サービス実行中 · ポート {0}</value>
+  </data>
+  <data name="Mcp_StatusEnabledNotRunning" xml:space="preserve">
+    <value>有効ですがサービスが起動していません</value>
+  </data>
+  <data name="Mcp_StatusStopped" xml:space="preserve">
+    <value>サービスは停止しています</value>
+  </data>
+  <data name="Mcp_EndpointPending" xml:space="preserve">
+    <value>有効時は http://&lt;LAN IP&gt;:{0}/mcp でアクセスできます</value>
+  </data>
+  <data name="Mcp_PortTitle" xml:space="preserve">
+    <value>ポート</value>
+  </data>
+  <data name="Mcp_PortCaption" xml:space="preserve">
+    <value>範囲は 1024〜65535。変更するとサービスが再起動します。</value>
+  </data>
+  <data name="Mcp_TokenTitle" xml:space="preserve">
+    <value>アクセストークン</value>
+  </data>
+  <data name="Mcp_TokenCaption" xml:space="preserve">
+    <value>接続側は Authorization: Bearer にこのトークンを付与します。</value>
+  </data>
+  <data name="Mcp_Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Mcp_Regenerate" xml:space="preserve">
+    <value>再生成</value>
+  </data>
+  <data name="Mcp_ToolsSection" xml:space="preserve">
+    <value>利用可能なツール</value>
+  </data>
+  <data name="Mcp_ToolsCaption" xml:space="preserve">
+    <value>無効なツールは呼び出せません。</value>
+  </data>
+  <data name="Mcp_CategoryPlugins" xml:space="preserve">
+    <value>プラグイン</value>
+  </data>
+  <data name="Mcp_CategoryGame" xml:space="preserve">
+    <value>ゲーム</value>
+  </data>
+  <data name="Mcp_CategoryInterface" xml:space="preserve">
+    <value>インターフェース</value>
+  </data>
+  <data name="Mcp_CategorySystem" xml:space="preserve">
+    <value>システム</value>
+  </data>
+  <data name="McpTool_ListPlugins" xml:space="preserve">
+    <value>インストール済みプラグイン一覧</value>
+  </data>
+  <data name="McpTool_ListPluginsCaption" xml:space="preserve">
+    <value>公式・サードパーティプラグインの状態と設定パスを表示します。</value>
+  </data>
+  <data name="McpTool_SetPluginEnabled" xml:space="preserve">
+    <value>プラグインの有効／無効</value>
+  </data>
+  <data name="McpTool_SetPluginEnabledCaption" xml:space="preserve">
+    <value>フォルダー名・表示名・ファイル名で公式／サードパーティプラグインを切り替えます。</value>
+  </data>
+  <data name="McpTool_GetPluginConfig" xml:space="preserve">
+    <value>プラグイン設定の読み取り</value>
+  </data>
+  <data name="McpTool_GetPluginConfigCaption" xml:space="preserve">
+    <value>設定可能な項目と現在値を構造化して返します。</value>
+  </data>
+  <data name="McpTool_SetPluginConfig" xml:space="preserve">
+    <value>プラグイン設定の変更</value>
+  </data>
+  <data name="McpTool_SetPluginConfigCaption" xml:space="preserve">
+    <value>既存の項目のみ変更します。ファイルを直接編集することはできません。</value>
+  </data>
+  <data name="McpTool_SearchPluginStore" xml:space="preserve">
+    <value>プラグインストアを検索</value>
+  </data>
+  <data name="McpTool_SearchPluginStoreCaption" xml:space="preserve">
+    <value>キーワードまたはカテゴリでストア内のプラグインを検索します。</value>
+  </data>
+  <data name="McpTool_InstallPlugin" xml:space="preserve">
+    <value>プラグインをインストール</value>
+  </data>
+  <data name="McpTool_InstallPluginCaption" xml:space="preserve">
+    <value>ストア、ローカルファイル、URL からインストール。進行状況の確認とキャンセルが可能です。</value>
+  </data>
+  <data name="McpTool_GetGameStatus" xml:space="preserve">
+    <value>ゲーム状態</value>
+  </data>
+  <data name="McpTool_GetGameStatusCaption" xml:space="preserve">
+    <value>ゲームパス、実行状態、サーバー、バージョンを返します。</value>
+  </data>
+  <data name="McpTool_StartGame" xml:space="preserve">
+    <value>ゲームを起動</value>
+  </data>
+  <data name="McpTool_StartGameCaption" xml:space="preserve">
+    <value>現在の起動設定でゲームを起動します。</value>
+  </data>
+  <data name="McpTool_StopGame" xml:space="preserve">
+    <value>ゲームを終了</value>
+  </data>
+  <data name="McpTool_StopGameCaption" xml:space="preserve">
+    <value>実行中のゲームプロセスを終了します。</value>
+  </data>
+  <data name="McpTool_ListServers" xml:space="preserve">
+    <value>サーバー一覧</value>
+  </data>
+  <data name="McpTool_ListServersCaption" xml:space="preserve">
+    <value>利用可能なサーバー方式と現在の方式を表示します。</value>
+  </data>
+  <data name="McpTool_SwitchServer" xml:space="preserve">
+    <value>サーバーを切り替え</value>
+  </data>
+  <data name="McpTool_SwitchServerCaption" xml:space="preserve">
+    <value>選択した方式でチャンネル設定を書き換えます。</value>
+  </data>
+  <data name="McpTool_OpenPage" xml:space="preserve">
+    <value>ページを開く</value>
+  </data>
+  <data name="McpTool_OpenPageCaption" xml:space="preserve">
+    <value>メインウィンドウを指定ページへ移動します。</value>
+  </data>
+  <data name="McpTool_OpenToolWindow" xml:space="preserve">
+    <value>ツールウィンドウを開く</value>
+  </data>
+  <data name="McpTool_OpenToolWindowCaption" xml:space="preserve">
+    <value>ガチャ分析・データセンター・電卓などのツールを開きます。</value>
+  </data>
+  <data name="McpTool_SetWindowState" xml:space="preserve">
+    <value>ウィンドウ状態</value>
+  </data>
+  <data name="McpTool_SetWindowStateCaption" xml:space="preserve">
+    <value>ランチャーウィンドウを最大化・最小化・復元します。</value>
+  </data>
+  <data name="McpTool_ReadCrashLog" xml:space="preserve">
+    <value>クラッシュログを読む</value>
+  </data>
+  <data name="McpTool_ReadCrashLogCaption" xml:space="preserve">
+    <value>CrashLog.txt の末尾を表示します。</value>
+  </data>
+  <data name="McpTool_CheckUpdate" xml:space="preserve">
+    <value>アップデートを確認</value>
+  </data>
+  <data name="McpTool_CheckUpdateCaption" xml:space="preserve">
+    <value>更新サーバーへの問い合わせのみ行い、更新プログラムは起動しません。</value>
+  </data>
+  <data name="Mcp_AccessSection" xml:space="preserve">
+    <value>アクセス制御</value>
+  </data>
+  <data name="Mcp_AuthTitle" xml:space="preserve">
+    <value>認証を有効にする</value>
+  </data>
+  <data name="Mcp_AuthCaption" xml:space="preserve">
+    <value>オフにするとトークンを検証しません。</value>
+  </data>
+  <data name="Mcp_AuthOffWarning" xml:space="preserve">
+    <value>認証がオフです：このアドレスに到達できる端末はランチャーを操作できます。</value>
+  </data>
+  <data name="Mcp_TokenModeTitle" xml:space="preserve">
+    <value>トークン方式</value>
+  </data>
+  <data name="Mcp_TokenModeAuto" xml:space="preserve">
+    <value>自動生成</value>
+  </data>
+  <data name="Mcp_TokenModeCustom" xml:space="preserve">
+    <value>カスタム</value>
+  </data>
+  <data name="Mcp_CustomTokenTitle" xml:space="preserve">
+    <value>カスタムトークン</value>
+  </data>
+  <data name="Mcp_CustomTokenCaption" xml:space="preserve">
+    <value>16〜128 文字。使用可能な文字は英数字と - _ .</value>
+  </data>
+  <data name="Mcp_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Mcp_TokenInvalid" xml:space="preserve">
+    <value>無効なトークンです：16〜128 文字の英数字または - _ .</value>
+  </data>
+  <data name="Mcp_IpFilterTitle" xml:space="preserve">
+    <value>IP フィルターを有効にする</value>
+  </data>
+  <data name="Mcp_IpFilterCaption" xml:space="preserve">
+    <value>この端末は常に許可されます。</value>
+  </data>
+  <data name="Mcp_IpModeTitle" xml:space="preserve">
+    <value>リストモード</value>
+  </data>
+  <data name="Mcp_IpModeAllow" xml:space="preserve">
+    <value>許可リスト</value>
+  </data>
+  <data name="Mcp_IpModeDeny" xml:space="preserve">
+    <value>拒否リスト</value>
+  </data>
+  <data name="Mcp_IpRulesTitle" xml:space="preserve">
+    <value>IP リスト</value>
+  </data>
+  <data name="Mcp_IpRulesCaption" xml:space="preserve">
+    <value>1 行に 1 つの IP またはサブネット（例：192.168.1.10、192.168.1.0/24）。</value>
+  </data>
+  <data name="Mcp_IpRulesInvalid" xml:space="preserve">
+    <value>無効な項目：{0}</value>
+  </data>
+  <data name="Mcp_IpRulesEmpty" xml:space="preserve">
+    <value>許可リストが空の場合、このコンピューターからのみ接続できます。</value>
+  </data>
+  <data name="Mcp_AuditSection" xml:space="preserve">
+    <value>監査ログ</value>
+  </data>
+  <data name="Mcp_AuditToggleTitle" xml:space="preserve">
+    <value>監査ログを記録</value>
+  </data>
+  <data name="Mcp_AuditCaption" xml:space="preserve">
+    <value>今回の実行分のみ記録します。</value>
+  </data>
+  <data name="Mcp_AuditClear" xml:space="preserve">
+    <value>クリア</value>
+  </data>
+  <data name="Mcp_AuditEmpty" xml:space="preserve">
+    <value>記録はありません</value>
+  </data>
+  <data name="Mcp_AuditConnections" xml:space="preserve">
+    <value>接続</value>
+  </data>
+  <data name="Mcp_AuditCalls" xml:space="preserve">
+    <value>ツール呼び出し</value>
+  </data>
+  <data name="Mcp_AuditFailures" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="Mcp_AuditResultSuccess" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="Mcp_AuditResultFailure" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="Mcp_AuditEventConnect" xml:space="preserve">
+    <value>接続しました</value>
+  </data>
+  <data name="Mcp_AuditEventAuthFailed" xml:space="preserve">
+    <value>認証に失敗</value>
+  </data>
+  <data name="Mcp_AuditEventIpBlocked" xml:space="preserve">
+    <value>IP が拒否されました</value>
+  </data>
+  <data name="Mcp_PortInvalid" xml:space="preserve">
+    <value>ポートは {0}〜{1} の範囲で指定してください。</value>
+  </data>
+  <data name="Mcp_AuditWindowTitle" xml:space="preserve">
+    <value>監査ログ</value>
+  </data>
+  <data name="Mcp_AuditOpenButton" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="Mcp_AuditSummaryFormat" xml:space="preserve">
+    <value>接続 {0} · 呼び出し {1} · 失敗 {2}</value>
+  </data>
+  <data name="Mcp_AuditArchivedCount" xml:space="preserve">
+    <value>{0} 件をアーカイブ済み</value>
+  </data>
+  <data name="Mcp_AuditOpenFolder" xml:space="preserve">
+    <value>アーカイブフォルダーを開く</value>
+  </data>
+  <data name="Mcp_AuditArchiveHint" xml:space="preserve">
+    <value>{0} 件を超えるとテキストファイルへ自動アーカイブします。</value>
+  </data>
+  <data name="McpTool_GetInstallStatus" xml:space="preserve">
+    <value>インストール状況</value>
+  </data>
+  <data name="McpTool_GetInstallStatusCaption" xml:space="preserve">
+    <value>インストールツールで開始した処理の進捗と状態を確認します。</value>
+  </data>
+  <data name="McpTool_CancelInstall" xml:space="preserve">
+    <value>インストールをキャンセル</value>
+  </data>
+  <data name="McpTool_CancelInstallCaption" xml:space="preserve">
+    <value>実行中または検証待ちのインストールを取り消し、検証ウィンドウを閉じます。</value>
+  </data>
+  <data name="PluginGameVersion_Blocked_Format" xml:space="preserve">
+    <value>ゲームバージョン {0} はプラグインの対応範囲外です（宣言: {1}）</value>
+  </data>
+  <data name="PluginGameVersion_Malformed_Format" xml:space="preserve">
+    <value>プラグインの config.ini にあるゲームバージョン指定を解析できません: {0}（認識できない部分: {1}）</value>
+  </data>
+  <data name="PluginGameVersion_BlockedTitle" xml:space="preserve">
+    <value>プラグインは現在のゲームバージョンと互換性がありません</value>
+  </data>
+  <data name="Settings_IgnoreGameVersion_Title" xml:space="preserve">
+    <value>プラグインのバージョン制限を無視</value>
+  </data>
+  <data name="Settings_IgnoreGameVersion_Caption" xml:space="preserve">
+    <value>有効にすると、プラグインが宣言したゲームバージョンによる自動無効化や有効化のブロックを行いません。互換性のないプラグインはゲームがクラッシュする可能性があります。注意してご利用ください。</value>
+  </data>
+  <data name="PluginGameVersion_Supported_Format" xml:space="preserve">
+    <value>対応 {0}</value>
+  </data>
+  <data name="PluginGameVersion_CardUnsupported_Format" xml:space="preserve">
+    <value>バージョン {0} 非対応</value>
+  </data>
+  <data name="PluginGameVersion_CardMalformed" xml:space="preserve">
+    <value>バージョン指定が無効</value>
+  </data>
+  <data name="TrayCheckin" xml:space="preserve">
+    <value>Check-in</value>
+  </data>
+  <data name="TrayMcp" xml:space="preserve">
+    <value>MCP Management</value>
+  </data>
+  <data name="Mcp_CategoryPlayer" xml:space="preserve">
+    <value>プレイヤーデータ</value>
+  </data>
+  <data name="McpTool_GetGachaRecords" xml:space="preserve">
+    <value>祈願履歴を検索</value>
+  </data>
+  <data name="McpTool_GetGachaRecordsCaption" xml:space="preserve">
+    <value>祈願タイプ・レアリティ・アイテム名・期間で保存済みの祈願履歴を検索します。1ページ分の記録と集計を返します。</value>
+  </data>
+  <data name="McpTool_GetGachaOverview" xml:space="preserve">
+    <value>祈願分析の概要</value>
+  </data>
+  <data name="McpTool_GetGachaOverviewCaption" xml:space="preserve">
+    <value>祈願履歴の概要を返します。総祈願数、レアリティ比率、原石消費、天井回数、祈願タイプ別集計、直近の星5記録を含みます。</value>
+  </data>
+  <data name="McpTool_SearchGachaPools" xml:space="preserve">
+    <value>祈願期間を検索</value>
+  </data>
+  <data name="McpTool_SearchGachaPoolsCaption" xml:space="preserve">
+    <value>バージョン・祈願名・PUアイテムで過去の祈願期間を検索し、その期間の祈願数と星5結果を返します。</value>
+  </data>
+  <data name="McpTool_GetGachaPoolRecords" xml:space="preserve">
+    <value>期間別の祈願履歴</value>
+  </data>
+  <data name="McpTool_GetGachaPoolRecordsCaption" xml:space="preserve">
+    <value>指定した祈願期間の祈願記録をすべて返します。天井回数と獲得アイテムの集計を含みます。</value>
+  </data>
+  <data name="McpTool_GetAchievementOverview" xml:space="preserve">
+    <value>実績の概要</value>
+  </data>
+  <data name="McpTool_GetAchievementOverviewCaption" xml:space="preserve">
+    <value>実績の総数・達成数・全体達成率・原石報酬を返します。</value>
+  </data>
+  <data name="McpTool_GetAchievementCategories" xml:space="preserve">
+    <value>実績カテゴリの進捗</value>
+  </data>
+  <data name="McpTool_GetAchievementCategoriesCaption" xml:space="preserve">
+    <value>各実績カテゴリの達成進捗を返します。カテゴリ名で絞り込めます。</value>
+  </data>
+  <data name="McpTool_SearchAchievements" xml:space="preserve">
+    <value>実績を検索</value>
+  </data>
+  <data name="McpTool_SearchAchievementsCaption" xml:space="preserve">
+    <value>実績ID・タイトルのキーワード・カテゴリ・バージョン・達成状態で実績を検索し、正確な状態と進捗を返します。</value>
+  </data>
+  <data name="TranslatePluginContentTitle" xml:space="preserve">
+    <value>プラグインの内容を翻訳</value>
+  </data>
+  <data name="TranslatePluginContentCaption" xml:space="preserve">
+    <value>オンライン翻訳サービスを使用して、プラグインの説明と設定項目名をアプリの表示言語に翻訳します（インターネット接続が必要です）。</value>
+  </data>
+  <data name="PluginConfigGuard_Title" xml:space="preserve">
+    <value>プラグイン設定チェック</value>
+  </data>
+  <data name="PluginConfigGuard_Caption" xml:space="preserve">
+    <value>メインプラグインの設定を変更するたびに、公式 config.ini と照合して余分な項目や不足している項目を自動修正します</value>
+  </data>
+  <data name="PluginConfigGuard_CaptionBypassed" xml:space="preserve">
+    <value>一時停止中です。{0} 後に自動的に再開します</value>
+  </data>
+  <data name="PluginConfigGuard_CaptionExempt" xml:space="preserve">
+    <value>開発版とプレビュー版では設定チェックは無効です</value>
+  </data>
+  <data name="PluginConfigGuard_NeedDevAuth" xml:space="preserve">
+    <value>設定チェックを一時的に無効にできるのは開発者認証済みのユーザーだけです</value>
+  </data>
+  <data name="PluginConfigGuard_BypassStarted" xml:space="preserve">
+    <value>このセッションでは 10 分間設定チェックを停止し、その後自動的に再開します</value>
+  </data>
+  <data name="PluginConfigGuard_BypassEnded" xml:space="preserve">
+    <value>一時停止の期限が切れました。設定の変更時に再びチェックされます</value>
+  </data>
+  <data name="PluginConfigGuard_RepairedTitle" xml:space="preserve">
+    <value>プラグイン設定を自動修正しました</value>
+  </data>
+  <data name="PluginConfigGuard_RepairedMessage" xml:space="preserve">
+    <value>{0} 個の項目を追加し、{1} 個の項目を削除しました</value>
+  </data>
+  <data name="Settings_Telemetry_Title" xml:space="preserve">
+    <value>テレメトリを使用する</value>
+  </data>
+  <data name="Settings_Telemetry_Caption" xml:space="preserve">
+    <value>統計と問題調査のために利用状況を送信します</value>
   </data>
 </root>

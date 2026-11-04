@@ -48,6 +48,19 @@ public sealed partial class MainWindow
         }
     }
 
+    private void DisposeTrayIcon()
+    {
+        try
+        {
+            _trayIconController?.Dispose();
+        }
+        catch
+        {
+        }
+
+        TrayIcon.Dispose();
+    }
+
     private void CleanupWindowResources()
     {
         _memoryOptimizationTimer?.Stop();
@@ -88,6 +101,15 @@ public sealed partial class MainWindow
     {
         try
         {
+            await App.GetService<FufuLauncher.Services.Mcp.McpHostService>().StopAsync();
+        }
+        catch (Exception ex)
+        {
+            DebugLog.Info("MainWindow.Window", $"[MainWindow] Failed to stop MCP service: {ex.Message}");
+        }
+
+        try
+        {
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(3));
             await SaveWindowSizeAsync().WaitAsync(cts.Token);
         }
@@ -97,7 +119,7 @@ public sealed partial class MainWindow
 
         _isExit = true;
         CleanupWindowResources();
-        TrayIcon.Dispose();
+        DisposeTrayIcon();
         Close();
     }
 
@@ -110,7 +132,7 @@ public sealed partial class MainWindow
         {
             _isExit = true;
             CleanupWindowResources();
-            TrayIcon.Dispose();
+            DisposeTrayIcon();
             Close();
             return;
         }
@@ -133,7 +155,7 @@ public sealed partial class MainWindow
 
             _isExit = true;
             CleanupWindowResources();
-            TrayIcon.Dispose();
+            DisposeTrayIcon();
             Close();
         }
     }

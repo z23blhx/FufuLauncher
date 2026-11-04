@@ -181,19 +181,27 @@ public class PluginViewModel : INotifyPropertyChanged
             var rootDir = new DirectoryInfo(_pluginsPath);
             var subDirs = rootDir.GetDirectories();
             var nameConflictTracker = new Dictionary<string, List<string>>();
+            var versionGuard = App.GetService<PluginGameVersionGuard>();
 
             foreach (var dir in subDirs)
             {
-                var dllFile = dir.GetFiles("*.dll").FirstOrDefault();
-                var disabledFile = dir.GetFiles("*.dll.disabled").FirstOrDefault();
-
-                FileInfo targetFile = dllFile ?? disabledFile;
-                if (targetFile == null) continue;
-
-                bool isEnabled = dllFile != null;
-
                 var iniFile = dir.GetFiles("config.ini").FirstOrDefault()
                               ?? dir.GetFiles("*.ini").FirstOrDefault();
+
+                var versionStatus = versionGuard.Inspect(dir.FullName, iniFile?.FullName);
+                if (versionStatus.IsBlocked)
+                {
+                    versionGuard.TryDisablePlugin(dir.FullName, iniFile?.FullName, out _);
+                }
+
+                var dllFile = dir.GetFiles("*.dll").FirstOrDefault();
+                var disabledFile = dir.GetFiles("*.dll.disabled").FirstOrDefault()
+                                   ?? dir.GetFiles("*.disabled").FirstOrDefault();
+
+                FileInfo? targetFile = dllFile ?? disabledFile;
+                if (targetFile == null) continue;
+
+                bool isEnabled = dllFile != null && !versionStatus.IsBlocked;
 
                 if (iniFile == null)
                 {
@@ -216,6 +224,13 @@ public class PluginViewModel : INotifyPropertyChanged
                     if (!string.IsNullOrEmpty(info.Description)) description = info.Description;
                 }
 
+                if (!string.IsNullOrEmpty(description) &&
+                    PluginContentTranslationService.Instance.TryGetCachedTranslation(description,
+                        out var cachedDescription))
+                {
+                    description = cachedDescription;
+                }
+
                 if (!nameConflictTracker.ContainsKey(displayName))
                 {
                     nameConflictTracker[displayName] = new List<string>();
@@ -223,7 +238,7 @@ public class PluginViewModel : INotifyPropertyChanged
 
                 nameConflictTracker[displayName].Add(dir.Name);
 
-                Plugins.Add(new PluginItem
+                var pluginItem = new PluginItem
                 {
                     FileName = targetFile.Name,
                     DisplayName = displayName,
@@ -235,21 +250,51 @@ public class PluginViewModel : INotifyPropertyChanged
                     IsEnabled = isEnabled,
                     FileSize = targetFile.Length,
                     DateModified = targetFile.LastWriteTime
-                });
+                };
+
+                ApplyGameVersionDisplay(pluginItem, versionStatus);
+                Plugins.Add(pluginItem);
             }
 
             StatusMessage = string.Format("Plugin_LoadDoneCount_Format".GetLocalized(), Plugins.Count);
             CheckForDuplicates(nameConflictTracker);
+            QueueDescriptionTranslation(Plugins.ToArray());
         }
         catch (Exception ex)
         {
             StatusMessage = string.Format("Common_LoadFailed_Format".GetLocalized(), ex.Message);
-            Debug.WriteLine($"[PluginVM] Load Error: {ex}");
+            DebugLog.Info("PluginViewModel", $"[PluginVM] Load Error: {ex}");
         }
         finally
         {
             IsLoading = false;
             UpdateIsEmpty();
+            TriggerPluginAudit();
+        }
+    }
+
+    private void TriggerPluginAudit()
+    {
+        try
+        {
+            if (Plugins.Count == 0) return;
+
+            var entries = new List<PluginAuditEntry>(Plugins.Count);
+            foreach (var item in Plugins)
+            {
+                entries.Add(new PluginAuditEntry(
+                    new DirectoryInfo(item.DirectoryPath).Name,
+                    item.FileName,
+                    item.FullPath,
+                    item.ConfigFilePath,
+                    item.IsEnabled));
+            }
+
+            _ = App.GetService<PluginAuditReporter>().ScanAsync(entries);
+        }
+        catch (Exception ex)
+        {
+            DebugLog.Info("PluginViewModel", $"[PluginVM] Plugin audit trigger failed: {ex.Message}");
         }
     }
 
@@ -315,6 +360,9 @@ public class PluginViewModel : INotifyPropertyChanged
                 var destPath = Path.Combine(destFolderPath, fileName);
                 File.Copy(path, destPath, true);
 
+                await App.GetService<PluginProvenanceStore>()
+                    .RecordAsync(folderName, PluginProvenanceStore.SourceLauncherImport, destPath, null);
+
                 var configPath = Path.Combine(destFolderPath, "config.ini");
                 if (!File.Exists(configPath))
                 {
@@ -333,6 +381,24 @@ public class PluginViewModel : INotifyPropertyChanged
         }
     }
 
+    private static void ApplyGameVersionDisplay(PluginItem item, PluginGameVersionStatus status)
+    {
+        var parsed = status.Support is PluginGameVersionSupport.Supported
+            or PluginGameVersionSupport.Unsupported
+            or PluginGameVersionSupport.Unknown;
+
+        item.GameVersionText = parsed && !string.IsNullOrEmpty(status.DeclaredRule)
+            ? string.Format("PluginGameVersion_Supported_Format".GetLocalized(), status.DeclaredRule)
+            : string.Empty;
+
+        item.IsVersionBlocked = status.IsBlocked;
+        item.VersionBlockMessage = !status.IsBlocked
+            ? string.Empty
+            : status.Support == PluginGameVersionSupport.Malformed
+                ? "PluginGameVersion_CardMalformed".GetLocalized()
+                : string.Format("PluginGameVersion_CardUnsupported_Format".GetLocalized(), status.GameVersion);
+    }
+
     private void TogglePlugin(PluginItem? item)
     {
         if (item == null || !File.Exists(item.FullPath)) return;
@@ -341,6 +407,18 @@ public class PluginViewModel : INotifyPropertyChanged
 
         if (enabling)
         {
+            var versionStatus = App.GetService<PluginGameVersionGuard>()
+                .Inspect(item.DirectoryPath, item.ConfigFilePath);
+            ApplyGameVersionDisplay(item, versionStatus);
+
+            if (versionStatus.IsBlocked)
+            {
+                StatusMessage = versionStatus.BlockMessage;
+                NotifyPluginOperationBlocked(versionStatus.BlockMessage);
+                item.RefreshState();
+                return;
+            }
+
             var constraint = App.GetService<ConstraintService>();
             if (constraint.IsRestricted &&
                 LightweightPluginService.IsMainPluginPackage(Path.GetFileName(item.DirectoryPath),
@@ -554,6 +632,58 @@ public class PluginViewModel : INotifyPropertyChanged
         }
         catch
         {
+        }
+    }
+
+    private int _descriptionTranslationVersion;
+
+    private void QueueDescriptionTranslation(IReadOnlyList<PluginItem> items)
+    {
+        var version = Interlocked.Increment(ref _descriptionTranslationVersion);
+        if (items.Count == 0 || !PluginContentTranslationService.Instance.ShouldTranslate)
+        {
+            return;
+        }
+
+        _ = TranslateDescriptionsAsync(version, items);
+    }
+
+    private async Task TranslateDescriptionsAsync(int version, IReadOnlyList<PluginItem> items)
+    {
+        var translator = PluginContentTranslationService.Instance;
+
+        try
+        {
+            foreach (var item in items)
+            {
+                if (version != Volatile.Read(ref _descriptionTranslationVersion))
+                {
+                    return;
+                }
+
+                var original = item.Description;
+                if (string.IsNullOrWhiteSpace(original))
+                {
+                    continue;
+                }
+
+                var translated = await translator.TranslateAsync(original, original);
+                if (version != Volatile.Read(ref _descriptionTranslationVersion))
+                {
+                    return;
+                }
+
+                if (string.Equals(translated, original, StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
+                PluginContentTranslationService.RunOnUiThread(() => item.Description = translated);
+            }
+        }
+        catch (Exception ex)
+        {
+            DebugLog.Info("PluginViewModel", $"[PluginVM] Description translation failed: {ex.Message}");
         }
     }
 

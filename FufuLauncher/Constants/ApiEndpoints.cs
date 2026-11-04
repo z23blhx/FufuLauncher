@@ -19,7 +19,7 @@ namespace FufuLauncher.Constants
         public const string AccountSecurityUrl =
             "https://user.mihoyo.com/passport/index.html?legacy_env=production#/home/security";
 
-        public const string AgreementUrl = "https://philia093.cyou/";
+        public const string AgreementUrl = "https://fufu.skin/";
         public const string AgreementFallbackUrl = "https://fu1.fun/";
         public const string IconTroubleshootUrl = "https://wwaoi.lanzouu.com/ig75f3hedlaj";
         public const string RoleAvgUrl = "https://api.lelaer.com/ys/getRoleAvg.php?star=all&lang=zh-Hans";
@@ -57,19 +57,25 @@ namespace FufuLauncher.Constants
         public const string MihoyoBbsSignUrl = MihoyoBbsWebApi + "/event/luna/sign";
 
         public const string PluginProxyUrl =
-            "https://gh-proxy.com/https://github.com/CodeCubist/FufuLauncher--Plugins/blob/main/FuFuPlugin.zip";
+            "https://cdn.fufu.skin/dll/FuFuPlugin.zip";
 
         public const string PluginRawUrl =
             "https://github.com/CodeCubist/FufuLauncher--Plugins/blob/main/FuFuPlugin.zip?raw=true";
 
-        public const string AnnouncementUrl = "https://philia093.cyou/announcement.json";
+        public const string AnnouncementUrl = "https://fufu.skin/announcement.json";
         public const string AnnouncementFallbackUrl = "https://fu1.fun/announcement.json";
-        public const string UpdateJsonUrl = "https://philia093.cyou/Update.json";
+        public const string UpdateJsonUrl = "https://fufu.skin/Update.json";
         public const string UpdateJsonFallbackUrl = "https://fu1.fun/Update.json";
-        public const string UpdateHtmlUrl = "https://philia093.cyou/Update.html";
+        public const string UpdateHtmlUrl = "https://fufu.skin/Update.html";
         public const string UpdateHtmlFallbackUrl = "https://fu1.fun/Update.html";
-        public const string UpdatePreHtmlUrl = "https://philia093.cyou/UpdatePre.html";
+        public const string PluginConfigIniUrl = "https://fufu.skin/config.ini";
+        public const string PluginConfigIniFallbackUrl = "https://fu1.fun/config.ini";
+
+        public const string UpdatePreHtmlUrl = "https://fufu.skin/UpdatePre.html";
         public const string UpdatePreHtmlFallbackUrl = "https://fu1.fun/UpdatePre.html";
+
+        public const string EasterEggVideoUrl = "https://r2.fu1.fun/BgVideo.mp4";
+        public const string EasterEggMusicUrl = "https://r2.fu1.fun/BgMusic.wav";
 
         public const string MihoyoBbsUserGameRolesUrl =
             "https://api-takumi.mihoyo.com/binding/api/getUserGameRolesByCookie?game_biz=hk4e_cn";
@@ -221,7 +227,7 @@ namespace FufuLauncher.Constants
 
         public const string MicrosoftNetworkCheckUrl = "https://www.microsoft.com";
         public const string VcRedistDownloadUrl = "https://aka.ms/vc14/vc_redist.x64.exe";
-        public const string TelegramContactUrl = "https://t.me/Adimisra6717";
+        public const string TelegramContactUrl = "https://www.microsoft.com";
         public const string PaimonTimelineUrl = "https://paimon.moe/timeline";
         public const string PluginStoreBaseUrl = "https://fu1.fun";
         public const string PluginStoreApiPrefix = "/api/v1/plugins";
@@ -235,6 +241,10 @@ namespace FufuLauncher.Constants
         public const string PluginStorePrivateAccessUrl = PluginStoreBaseUrl + PluginStoreApiPrefix + "/private-access";
         public const string ConstraintStatusUrl = "https://fu1.fun/constraint.json";
         public const string ConstraintDialogUrl = "https://fu1.fun/dialog.json";
+
+        public const string TelemetryBaseUrl = "https://data.fufu.skin";
+        public const string TelemetryChallengeUrl = TelemetryBaseUrl + "/api/v1/challenge";
+        public const string TelemetrySubmitUrl = TelemetryBaseUrl + "/api/v1/telemetry";
 
         public const string BanCheckUrl = "https://fu1.fun/Unlock.json";
 
@@ -274,7 +284,7 @@ namespace FufuLauncher.Constants
         public const string GithubApiBase = "https://api.github.com";
         public const string GithubWebBase = "https://github.com";
         public const string GithubAvatarsBase = "https://avatars.githubusercontent.com";
-        public const string GhProxyBase = "https://gh-proxy.com";
+        public const string GhProxyBase = "https://gh-proxy.org";
         public const string DevServiceBase = "https://dev.s1ky3.xyz";
         public const string CertificateSyncUrl = "https://certificate.fu1.fun";
         public const string BingBase = "https://www.bing.com";
@@ -326,6 +336,9 @@ namespace FufuLauncher.Constants
         public const string DevApplyUrl = DevServiceBase + "/api/dev-apply";
         public const string DocsConfigUrl = PluginStoreBaseUrl + "/api/docs-config";
         public const string DocsContentBaseUrl = PluginStoreBaseUrl + "/api/docs/zh-CN";
+
+        public const string UnlockerLiteCdnZipUrl =
+            "https://cdn.fufu.skin/dll/YuanShen-UnlockerLite.zip";
 
         public const string UnlockerLiteReleaseApiUrl =
             "https://api.github.com/repos/FufuLauncher/YuanShen-UnlockerLite/releases/latest";

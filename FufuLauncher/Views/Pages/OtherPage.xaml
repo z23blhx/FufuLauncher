@@ -66,6 +66,8 @@
                 <Setter Property="Foreground" Value="{ThemeResource SafeSecondaryTextBrush}" />
                 <Setter Property="Margin" Value="4,0,0,8" />
                 <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                <Setter Property="helpers:TrimmedToolTip.IsEnabled" Value="True" />
             </Style>
         </ResourceDictionary>
     </Page.Resources>
@@ -113,7 +115,7 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
-                            <FontIcon Glyph="&#xE74C;" FontSize="20"
+                            <FontIcon FontFamily="{StaticResource FluentIconsFont}" Glyph="&#xE05C;" FontSize="25"
                                       Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Margin="0,0,16,0" />
 
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -310,7 +312,7 @@
                                             VerticalAlignment="Bottom" />
                                 </Grid>
 
-                                <InfoBar Grid.Row="4" Grid.ColumnSpan="2"
+                                <InfoBar FontFamily="{StaticResource AppGlobalFont}" Grid.Row="4" Grid.ColumnSpan="2"
                                          Severity="Informational"
                                          IsClosable="False"
                                          IsOpen="True"

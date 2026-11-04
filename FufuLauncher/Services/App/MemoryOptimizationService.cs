@@ -6,6 +6,7 @@ Licensed under the MIT License.
 using System;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using FufuLauncher.Helpers;
 
 namespace FufuLauncher.Services
 {
@@ -20,9 +21,9 @@ namespace FufuLauncher.Services
         [DllImport("kernel32.dll", SetLastError = true)]
         private static extern IntPtr GetCurrentProcess();
 
-        public static void FlushMemory(bool isMinimizedOrHidden)
+        public static void FlushMemory()
         {
-            if (!isMinimizedOrHidden || Environment.OSVersion.Platform != PlatformID.Win32NT)
+            if (Environment.OSVersion.Platform != PlatformID.Win32NT)
             {
                 return;
             }
@@ -36,7 +37,7 @@ namespace FufuLauncher.Services
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"内存清理异常: {ex.Message}");
+                DebugLog.Info("MemoryOptimizationService", $"Memory cleanup error: {ex.Message}");
             }
         }
     }

@@ -23,8 +23,18 @@ public partial class SettingsViewModel
         var appThemeColorJson = await _localSettingsService.ReadSettingAsync("AppThemeColor");
         AppThemeColor = appThemeColorJson?.ToString() ?? string.Empty;
 
+        if (string.IsNullOrWhiteSpace(AppThemeColor))
+        {
+            _appThemeColorObj = GetSystemAccentColor();
+            OnPropertyChanged(nameof(AppThemeColorObj));
+        }
+
         var launchOverlayColorJson = await _localSettingsService.ReadSettingAsync("LaunchButtonOverlayColor");
         LaunchButtonOverlayColor = launchOverlayColorJson?.ToString() ?? "#0078D7";
+
+        var autoThemeColorJson = await _localSettingsService.ReadSettingAsync(AutoThemeColorService.SettingKey);
+        IsAutoThemeColorEnabled = autoThemeColorJson != null && Convert.ToBoolean(autoThemeColorJson);
+        ApplyAutoThemeColorPreview();
     }
 
     private async Task LoadHomeCardsSectionAsync()
@@ -221,6 +231,15 @@ public partial class SettingsViewModel
     {
         var languageJson = await _localSettingsService.ReadSettingAsync("AppLanguage");
         SelectedLanguage = (AppLanguage)(languageJson != null ? Convert.ToInt32(languageJson) : 0);
+
+        await PluginContentTranslationService.Instance.InitializeAsync();
+        IsPluginContentTranslationEnabled = PluginContentTranslationService.Instance.IsEnabled;
+    }
+
+    partial void OnIsPluginContentTranslationEnabledChanged(bool value)
+    {
+        if (_isInitializing) return;
+        _ = PluginContentTranslationService.Instance.SetEnabledAsync(value);
     }
 
     private async Task LoadWindowBehaviorSectionAsync()
@@ -273,9 +292,18 @@ public partial class SettingsViewModel
         }
     }
 
+    partial void OnIsTelemetryEnabledChanged(bool value)
+    {
+        if (_isInitializing) return;
+        _ = _localSettingsService.SaveSettingAsync(LocalSettingsService.IsTelemetryEnabledKey, value);
+    }
+
     private async Task LoadAdvancedOptionsSectionAsync()
     {
         UpdateWebView2CacheSizeAsync();
+
+        var telemetryJson = await _localSettingsService.ReadSettingAsync(LocalSettingsService.IsTelemetryEnabledKey);
+        IsTelemetryEnabled = telemetryJson == null || Convert.ToBoolean(telemetryJson);
 
         var cpuWarningEnabledJson =
             await _localSettingsService.ReadSettingAsync(ProcessCpuUsageMonitor.IsEnabledSettingKey);
@@ -304,6 +332,11 @@ public partial class SettingsViewModel
 
         var ignoreConstraintJson = await _localSettingsService.ReadSettingAsync(ConstraintService.IgnoreSettingKey);
         IgnoreConstraintRestrictions = ignoreConstraintJson != null && Convert.ToBoolean(ignoreConstraintJson);
+
+        var ignoreGameVersionJson =
+            await _localSettingsService.ReadSettingAsync(PluginGameVersionGuard.IgnoreSettingKey);
+        IgnorePluginGameVersionRestriction =
+            ignoreGameVersionJson != null && Convert.ToBoolean(ignoreGameVersionJson);
 
         var shortTermJson = await _localSettingsService.ReadSettingAsync("IsShortTermSupportEnabled");
         IsShortTermSupportEnabled = shortTermJson != null && Convert.ToBoolean(shortTermJson);
@@ -354,6 +387,12 @@ public partial class SettingsViewModel
         if (_isInitializing) return;
         _ = _localSettingsService.SaveSettingAsync(ConstraintService.IgnoreSettingKey, value);
         _ = App.GetService<ConstraintService>().SetIgnoreRestrictionsAsync(value);
+    }
+
+    partial void OnIgnorePluginGameVersionRestrictionChanged(bool value)
+    {
+        if (_isInitializing) return;
+        _ = _localSettingsService.SaveSettingAsync(PluginGameVersionGuard.IgnoreSettingKey, value);
     }
 
     #endregion

@@ -30,6 +30,7 @@
                 </ResourceDictionary.ThemeDictionaries>
                 <views:MiyousheImageConverter x:Key="CommunityImageConverter" />
                 <Style x:Key="CapsuleTabStyle" TargetType="RadioButton">
+                    <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
                     <Setter Property="FontSize" Value="13" />
                     <Setter Property="FontWeight" Value="SemiBold" />
                     <Setter Property="MinWidth" Value="0" />
@@ -98,6 +99,7 @@
                     <Setter Property="CornerRadius" Value="10" />
                 </Style>
                 <Style x:Key="CommunityActionStyle" TargetType="Button">
+                    <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
                     <Setter Property="CornerRadius" Value="18" />
                     <Setter Property="Padding" Value="14,7" />
                     <Setter Property="FontSize" Value="12" />
@@ -243,7 +245,7 @@
                                     PlaceholderText="{helpers:Loc Key=Miyoushe_SearchHint}" QueryIcon="Find"
                                     QuerySubmitted="OnSearch" />
                 </Grid>
-                <InfoBar x:Name="StatusBar" Grid.Row="1" IsOpen="False" IsClosable="True" Closed="OnStatusClosed">
+                <InfoBar FontFamily="{StaticResource AppGlobalFont}" x:Name="StatusBar" Grid.Row="1" IsOpen="False" IsClosable="True" Closed="OnStatusClosed">
                     <InfoBar.ActionButton>
                         <Button x:Name="StatusAction" Click="OnStatusAction" />
                     </InfoBar.ActionButton>

@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) FufuLauncher Dev Team. All rights reserved.
 Licensed under the MIT License.
 */
@@ -98,10 +98,24 @@ public partial class PluginSettingsViewModel : ObservableObject
 
     partial void OnSelectedPluginIndexChanged(int value)
     {
-        CheckPluginStates();
-        UpdatePaths();
-        LoadConfiguration();
-        RefreshUIState();
+        ReloadConfigurationForCurrentTarget("switching target");
+    }
+
+    private void ReloadConfigurationForCurrentTarget(string reason)
+    {
+        try
+        {
+            CheckPluginStates();
+            UpdatePaths();
+            LoadConfiguration();
+            RefreshUIState();
+        }
+        catch (Exception ex)
+        {
+            DebugLog.Info("PluginSettingsViewModel",
+                $"[PluginSettings] Failed to reload configuration after {reason}: {ex}");
+            ReportConfigurationLoadError(ex);
+        }
     }
 
 
@@ -142,12 +156,12 @@ public partial class PluginSettingsViewModel : ObservableObject
             }
             catch (Exception inner)
             {
-                System.Diagnostics.Debug.WriteLine($"目录创建失败: {inner.Message}");
+                DebugLog.Info("PluginSettingsViewModel", $"Directory creation failed: {inner.Message}");
             }
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"目录创建失败: {ex.Message}");
+            DebugLog.Info("PluginSettingsViewModel", $"Directory creation failed: {ex.Message}");
         }
 
         var localSettings = App.GetService<FufuLauncher.Contracts.Services.ILocalSettingsService>();
@@ -246,10 +260,7 @@ public partial class PluginSettingsViewModel : ObservableObject
         OnPropertyChanged(nameof(PluginToggleLabel));
         OnPropertyChanged(nameof(SelectedPluginComboLabel));
 
-        CheckPluginStates();
-        UpdatePaths();
-        LoadConfiguration();
-        RefreshUIState();
+        ReloadConfigurationForCurrentTarget("switching install mode");
     }
 
     public void ToggleSettingPin(PluginSettingItem? item)
@@ -459,7 +470,7 @@ public partial class PluginSettingsViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[插件配置] 读取收藏项失败: {ex.Message}");
+            DebugLog.Info("PluginSettingsViewModel", $"[PluginConfig] Failed to read favorites: {ex.Message}");
         }
 
         return result;

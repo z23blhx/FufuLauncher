@@ -393,6 +393,8 @@
                                                  Color="{ThemeResource TextFillColorTertiary}" />
 
                                 <Style TargetType="PivotHeaderItem">
+                                    <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
+                                    <Setter Property="CornerRadius" Value="{ThemeResource PivotHeaderItemSelectedPipeCornerRadius}" />
                                     <Setter Property="FontSize" Value="13" />
                                     <Setter Property="FontWeight" Value="SemiBold" />
                                     <Setter Property="Margin" Value="0" />
@@ -629,7 +631,9 @@
                                     FontWeight="SemiBold"
                                     Foreground="{ThemeResource TextFillColorPrimaryBrush}"
                                     Opacity="0.9"
-                                    Text="{helpers:Loc Key=Home_CheckinCard}" />
+                                    Text="{helpers:Loc Key=Home_CheckinCard}"
+                                    TextTrimming="CharacterEllipsis"
+                                    TextWrapping="NoWrap" />
 
                                 <Button
                                     Grid.Column="1"
@@ -684,10 +688,26 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
 
-                                <StackPanel
+                                <TextBlock
+                                    x:Name="CheckinEmptyText"
                                     Grid.Column="0"
                                     Margin="0,0,12,0"
                                     VerticalAlignment="Center"
+                                    FontSize="12"
+                                    Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                                    MaxLines="2"
+                                    Opacity="0.8"
+                                    Text="{Binding CheckinStatusText}"
+                                    TextTrimming="CharacterEllipsis"
+                                    TextWrapping="Wrap" />
+
+                                <StackPanel
+                                    x:Name="CheckinDataPanel"
+                                    Grid.Column="0"
+                                    Margin="0,0,12,0"
+                                    VerticalAlignment="Center"
+                                    IsHitTestVisible="False"
+                                    Opacity="0"
                                     Spacing="2">
                                     <TextBlock
                                         FontSize="12"
@@ -718,10 +738,10 @@
                                     Click="OpenCheckinCalendar_Click"
                                     CornerRadius="6"
                                     ToolTipService.ToolTip="{helpers:Loc Key=Home_RewardsCalendar}">
-                                    <FontIcon
-                                        FontSize="13"
+                                    <FontIcon FontFamily="{StaticResource FluentIconsFont}"
+                                        FontSize="16.25"
                                         Foreground="{ThemeResource TextFillColorPrimaryBrush}"
-                                        Glyph="&#xE787;" />
+                                        Glyph="&#xF213;" />
                                 </Button>
                             </Grid>
 
@@ -732,10 +752,15 @@
                                 Background="{ThemeResource CardButtonBackgroundBrush}"
                                 BorderThickness="0"
                                 Command="{Binding ExecuteCheckinCommand}"
-                                Content="{Binding CheckinButtonText}"
                                 CornerRadius="4"
                                 Foreground="{ThemeResource TextFillColorPrimaryBrush}"
-                                IsEnabled="{Binding IsCheckinButtonEnabled, Mode=OneWay}" />
+                                IsEnabled="{Binding IsCheckinButtonEnabled, Mode=OneWay}">
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    Text="{Binding CheckinButtonText}"
+                                    TextTrimming="CharacterEllipsis"
+                                    TextWrapping="NoWrap" />
+                            </Button>
                         </Grid>
                     </Grid>
 
@@ -756,6 +781,7 @@
                         <Grid
                             x:Name="DailyNoteCardGrid"
                             MinWidth="140"
+                            MaxWidth="140"
                             Padding="12"
                             BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                             BorderThickness="1"
@@ -777,7 +803,9 @@
                                     FontWeight="SemiBold"
                                     Foreground="{ThemeResource TextFillColorPrimaryBrush}"
                                     Opacity="0.9"
-                                    Text="{helpers:Loc Key=Home_DailyNotesCard}" />
+                                    Text="{helpers:Loc Key=Home_DailyNotesCard}"
+                                    TextTrimming="CharacterEllipsis"
+                                    TextWrapping="NoWrap" />
                                 <Button
                                     Grid.Column="1"
                                     Width="24"
@@ -802,141 +830,178 @@
                                     VerticalAlignment="Center"
                                     FontSize="13"
                                     Foreground="{ThemeResource TextFillColorPrimaryBrush}"
-                                    IsHitTestVisible="False"
+                                    MaxLines="3"
                                     Opacity="0.8"
-                                    Text="{x:Bind ViewModel.DailyNoteStatus, Mode=OneWay}" TextWrapping="Wrap" />
+                                    Text="{x:Bind ViewModel.DailyNoteStatus, Mode=OneWay}"
+                                    TextTrimming="CharacterEllipsis"
+                                    TextWrapping="Wrap" />
 
                                 <StackPanel
                                     x:Name="DailyNoteDataPanel"
                                     IsHitTestVisible="False"
                                     Opacity="0"
                                     Spacing="8">
-                                    <StackPanel
-                                        Orientation="Horizontal"
-                                        Spacing="8"
-                                        Visibility="{x:Bind ViewModel.ShowResin, Mode=OneWay}">
+                                    <Grid ColumnSpacing="8" Visibility="{x:Bind ViewModel.ShowResin, Mode=OneWay}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
                                         <Image
                                             Width="24"
                                             Height="24"
                                             Source="https://webstatic.mihoyo.com/app/community-game-records/images/logo-1.cd77560a.png"
                                             Stretch="Uniform" />
-                                        <StackPanel VerticalAlignment="Center">
+                                        <StackPanel
+                                            Grid.Column="1"
+                                            VerticalAlignment="Center">
                                             <TextBlock
                                                 FontSize="11"
                                                 Foreground="{ThemeResource TextFillColorPrimaryBrush}"
                                                 Opacity="0.7"
-                                                Text="{helpers:Loc Key=Home_Resin}" />
+                                                Text="{helpers:Loc Key=Home_Resin}"
+                                                TextTrimming="CharacterEllipsis"
+                                                TextWrapping="NoWrap" />
                                             <TextBlock
                                                 FontSize="13"
                                                 FontWeight="SemiBold"
-                                                Foreground="{ThemeResource TextFillColorPrimaryBrush}">
+                                                Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                                                TextTrimming="CharacterEllipsis"
+                                                TextWrapping="NoWrap">
                                                 <Run Text="{x:Bind ViewModel.CurrentResin, Mode=OneWay}" />
                                                 <Run Text="/" />
                                                 <Run Text="{x:Bind ViewModel.MaxResin, Mode=OneWay}" />
                                             </TextBlock>
                                         </StackPanel>
-                                    </StackPanel>
+                                    </Grid>
 
-                                    <StackPanel
-                                        Orientation="Horizontal"
-                                        Spacing="8"
-                                        Visibility="{x:Bind ViewModel.ShowDailyTasks, Mode=OneWay}">
+                                    <Grid ColumnSpacing="8" Visibility="{x:Bind ViewModel.ShowDailyTasks, Mode=OneWay}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
                                         <Image
                                             Width="24"
                                             Height="24"
                                             Source="https://webstatic.mihoyo.com/app/community-game-records/images/logo-3.786c15d1.png"
                                             Stretch="Uniform" />
-                                        <StackPanel VerticalAlignment="Center">
+                                        <StackPanel
+                                            Grid.Column="1"
+                                            VerticalAlignment="Center">
                                             <TextBlock
                                                 FontSize="11"
                                                 Foreground="{ThemeResource TextFillColorPrimaryBrush}"
                                                 Opacity="0.7"
-                                                Text="{helpers:Loc Key=Home_DailyQuests}" />
+                                                Text="{helpers:Loc Key=Home_DailyQuests}"
+                                                TextTrimming="CharacterEllipsis"
+                                                TextWrapping="NoWrap" />
                                             <TextBlock
                                                 FontSize="13"
                                                 FontWeight="SemiBold"
-                                                Foreground="{ThemeResource TextFillColorPrimaryBrush}">
+                                                Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                                                TextTrimming="CharacterEllipsis"
+                                                TextWrapping="NoWrap">
                                                 <Run Text="{x:Bind ViewModel.FinishedTaskNum, Mode=OneWay}" />
                                                 <Run Text="/" />
                                                 <Run Text="{x:Bind ViewModel.TotalTaskNum, Mode=OneWay}" />
                                             </TextBlock>
                                         </StackPanel>
-                                    </StackPanel>
+                                    </Grid>
 
-                                    <StackPanel
-                                        Orientation="Horizontal"
-                                        Spacing="8"
-                                        Visibility="{x:Bind ViewModel.ShowHomeCoin, Mode=OneWay}">
+                                    <Grid ColumnSpacing="8" Visibility="{x:Bind ViewModel.ShowHomeCoin, Mode=OneWay}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
                                         <Image
                                             Width="24"
                                             Height="24"
                                             Source="https://webstatic.mihoyo.com/app/community-game-records/images/logo-2.e5225a21.png"
                                             Stretch="Uniform" />
-                                        <StackPanel VerticalAlignment="Center">
+                                        <StackPanel
+                                            Grid.Column="1"
+                                            VerticalAlignment="Center">
                                             <TextBlock
                                                 FontSize="11"
                                                 Foreground="{ThemeResource TextFillColorPrimaryBrush}"
                                                 Opacity="0.7"
-                                                Text="{helpers:Loc Key=Home_RealmCurrency}" />
+                                                Text="{helpers:Loc Key=Home_RealmCurrency}"
+                                                TextTrimming="CharacterEllipsis"
+                                                TextWrapping="NoWrap" />
                                             <TextBlock
                                                 FontSize="13"
                                                 FontWeight="SemiBold"
-                                                Foreground="{ThemeResource TextFillColorPrimaryBrush}">
+                                                Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                                                TextTrimming="CharacterEllipsis"
+                                                TextWrapping="NoWrap">
                                                 <Run Text="{x:Bind ViewModel.CurrentHomeCoin, Mode=OneWay}" />
                                                 <Run Text="/" />
                                                 <Run Text="{x:Bind ViewModel.MaxHomeCoin, Mode=OneWay}" />
                                             </TextBlock>
                                         </StackPanel>
-                                    </StackPanel>
+                                    </Grid>
 
-                                    <StackPanel
-                                        Orientation="Horizontal"
-                                        Spacing="8"
-                                        Visibility="{x:Bind ViewModel.ShowExpeditions, Mode=OneWay}">
+                                    <Grid ColumnSpacing="8" Visibility="{x:Bind ViewModel.ShowExpeditions, Mode=OneWay}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
                                         <Image
                                             Width="24"
                                             Height="24"
                                             Source="https://webstatic.mihoyo.com/app/community-game-records/images/logo-4.835b640a.png"
                                             Stretch="Uniform" />
-                                        <StackPanel VerticalAlignment="Center">
+                                        <StackPanel
+                                            Grid.Column="1"
+                                            VerticalAlignment="Center">
                                             <TextBlock
                                                 FontSize="11"
                                                 Foreground="{ThemeResource TextFillColorPrimaryBrush}"
                                                 Opacity="0.7"
-                                                Text="{helpers:Loc Key=Home_Expeditions}" />
+                                                Text="{helpers:Loc Key=Home_Expeditions}"
+                                                TextTrimming="CharacterEllipsis"
+                                                TextWrapping="NoWrap" />
                                             <TextBlock
                                                 FontSize="13"
                                                 FontWeight="SemiBold"
-                                                Foreground="{ThemeResource TextFillColorPrimaryBrush}">
+                                                Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                                                TextTrimming="CharacterEllipsis"
+                                                TextWrapping="NoWrap">
                                                 <Run Text="{x:Bind ViewModel.CurrentExpeditionNum, Mode=OneWay}" />
                                                 <Run Text="/" />
                                                 <Run Text="{x:Bind ViewModel.MaxExpeditionNum, Mode=OneWay}" />
                                             </TextBlock>
                                         </StackPanel>
-                                    </StackPanel>
+                                    </Grid>
 
-                                    <StackPanel
-                                        Orientation="Horizontal"
-                                        Spacing="8"
-                                        Visibility="{x:Bind ViewModel.ShowTransformer, Mode=OneWay}">
+                                    <Grid ColumnSpacing="8" Visibility="{x:Bind ViewModel.ShowTransformer, Mode=OneWay}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
                                         <Image
                                             Width="24"
                                             Height="24"
                                             Source="https://webstatic.mihoyo.com/app/community-game-records/images/logo-5.5feb0161.png"
                                             Stretch="Uniform" />
-                                        <StackPanel VerticalAlignment="Center">
+                                        <StackPanel
+                                            Grid.Column="1"
+                                            VerticalAlignment="Center">
                                             <TextBlock
                                                 FontSize="11"
                                                 Foreground="{ThemeResource TextFillColorPrimaryBrush}"
                                                 Opacity="0.7"
-                                                Text="{helpers:Loc Key=Home_Transformer}" />
+                                                Text="{helpers:Loc Key=Home_Transformer}"
+                                                TextTrimming="CharacterEllipsis"
+                                                TextWrapping="NoWrap" />
                                             <TextBlock
                                                 FontSize="13"
                                                 FontWeight="SemiBold"
                                                 Foreground="{ThemeResource TextFillColorPrimaryBrush}"
-                                                Text="{x:Bind ViewModel.TransformerRecoveryTime, Mode=OneWay}" />
+                                                Text="{x:Bind ViewModel.TransformerRecoveryTime, Mode=OneWay}"
+                                                TextTrimming="CharacterEllipsis"
+                                                TextWrapping="NoWrap" />
                                         </StackPanel>
-                                    </StackPanel>
+                                    </Grid>
                                 </StackPanel>
                             </Grid>
                         </Grid>
@@ -1159,10 +1224,10 @@
                                 </Grid>
                             </Flyout>
                         </Button.Flyout>
-                        <FontIcon
-                            FontSize="18"
+                        <FontIcon FontFamily="{StaticResource FluentIconsFont}"
+                            FontSize="22.5"
                             Foreground="{ThemeResource TextFillColorPrimaryBrush}"
-                            Glyph="&#xECAA;" />
+                            Glyph="&#xE9E9;" />
                     </Button>
                 </StackPanel>
             </Border>
@@ -1468,11 +1533,11 @@
 
                 <Button.ContextFlyout>
                     <MenuFlyout>
-                        <MenuFlyoutItem
+                        <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}"
                             Click="SwitchToBilibili_Click"
                             Icon="Switch"
                             Text="{helpers:Loc Key=Home_SwitchBilibili}" />
-                        <MenuFlyoutItem
+                        <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}"
                             Click="SwitchToOfficial_Click"
                             Icon="Switch"
                             Text="{helpers:Loc Key=Home_SwitchOfficial}" />

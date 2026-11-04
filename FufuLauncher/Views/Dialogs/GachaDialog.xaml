@@ -8,9 +8,9 @@
     xmlns:helpers="using:FufuLauncher.Helpers"
     mc:Ignorable="d"
     Title="{helpers:Loc Key=GachaDialog_Title}"
+    TitleTemplate="{StaticResource AppContentDialogTitleTemplate}"
     CloseButtonText="{helpers:Loc Key=GachaDialog_Close}"
     DefaultButton="Close"
-    Style="{ThemeResource DefaultContentDialogStyle}"
     MinWidth="850"
     Height="750"
     Loaded="GachaDialog_Loaded">
@@ -20,8 +20,11 @@
         <helpers:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
 
         <Style TargetType="TextBlock" x:Key="LabelStyle">
+            <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="helpers:TrimmedToolTip.IsEnabled" Value="True" />
         </Style>
 
         <SolidColorBrush x:Key="PityProgressBarForeground" Color="#FFD700" />
@@ -76,6 +79,7 @@
         <ListView Grid.Row="1" ItemsSource="{x:Bind ViewModel.Statistics, Mode=OneWay}" SelectionMode="None">
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem">
+                    <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
                     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                     <Setter Property="Margin" Value="0,0,0,12" />
                     <Setter Property="Padding" Value="0" />
@@ -83,7 +87,7 @@
             </ListView.ItemContainerStyle>
             <ListView.ItemTemplate>
                 <DataTemplate x:DataType="models:GachaStatistic">
-                    <Expander HorizontalAlignment="Stretch" IsExpanded="True" CornerRadius="8">
+                    <Expander FontFamily="{StaticResource AppGlobalFont}" HorizontalAlignment="Stretch" IsExpanded="True" CornerRadius="8">
                         <Expander.Header>
                             <Grid HorizontalAlignment="Stretch" Margin="0,8">
                                 <Grid.ColumnDefinitions>

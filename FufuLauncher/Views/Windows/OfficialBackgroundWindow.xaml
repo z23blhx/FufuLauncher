@@ -50,8 +50,11 @@
                 </Style>
 
                 <Style x:Key="OfficialBgBadgeTextStyle" TargetType="TextBlock">
+                    <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
                     <Setter Property="FontSize" Value="11" />
                     <Setter Property="Foreground" Value="White" />
+                    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                    <Setter Property="helpers:TrimmedToolTip.IsEnabled" Value="True" />
                 </Style>
             </ResourceDictionary>
         </Grid.Resources>
@@ -399,7 +402,7 @@
             </Border>
         </Grid>
 
-        <InfoBar
+        <InfoBar FontFamily="{StaticResource AppGlobalFont}"
             Grid.Row="2"
             Margin="24,0,24,16"
             IsClosable="True"

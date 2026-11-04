@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) FufuLauncher Dev Team. All rights reserved.
 Licensed under the MIT License.
 */
@@ -144,7 +144,7 @@ namespace FufuLauncher
 
                     foreach (var quarantined in PluginInjectionGuard.QuarantineRootStrayFiles())
                     {
-                        Debug.WriteLine($"[Program] 已重命名插件根目录残留文件: {quarantined}");
+                        DebugLog.Info("Program", $"[Program] Renamed leftover files in plugin root: {quarantined}");
                     }
 
                     var conflicts = PluginInjectionGuard.FindDuplicateDllNames(PluginConflictSettings.Read());
@@ -191,24 +191,27 @@ namespace FufuLauncher
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine($"[Program] 注入前信任校验异常（继续注入）：{ex.Message}");
+                    DebugLog.Info("Program",
+                        $"[Program] Pre-injection trust check exception (continuing injection): {ex.Message}");
                 }
 
                 var result = launcher.LaunchGameAndInject(gameExePath, dllPath, commandLineArgs, out var errorMessage,
                     out var pid);
                 if (result != 0)
                 {
-                    MessageBox(IntPtr.Zero,
-                        string.Format("Program_InjectionFailed".GetLocalized(), errorMessage, result),
-                        "Program_ErrorTitle".GetLocalized(), 0x10);
+                    var failureMessage =
+                        string.Format("Program_InjectionFailed".GetLocalized(), errorMessage, result);
+                    ElevatedInjectionResultFile.Write(failureMessage);
+                    MessageBox(IntPtr.Zero, failureMessage, "Program_ErrorTitle".GetLocalized(), 0x10);
                 }
 
                 exitCode = result == 0 ? 0 : 1;
             }
             catch (Exception ex)
             {
-                MessageBox(IntPtr.Zero, string.Format("Program_InjectionException".GetLocalized(), ex.Message),
-                    "Program_ErrorTitle".GetLocalized(), 0x10);
+                var exceptionMessage = string.Format("Program_InjectionException".GetLocalized(), ex.Message);
+                ElevatedInjectionResultFile.Write(exceptionMessage);
+                MessageBox(IntPtr.Zero, exceptionMessage, "Program_ErrorTitle".GetLocalized(), 0x10);
             }
             finally
             {
@@ -238,13 +241,14 @@ namespace FufuLauncher
         private static string ResolveInjectDllPath(LauncherService launcher)
         {
             var defaultDllPath = launcher.GetDefaultDllPath();
-            if (!string.IsNullOrEmpty(defaultDllPath) && File.Exists(defaultDllPath))
+            if (!string.IsNullOrEmpty(defaultDllPath) && File.Exists(defaultDllPath) &&
+                PluginGameVersionGuard.IsPluginUsable(defaultDllPath))
             {
                 return defaultDllPath;
             }
 
             var lightweightDllPath = LightweightPluginService.LitePluginDllPath;
-            if (File.Exists(lightweightDllPath))
+            if (File.Exists(lightweightDllPath) && PluginGameVersionGuard.IsPluginUsable(lightweightDllPath))
             {
                 return lightweightDllPath;
             }
@@ -255,7 +259,9 @@ namespace FufuLauncher
                 if (Directory.Exists(pluginsDir))
                 {
                     var pluginDll = Directory.GetFiles(pluginsDir, "*.dll", SearchOption.AllDirectories)
-                        .FirstOrDefault(file => !file.EndsWith(".disabled", StringComparison.OrdinalIgnoreCase));
+                        .FirstOrDefault(file =>
+                            !file.EndsWith(".disabled", StringComparison.OrdinalIgnoreCase) &&
+                            PluginGameVersionGuard.IsPluginUsable(file));
 
                     if (!string.IsNullOrEmpty(pluginDll))
                     {
