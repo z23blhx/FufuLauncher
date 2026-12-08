@@ -4,6 +4,7 @@ Licensed under the MIT License.
 */
 
 using System.Collections.Concurrent;
+using AsyncKeyedLock;
 using FufuLauncher.Helpers;
 using FufuLauncher.Models.GameServer;
 
@@ -12,7 +13,8 @@ namespace FufuLauncher.Services.GameServer;
 public sealed class GameUpdateContext
 {
     public GameUpdateContext(string gameDir, GameServerScheme scheme, IProgress<GameServerConversionProgress> progress,
-        Action<string> log, CancellationToken token, GameServerDownloadMonitor? downloadMonitor = null)
+        Action<string> log, CancellationToken token, GameServerDownloadMonitor? downloadMonitor = null,
+        string? chunksDirectory = null)
     {
         GameDir = gameDir;
         Scheme = scheme;
@@ -27,7 +29,7 @@ public sealed class GameUpdateContext
             CancellationToken = token,
         };
 
-        ChunksDir = Path.Combine(gameDir, GameUpdateService.ChunksDirectoryName);
+        ChunksDir = chunksDirectory ?? Path.Combine(gameDir, GameUpdateService.ChunksDirectoryName);
         PredownloadStatusFilePath = Path.Combine(ChunksDir, GameUpdateService.PredownloadStatusFileName);
     }
 
@@ -81,7 +83,7 @@ public sealed class GameUpdateContext
         get;
     } = new(StringComparer.Ordinal);
 
-    public KeyedSemaphoreSlim ChunkLocks
+    public AsyncKeyedLocker<string> ChunkLocks
     {
         get;
     } = new();

@@ -19,12 +19,18 @@ internal sealed class TrayContextMenuViewModel
         CheckinCommand = new RelayCommand(checkin);
         SwitchServerCommand = new RelayCommand(switchServer);
         McpCommand = new RelayCommand(openMcp);
+        RestartAsAdministratorCommand = new RelayCommand(
+            () => AppRestartHelper.TryRestart(asAdministrator: true),
+            () => !SystemEnvironmentHelper.IsRunningAsAdministrator());
         ExitCommand = new RelayCommand(exit);
     }
 
     public string Title => "AppDisplayName".GetLocalized();
 
-    public FontFamily TrayIconFont { get; } = new(
+    public FontFamily TrayIconFont
+    {
+        get;
+    } = new(
         OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000)
             ? "Segoe Fluent Icons"
             : "Segoe MDL2 Assets");
@@ -53,6 +59,8 @@ internal sealed class TrayContextMenuViewModel
     {
         get;
     }
+
+    public IRelayCommand RestartAsAdministratorCommand { get; }
 
     public IRelayCommand ExitCommand
     {

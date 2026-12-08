@@ -18,7 +18,8 @@ public partial class AccountManager
         await _lock.WaitAsync();
         try
         {
-            string stuid = ExtractStuid(cookies, serverType);
+            string stuid = MiHoYo.AccountCookieIdentity.GetUid(cookies)
+                           ?? throw new ArgumentException("Account_CannotExtractId".GetLocalized());
             string id = $"{serverType}_{stuid}";
 
             var existingEntry = _accountList.Accounts.FirstOrDefault(a => a.Id == id);
@@ -114,7 +115,8 @@ public partial class AccountManager
         }
     }
 
-    public async Task UpdateAccountMetaAsync(string accountId, string nickname, string avatarUrl, string gameUid = "")
+    public async Task UpdateAccountMetaAsync(string accountId, string nickname, string avatarUrl, string gameUid = "",
+        string? avatarPendantUrl = null)
     {
         await _lock.WaitAsync();
         try
@@ -124,6 +126,7 @@ public partial class AccountManager
             {
                 entry.Nickname = nickname;
                 entry.AvatarUrl = avatarUrl;
+                entry.AvatarPendantUrl = avatarPendantUrl;
                 if (!string.IsNullOrEmpty(gameUid))
                     entry.GameUid = gameUid;
                 await SaveAccountListAsync();
@@ -135,19 +138,22 @@ public partial class AccountManager
         }
     }
 
-    private string ExtractStuid(Dictionary<string, string> cookies, string serverType)
+    public async Task UpdateAvatarPendantAsync(string accountId, string? avatarPendantUrl)
     {
-        if (serverType == "cn")
+        await _lock.WaitAsync();
+        try
         {
-            if (cookies.TryGetValue("ltuid", out var ltuid)) return ltuid;
-            if (cookies.TryGetValue("stuid", out var stuid)) return stuid;
+            var entry = _accountList.Accounts.FirstOrDefault(a => a.Id == accountId);
+            if (entry != null)
+            {
+                entry.AvatarPendantUrl = avatarPendantUrl;
+                await SaveAccountListAsync();
+            }
         }
-        else
+        finally
         {
-            if (cookies.TryGetValue("ltuid_v2", out var ltuidV2)) return ltuidV2;
+            _lock.Release();
         }
-
-        throw new ArgumentException("无法提取账户 ID");
     }
 
     #endregion

@@ -1,4 +1,4 @@
-<Page x:Class="FufuLauncher.Views.SettingsPage"
+﻿<Page x:Class="FufuLauncher.Views.SettingsPage"
       x:Name="SettingsPageRoot"
       NavigationCacheMode="Required"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -312,8 +312,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=SectionAppearance}" Tag="AppearanceItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF592;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -323,8 +323,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=HomeCardDisplayTitle}" Tag="HomeCardsItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF133;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -334,8 +334,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=SectionGameAnnouncement}" Tag="GameAnnouncementItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF537;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -345,8 +345,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=WidgetItemsTitle}" Tag="WidgetsItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE6C4;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -356,8 +356,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=NotesItemsTitle}" Tag="NotesItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF56B;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -367,8 +367,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=SectionHomeText}" Tag="HomeTextItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF7E4;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -378,8 +378,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=ImageSource_Title}" Tag="ImageSourceItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF488;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -389,8 +389,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=SectionBackground}" Tag="BackgroundItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE725;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -400,8 +400,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=SectionWindowEffects}" Tag="WindowEffectsItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF8FA;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -414,8 +414,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=SectionLaunchConfig}" Tag="LaunchConfigItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF677;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -425,8 +425,19 @@
                 <NavigationViewItem Content="{helpers:Loc Key=SectionScreenshotSettings}" Tag="ScreenshotSettingsItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF254;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
+                            <FontIcon.RenderTransform>
+                                <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
+                            </FontIcon.RenderTransform>
+                        </FontIcon>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="{helpers:Loc Key=SectionQuickFps}" Tag="QuickFpsItem">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xF4B8;"
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -436,8 +447,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=SectionCheckinSettings}" Tag="CheckinSettingsItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF21C;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -450,8 +461,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=SectionLanguage}" Tag="LanguageItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF4F3;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -461,8 +472,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=SectionWindowBehavior}" Tag="WindowBehaviorItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF8B5;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -472,8 +483,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=SectionStartup}" Tag="StartupItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF60E;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -483,8 +494,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=SectionStartupSound}" Tag="StartupSoundItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xEB42;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -494,8 +505,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=SectionAdvancedOptions}" Tag="AdvancedOptionsItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF6A9;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -505,19 +516,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=SectionStoragePaths}" Tag="StoragePathItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF418;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
-                            <FontIcon.RenderTransform>
-                                <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
-                            </FontIcon.RenderTransform>
-                        </FontIcon>
-                    </NavigationViewItem.Icon>
-                </NavigationViewItem>
-                <NavigationViewItem Content="{helpers:Loc Key=SectionMcp}" Tag="McpItem">
-                    <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xE999;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -527,8 +527,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=SectionUpdate}" Tag="UpdateItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF190;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -541,8 +541,8 @@
                 <NavigationViewItem Content="{helpers:Loc Key=SectionAbout}" Tag="AboutItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xF4A3;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
@@ -552,14 +552,37 @@
                 <NavigationViewItem Content="{helpers:Loc Key=SectionSecurityAuth}" Tag="SecurityAuthItem">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xEAC8;"
-                            FontFamily="{StaticResource FluentIconsFont}"
-                            RenderTransformOrigin="0.5,0.5">
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
                             <FontIcon.RenderTransform>
                                 <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
                             </FontIcon.RenderTransform>
                         </FontIcon>
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
+                <NavigationViewItem Content="{helpers:Loc Key=SectionServiceStatus}" Tag="ServiceStatusItem">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE9DC;"
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
+                            <FontIcon.RenderTransform>
+                                <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
+                            </FontIcon.RenderTransform>
+                        </FontIcon>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="{helpers:Loc Key=SectionMcp}" Tag="McpItem">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE999;"
+                                  FontFamily="{StaticResource FluentIconsFont}"
+                                  RenderTransformOrigin="0.5,0.5">
+                            <FontIcon.RenderTransform>
+                                <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
+                            </FontIcon.RenderTransform>
+                        </FontIcon>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
             </NavigationView.MenuItems>
         </NavigationView>
 
@@ -567,6 +590,7 @@
 
             <ScrollViewer x:Name="SettingsScrollViewer"
                           Padding="32,20,32,40"
+                          IsTabStop="True"
                           VerticalScrollBarVisibility="Auto"
                           HorizontalScrollMode="Disabled"
                           ViewChanged="SettingsScrollViewer_ViewChanged">
@@ -1037,7 +1061,8 @@
                             <StackPanel>
                                 <TextBlock Style="{StaticResource CardIntroStyle}"
                                            Text="{helpers:Loc Key=NotesItemsCaption}" />
-                                <InfoBar FontFamily="{StaticResource AppGlobalFont}" Style="{StaticResource RowInfoBarStyle}"
+                                <InfoBar FontFamily="{StaticResource AppGlobalFont}"
+                                         Style="{StaticResource RowInfoBarStyle}"
                                          Severity="Warning"
                                          Title="{helpers:Loc Key=NotesWarningTitle}"
                                          Message="{helpers:Loc Key=NotesWarningMessage}" />
@@ -1486,7 +1511,8 @@
                                                  GroupName="WindowBackdrop"
                                                  IsChecked="{Binding CurrentWindowBackdrop, Mode=TwoWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Acrylic}" />
                                 </StackPanel>
-                                <InfoBar FontFamily="{StaticResource AppGlobalFont}" Style="{StaticResource RowInfoBarStyle}"
+                                <InfoBar FontFamily="{StaticResource AppGlobalFont}"
+                                         Style="{StaticResource RowInfoBarStyle}"
                                          Severity="Warning"
                                          Message="{helpers:Loc Key=MicaWarning}" />
 
@@ -1700,7 +1726,8 @@
                                                  PlaceholderText="{helpers:Loc Key=CustomLaunchArgsPlaceholder}"
                                                  MaxWidth="440"
                                                  HorizontalAlignment="Left" />
-                                        <InfoBar FontFamily="{StaticResource AppGlobalFont}" Style="{StaticResource RowInfoBarStyle}"
+                                        <InfoBar FontFamily="{StaticResource AppGlobalFont}"
+                                                 Style="{StaticResource RowInfoBarStyle}"
                                                  Severity="Informational"
                                                  Message="{helpers:Loc Key=CustomLaunchArgsInfo}"
                                                  FontSize="12" />
@@ -1957,6 +1984,254 @@
                         </Border>
                     </StackPanel>
 
+                    <StackPanel x:Name="QuickFpsItem" Style="{StaticResource SectionBlockStyle}">
+                        <TextBlock Text="{helpers:Loc Key=SectionQuickFps}"
+                                   Style="{StaticResource SectionHeaderStyle}" />
+                        <Border Style="{StaticResource SettingsCardStyle}" Translation="0,0,32">
+                            <Border.Shadow>
+                                <ThemeShadow />
+                            </Border.Shadow>
+                            <StackPanel>
+
+                                <Grid Style="{StaticResource SettingsRowStyle}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Style="{StaticResource RowIconStyle}" Glyph="&#xF4B8;" />
+                                    <StackPanel Grid.Column="1" Style="{StaticResource RowTextStyle}">
+                                        <TextBlock Style="{StaticResource RowTitleStyle}"
+                                                   Text="{helpers:Loc Key=QuickFpsEnableTitle}" />
+                                        <TextBlock Style="{StaticResource RowCaptionStyle}"
+                                                   Text="{helpers:Loc Key=QuickFpsEnableCaption}" />
+                                    </StackPanel>
+                                    <ToggleSwitch x:Name="QuickFpsEnabledToggle" Grid.Column="2"
+                                                  Style="{StaticResource RowToggleStyle}"
+                                                  Toggled="OnQuickFpsEnabledToggled" />
+                                </Grid>
+
+                                <Rectangle Style="{StaticResource RowDividerStyle}" />
+
+                                <Grid Style="{StaticResource SettingsRowStyle}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Style="{StaticResource RowIconStyle}" Glyph="&#xE7FC;" />
+                                    <StackPanel Grid.Column="1" Style="{StaticResource RowTextStyle}">
+                                        <TextBlock Style="{StaticResource RowTitleStyle}"
+                                                   Text="{helpers:Loc Key=QuickFpsGameOnlyTitle}" />
+                                        <TextBlock Style="{StaticResource RowCaptionStyle}"
+                                                   Text="{helpers:Loc Key=QuickFpsGameOnlyCaption}" />
+                                    </StackPanel>
+                                    <ToggleSwitch x:Name="QuickFpsGameOnlyToggle" Grid.Column="2"
+                                                  Style="{StaticResource RowToggleStyle}"
+                                                  Toggled="OnQuickFpsGameOnlyToggled" />
+                                </Grid>
+
+                                <Rectangle Style="{StaticResource RowDividerStyle}" />
+
+                                <Grid Style="{StaticResource SettingsRowStyle}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Style="{StaticResource RowIconStyle}" Glyph="&#xE945;" />
+                                    <StackPanel Grid.Column="1" Style="{StaticResource RowTextStyle}">
+                                        <TextBlock Style="{StaticResource RowTitleStyle}"
+                                                   Text="{helpers:Loc Key=QuickFpsActionsTitle}" />
+                                        <TextBlock Style="{StaticResource RowCaptionStyle}"
+                                                   Text="{helpers:Loc Key=QuickFpsActionsCaption}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="20"
+                                                VerticalAlignment="Center" Margin="16,0,0,0">
+                                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                            <TextBlock Text="{helpers:Loc Key=QuickFpsSwitchLabel}"
+                                                       FontSize="12" Opacity="0.85" VerticalAlignment="Center" />
+                                            <ToggleSwitch x:Name="QuickFpsSwitchToggle"
+                                                          Style="{StaticResource RowToggleStyle}" Margin="0"
+                                                          Toggled="OnQuickFpsSwitchToggled" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                            <TextBlock Text="{helpers:Loc Key=QuickFpsAdjustLabel}"
+                                                       FontSize="12" Opacity="0.85" VerticalAlignment="Center" />
+                                            <ToggleSwitch x:Name="QuickFpsAdjustToggle"
+                                                          Style="{StaticResource RowToggleStyle}" Margin="0"
+                                                          Toggled="OnQuickFpsAdjustToggled" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Rectangle Style="{StaticResource RowDividerStyle}" />
+
+                                <Grid Style="{StaticResource SettingsRowStyle}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Style="{StaticResource RowIconStyle}" Glyph="&#xF4B8;" />
+                                    <StackPanel Grid.Column="1" Style="{StaticResource RowTextStyle}">
+                                        <TextBlock Style="{StaticResource RowTitleStyle}"
+                                                   Text="{helpers:Loc Key=QuickFpsAdjustTitle}" />
+                                        <TextBlock Style="{StaticResource RowCaptionStyle}"
+                                                   Text="{helpers:Loc Key=QuickFpsAdjustCaption}" />
+                                    </StackPanel>
+                                </Grid>
+                                <StackPanel Style="{StaticResource RowSubPanelStyle}" Orientation="Horizontal"
+                                            Spacing="12">
+                                    <NumberBox x:Name="QuickFpsStepBox" Style="{StaticResource RowNumberBoxStyle}"
+                                               Width="120" Margin="0"
+                                               Header="{helpers:Loc Key=QuickFpsStep}"
+                                               Minimum="1" Maximum="100000" SmallChange="1"
+                                               ValueChanged="OnQuickFpsStepChanged" />
+                                    <ComboBox x:Name="QuickFpsIncreaseKeyBox" Style="{StaticResource RowComboBoxStyle}"
+                                              Width="170" MinWidth="0" Margin="0"
+                                              Header="{helpers:Loc Key=QuickFpsIncreaseKey}"
+                                              ItemsSource="{x:Bind QuickFpsKeyChoices}"
+                                              DisplayMemberPath="KeyName" SelectedValuePath="KeyCode"
+                                              SelectionChanged="OnQuickFpsIncreaseKeyChanged" />
+                                    <ComboBox x:Name="QuickFpsDecreaseKeyBox" Style="{StaticResource RowComboBoxStyle}"
+                                              Width="170" MinWidth="0" Margin="0"
+                                              Header="{helpers:Loc Key=QuickFpsDecreaseKey}"
+                                              ItemsSource="{x:Bind QuickFpsKeyChoices}"
+                                              DisplayMemberPath="KeyName" SelectedValuePath="KeyCode"
+                                              SelectionChanged="OnQuickFpsDecreaseKeyChanged" />
+                                </StackPanel>
+
+                                <Rectangle Style="{StaticResource RowDividerStyle}" />
+
+                                <Grid Style="{StaticResource SettingsRowStyle}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Style="{StaticResource RowIconStyle}" Glyph="&#xE713;" />
+                                    <StackPanel Grid.Column="1" Style="{StaticResource RowTextStyle}">
+                                        <TextBlock Style="{StaticResource RowTitleStyle}"
+                                                   Text="{helpers:Loc Key=QuickFpsSlotsTitle}" />
+                                        <TextBlock Style="{StaticResource RowCaptionStyle}"
+                                                   Text="{helpers:Loc Key=QuickFpsSlotsCaption}" />
+                                    </StackPanel>
+                                </Grid>
+                                <StackPanel Style="{StaticResource RowSubPanelStyle}" Spacing="8">
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="150" />
+                                            <ColumnDefinition Width="190" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="1" FontSize="12" Opacity="0.7"
+                                                   Text="{helpers:Loc Key=QuickFpsFps}" />
+                                        <TextBlock Grid.Column="2" FontSize="12" Opacity="0.7"
+                                                   Text="{helpers:Loc Key=QuickFpsKey}" />
+                                    </Grid>
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="150" />
+                                            <ColumnDefinition Width="190" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="QuickFpsSlot1Label" VerticalAlignment="Center"
+                                                   FontSize="12" Opacity="0.85" />
+                                        <NumberBox x:Name="QuickFpsSlot1FpsBox" Grid.Column="1"
+                                                   Style="{StaticResource RowNumberBoxStyle}" Width="140" Margin="0"
+                                                   Minimum="1" Maximum="100000" SmallChange="1"
+                                                   Tag="1" ValueChanged="OnQuickFpsSlotFpsChanged" />
+                                        <ComboBox x:Name="QuickFpsSlot1KeyBox" Grid.Column="2"
+                                                  Style="{StaticResource RowComboBoxStyle}" Width="180" MinWidth="0"
+                                                  Margin="0"
+                                                  ItemsSource="{x:Bind QuickFpsKeyChoices}"
+                                                  DisplayMemberPath="KeyName" SelectedValuePath="KeyCode"
+                                                  Tag="1" SelectionChanged="OnQuickFpsSlotKeyChanged" />
+                                    </Grid>
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="150" />
+                                            <ColumnDefinition Width="190" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="QuickFpsSlot2Label" VerticalAlignment="Center"
+                                                   FontSize="12" Opacity="0.85" />
+                                        <NumberBox x:Name="QuickFpsSlot2FpsBox" Grid.Column="1"
+                                                   Style="{StaticResource RowNumberBoxStyle}" Width="140" Margin="0"
+                                                   Minimum="1" Maximum="100000" SmallChange="1"
+                                                   Tag="2" ValueChanged="OnQuickFpsSlotFpsChanged" />
+                                        <ComboBox x:Name="QuickFpsSlot2KeyBox" Grid.Column="2"
+                                                  Style="{StaticResource RowComboBoxStyle}" Width="180" MinWidth="0"
+                                                  Margin="0"
+                                                  ItemsSource="{x:Bind QuickFpsKeyChoices}"
+                                                  DisplayMemberPath="KeyName" SelectedValuePath="KeyCode"
+                                                  Tag="2" SelectionChanged="OnQuickFpsSlotKeyChanged" />
+                                    </Grid>
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="150" />
+                                            <ColumnDefinition Width="190" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="QuickFpsSlot3Label" VerticalAlignment="Center"
+                                                   FontSize="12" Opacity="0.85" />
+                                        <NumberBox x:Name="QuickFpsSlot3FpsBox" Grid.Column="1"
+                                                   Style="{StaticResource RowNumberBoxStyle}" Width="140" Margin="0"
+                                                   Minimum="1" Maximum="100000" SmallChange="1"
+                                                   Tag="3" ValueChanged="OnQuickFpsSlotFpsChanged" />
+                                        <ComboBox x:Name="QuickFpsSlot3KeyBox" Grid.Column="2"
+                                                  Style="{StaticResource RowComboBoxStyle}" Width="180" MinWidth="0"
+                                                  Margin="0"
+                                                  ItemsSource="{x:Bind QuickFpsKeyChoices}"
+                                                  DisplayMemberPath="KeyName" SelectedValuePath="KeyCode"
+                                                  Tag="3" SelectionChanged="OnQuickFpsSlotKeyChanged" />
+                                    </Grid>
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="150" />
+                                            <ColumnDefinition Width="190" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="QuickFpsSlot4Label" VerticalAlignment="Center"
+                                                   FontSize="12" Opacity="0.85" />
+                                        <NumberBox x:Name="QuickFpsSlot4FpsBox" Grid.Column="1"
+                                                   Style="{StaticResource RowNumberBoxStyle}" Width="140" Margin="0"
+                                                   Minimum="1" Maximum="100000" SmallChange="1"
+                                                   Tag="4" ValueChanged="OnQuickFpsSlotFpsChanged" />
+                                        <ComboBox x:Name="QuickFpsSlot4KeyBox" Grid.Column="2"
+                                                  Style="{StaticResource RowComboBoxStyle}" Width="180" MinWidth="0"
+                                                  Margin="0"
+                                                  ItemsSource="{x:Bind QuickFpsKeyChoices}"
+                                                  DisplayMemberPath="KeyName" SelectedValuePath="KeyCode"
+                                                  Tag="4" SelectionChanged="OnQuickFpsSlotKeyChanged" />
+                                    </Grid>
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="150" />
+                                            <ColumnDefinition Width="190" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="QuickFpsSlot5Label" VerticalAlignment="Center"
+                                                   FontSize="12" Opacity="0.85" />
+                                        <NumberBox x:Name="QuickFpsSlot5FpsBox" Grid.Column="1"
+                                                   Style="{StaticResource RowNumberBoxStyle}" Width="140" Margin="0"
+                                                   Minimum="1" Maximum="100000" SmallChange="1"
+                                                   Tag="5" ValueChanged="OnQuickFpsSlotFpsChanged" />
+                                        <ComboBox x:Name="QuickFpsSlot5KeyBox" Grid.Column="2"
+                                                  Style="{StaticResource RowComboBoxStyle}" Width="180" MinWidth="0"
+                                                  Margin="0"
+                                                  ItemsSource="{x:Bind QuickFpsKeyChoices}"
+                                                  DisplayMemberPath="KeyName" SelectedValuePath="KeyCode"
+                                                  Tag="5" SelectionChanged="OnQuickFpsSlotKeyChanged" />
+                                    </Grid>
+                                </StackPanel>
+
+                                <TextBlock Text="{helpers:Loc Key=QuickFpsHint}"
+                                           Style="{StaticResource RowCaptionStyle}"
+                                           Margin="36,4,0,4" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
                     <StackPanel x:Name="CheckinSettingsItem" Style="{StaticResource SectionBlockStyle}">
                         <TextBlock Text="{helpers:Loc Key=SectionCheckinSettings}"
                                    Style="{StaticResource SectionHeaderStyle}" />
@@ -2014,7 +2289,6 @@
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <FontIcon Style="{StaticResource RowIconStyle}" Glyph="&#xF45A;" />
                                     <StackPanel Grid.Column="1" Style="{StaticResource RowTextStyle}">
@@ -2023,31 +2297,10 @@
                                         <TextBlock Style="{StaticResource RowCaptionStyle}"
                                                    Text="{helpers:Loc Key=CommunityCheckinCaption}" />
                                     </StackPanel>
-                                    <Button Grid.Column="2"
-                                            Style="{StaticResource RowInfoButtonStyle}"
-                                            Click="OnCommunityCheckinInfoClick">
-                                        <FontIcon Glyph="&#xE946;" FontSize="15"
-                                                  Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                    </Button>
-                                    <ToggleSwitch Grid.Column="3" Style="{StaticResource RowToggleStyle}"
-                                                  Margin="8,0,0,0"
+                                    <ToggleSwitch Grid.Column="2" Style="{StaticResource RowToggleStyle}"
                                                   IsEnabled="{x:Bind ViewModel.CanEditCheckinOptions, Mode=OneWay}"
                                                   IsOn="{x:Bind ViewModel.IsCommunityCheckinEnabled, Mode=TwoWay}" />
                                 </Grid>
-                                <StackPanel Style="{StaticResource RowSubPanelStyle}"
-                                            Orientation="Horizontal"
-                                            Spacing="20"
-                                            Visibility="{x:Bind ViewModel.IsCommunityCheckinEnabled, Mode=OneWay}">
-                                    <CheckBox Content="{helpers:Loc Key=Like}" MinWidth="0"
-                                              IsEnabled="{x:Bind ViewModel.CanEditCheckinOptions, Mode=OneWay}"
-                                              IsChecked="{x:Bind ViewModel.IsCommunityLikeEnabled, Mode=TwoWay}" />
-                                    <CheckBox Content="{helpers:Loc Key=ReadPosts}" MinWidth="0"
-                                              IsEnabled="{x:Bind ViewModel.CanEditCheckinOptions, Mode=OneWay}"
-                                              IsChecked="{x:Bind ViewModel.IsCommunityReadEnabled, Mode=TwoWay}" />
-                                    <CheckBox Content="{helpers:Loc Key=Share}" MinWidth="0"
-                                              IsEnabled="{x:Bind ViewModel.CanEditCheckinOptions, Mode=OneWay}"
-                                              IsChecked="{x:Bind ViewModel.IsCommunityShareEnabled, Mode=TwoWay}" />
-                                </StackPanel>
 
                                 <Rectangle Style="{StaticResource RowDividerStyle}" />
 
@@ -2178,10 +2431,10 @@
                                                                 <ColumnDefinition Width="Auto" />
                                                             </Grid.ColumnDefinitions>
                                                             <CheckBox
-                                                                      IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                                                      IsEnabled="{Binding DataContext.IsBatchCheckinEnabled, ElementName=SettingsPageRoot, Mode=OneWay}"
-                                                                      MinWidth="0"
-                                                                      VerticalAlignment="Center" />
+                                                                IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                                IsEnabled="{Binding DataContext.IsBatchCheckinEnabled, ElementName=SettingsPageRoot, Mode=OneWay}"
+                                                                MinWidth="0"
+                                                                VerticalAlignment="Center" />
                                                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                                                 <TextBlock Text="{Binding Nickname}" FontSize="14"
                                                                            TextTrimming="CharacterEllipsis"
@@ -2192,19 +2445,19 @@
                                                             <StackPanel Grid.Column="2" Orientation="Horizontal"
                                                                         Spacing="4" VerticalAlignment="Center">
                                                                 <Button
-                                                                        Click="OnCheckinAccountMoveUpClick"
-                                                                        Tag="{Binding}"
-                                                                        IsEnabled="{Binding CanMoveUp, Mode=OneWay}"
-                                                                        Width="32" Height="32" Padding="0"
-                                                                        AutomationProperties.Name="&#x2191;">
+                                                                    Click="OnCheckinAccountMoveUpClick"
+                                                                    Tag="{Binding}"
+                                                                    IsEnabled="{Binding CanMoveUp, Mode=OneWay}"
+                                                                    Width="32" Height="32" Padding="0"
+                                                                    AutomationProperties.Name="&#x2191;">
                                                                     <FontIcon Glyph="&#xE70E;" FontSize="14" />
                                                                 </Button>
                                                                 <Button
-                                                                        Click="OnCheckinAccountMoveDownClick"
-                                                                        Tag="{Binding}"
-                                                                        IsEnabled="{Binding CanMoveDown, Mode=OneWay}"
-                                                                        Width="32" Height="32" Padding="0"
-                                                                        AutomationProperties.Name="&#x2193;">
+                                                                    Click="OnCheckinAccountMoveDownClick"
+                                                                    Tag="{Binding}"
+                                                                    IsEnabled="{Binding CanMoveDown, Mode=OneWay}"
+                                                                    Width="32" Height="32" Padding="0"
+                                                                    AutomationProperties.Name="&#x2193;">
                                                                     <FontIcon Glyph="&#xE70D;" FontSize="14" />
                                                                 </Button>
                                                                 <Button Click="OnCloudCredentialClick"
@@ -2240,7 +2493,7 @@
                                                                                 Content="{helpers:Loc Key=RemoveCloudCredentialTooltip}" />
                                                                         </ToolTipService.ToolTip>
                                                                         <FontIcon Glyph="&#xE74D;" FontSize="14"
-                                                                                  Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
+                                                                                Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
                                                                     </Button>
                                                                 </Grid>
                                                             </StackPanel>
@@ -3000,7 +3253,8 @@
                                             Command="{x:Bind ViewModel.ChangeCachePathCommand}" />
                                 </StackPanel>
 
-                                <InfoBar FontFamily="{StaticResource AppGlobalFont}" Style="{StaticResource RowInfoBarStyle}"
+                                <InfoBar FontFamily="{StaticResource AppGlobalFont}"
+                                         Style="{StaticResource RowInfoBarStyle}"
                                          Severity="Error"
                                          IsClosable="True"
                                          FontSize="12"
@@ -3531,6 +3785,27 @@
                                             Content="{helpers:Loc Key=ModTrust_SyncBtn}"
                                             Click="OnModTrustSyncClick" />
                                 </Grid>
+
+                                <Rectangle Style="{StaticResource RowDividerStyle}" />
+
+                                <Grid Style="{StaticResource SettingsRowStyle}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Style="{StaticResource RowIconStyle}" Glyph="&#xE774;" />
+                                    <StackPanel Grid.Column="1" Style="{StaticResource RowTextStyle}">
+                                        <TextBlock Style="{StaticResource RowTitleStyle}"
+                                                   Text="{helpers:Loc Key=Settings_SslCheck_Title}" />
+                                        <TextBlock Style="{StaticResource RowCaptionStyle}"
+                                                   Text="{helpers:Loc Key=Settings_SslCheck_Caption}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="2"
+                                            Style="{StaticResource RowButtonStyle}"
+                                            Content="{helpers:Loc Key=Settings_SslCheck_Btn}"
+                                            Click="OnVerifySslCertificatesClick" />
+                                </Grid>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -3542,24 +3817,46 @@
                             <Border.Shadow>
                                 <ThemeShadow />
                             </Border.Shadow>
-                            <Grid Style="{StaticResource SettingsRowStyle}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <FontIcon Style="{StaticResource RowIconStyle}" Glyph="&#xE9DC;" />
-                                <StackPanel Grid.Column="1" Style="{StaticResource RowTextStyle}">
-                                    <TextBlock Style="{StaticResource RowTitleStyle}"
-                                               Text="{helpers:Loc Key=ServiceStatus_OpenTitle}" />
-                                    <TextBlock Style="{StaticResource RowCaptionStyle}"
-                                               Text="{helpers:Loc Key=ServiceStatus_OpenCaption}" />
-                                </StackPanel>
-                                <Button Grid.Column="2"
-                                        Style="{StaticResource RowButtonStyle}"
-                                        Content="{helpers:Loc Key=ServiceStatus_OpenButton}"
-                                        Click="OnOpenServiceStatusWindowClick" />
-                            </Grid>
+                            <StackPanel>
+                                <Grid Style="{StaticResource SettingsRowStyle}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Style="{StaticResource RowIconStyle}" Glyph="&#xE9DC;" />
+                                    <StackPanel Grid.Column="1" Style="{StaticResource RowTextStyle}">
+                                        <TextBlock Style="{StaticResource RowTitleStyle}"
+                                                   Text="{helpers:Loc Key=ServiceStatus_OpenTitle}" />
+                                        <TextBlock Style="{StaticResource RowCaptionStyle}"
+                                                   Text="{helpers:Loc Key=ServiceStatus_OpenCaption}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="2"
+                                            Style="{StaticResource RowButtonStyle}"
+                                            Content="{helpers:Loc Key=ServiceStatus_OpenButton}"
+                                            Click="OnOpenServiceStatusWindowClick" />
+                                </Grid>
+
+                                <Rectangle Style="{StaticResource RowDividerStyle}" />
+
+                                <Grid Style="{StaticResource SettingsRowStyle}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Style="{StaticResource RowIconStyle}" Glyph="&#xE774;" />
+                                    <StackPanel Grid.Column="1" Style="{StaticResource RowTextStyle}">
+                                        <TextBlock Style="{StaticResource RowTitleStyle}" Text="{helpers:Loc Key=Settings_ServiceOverview}" />
+                                        <TextBlock Style="{StaticResource RowCaptionStyle}"
+                                                   Text="{helpers:Loc Key=Settings_ServiceOverviewDesc}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="2"
+                                            Style="{StaticResource RowButtonStyle}"
+                                            Content="{helpers:Loc Key=Common_Open}"
+                                            Click="OnOpenServiceOverviewClick" />
+                                </Grid>
+                            </StackPanel>
                         </Border>
                     </StackPanel>
 

@@ -90,7 +90,7 @@ public sealed partial class AboutPage : Page
 
                     if (jsonDocument.RootElement.ValueKind != JsonValueKind.Array)
                     {
-                        string errorMessage = "API限制或返回结构异常";
+                        string errorMessage = "About_ApiRateLimitOrInvalid".GetLocalized();
                         if (jsonDocument.RootElement.ValueKind == JsonValueKind.Object &&
                             jsonDocument.RootElement.TryGetProperty("message", out JsonElement messageElement))
                         {
@@ -149,8 +149,8 @@ public sealed partial class AboutPage : Page
             {
                 owner = new ContributorItem
                 {
-                    Name = "CodeCubist", Url = ApiEndpoints.GithubWebBase + "/CodeCubist",
-                    AvatarUrl = ApiEndpoints.GithubAvatarsBase + "/u/249788103?v=4", Contributions = 999
+                    Name = "CodeCubist", Url = ApiEndpoints.AuthorGithubUrl,
+                    AvatarUrl = ApiEndpoints.AuthorAvatarUrl, Contributions = 999
                 };
             }
 
@@ -228,12 +228,12 @@ public sealed partial class AboutPage : Page
                                 if (!string.IsNullOrWhiteSpace(rawBio)) bioStr = rawBio;
                             }
 
-                            flyoutBio.Text = $"贡献次数: {contributor.Contributions} 次\n\n简介: {bioStr}";
+                            flyoutBio.Text = string.Format("About_ContributorBio_Format".GetLocalized(), contributor.Contributions, bioStr);
                             isBioLoaded = true;
                         }
                         catch
                         {
-                            flyoutBio.Text = $"贡献次数: {contributor.Contributions} 次\n\n简介加载失败。";
+                            flyoutBio.Text = string.Format("About_ContributorBioFailed_Format".GetLocalized(), contributor.Contributions);
                         }
                     };
 
@@ -315,7 +315,7 @@ public sealed partial class AboutPage : Page
             DebugLog.Info("AboutPage", $"[LoadContributorsAsync] Failed to get contributors: {ex}");
             ContributorsLoadingRing.IsActive = false;
             ContributorsErrorPanel.Visibility = Visibility.Visible;
-            ContributorsErrorText.Text = "获取贡献者失败，请检查网络连接或 API 状态";
+            ContributorsErrorText.Text = "About_ContributorsFetchFailed".GetLocalized();
         }
     }
 
@@ -325,7 +325,7 @@ public sealed partial class AboutPage : Page
 
         TextBlock warningText = new()
         {
-            Text = "请注意：联系时请直入主题，说明来意\n请不要发送“在吗”、“你好”等无意义的开场白",
+            Text = "About_ContactNoticeText".GetLocalized(),
             TextWrapping = TextWrapping.Wrap,
             Foreground =
                 (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["SystemControlErrorTextForegroundBrush"]
@@ -337,8 +337,13 @@ public sealed partial class AboutPage : Page
             HorizontalAlignment = HorizontalAlignment.Stretch,
             SelectedIndex = 0
         };
-        platformCombo.Items.Add("Telegram");
-        platformCombo.Items.Add("Discord");
+        platformCombo.Items.Add(new ComboBoxItem { Content = "Telegram", Tag = "Telegram" });
+        platformCombo.Items.Add(new ComboBoxItem { Content = "Discord", Tag = "Discord" });
+        platformCombo.Items.Add(new ComboBoxItem
+        {
+            Content = string.Format("AboutPage_ContactEmailOption".GetLocalized(), ApiEndpoints.ContactEmail),
+            Tag = "Email"
+        });
 
         contentPanel.Children.Add(warningText);
         contentPanel.Children.Add(platformCombo);
@@ -357,7 +362,7 @@ public sealed partial class AboutPage : Page
 
         if (result == ContentDialogResult.Primary)
         {
-            string selectedPlatform = platformCombo.SelectedValue as string;
+            var selectedPlatform = (platformCombo.SelectedItem as ComboBoxItem)?.Tag as string;
 
             if (selectedPlatform == "Telegram")
             {
@@ -370,17 +375,46 @@ public sealed partial class AboutPage : Page
             }
             else if (selectedPlatform == "Discord")
             {
-                DataPackage dataPackage = new();
-                dataPackage.SetText("codecubist");
-                Clipboard.SetContent(dataPackage);
-
-                var originalContent = (sender as HyperlinkButton).Content;
-                (sender as HyperlinkButton).Content = "AboutPage_DiscordCopied".GetLocalized();
-                (sender as HyperlinkButton).IsEnabled = false;
-                await Task.Delay(2000);
-                (sender as HyperlinkButton).Content = originalContent;
-                (sender as HyperlinkButton).IsEnabled = true;
+                await CopyContactAndNotifyAsync(sender as HyperlinkButton, "codecubist", "AboutPage_DiscordCopied");
             }
+            else if (selectedPlatform == "Email")
+            {
+                await CopyContactAndNotifyAsync(sender as HyperlinkButton, ApiEndpoints.ContactEmail,
+                    "AboutPage_EmailCopied");
+            }
+        }
+    }
+
+    private static async Task CopyContactAndNotifyAsync(HyperlinkButton? contactButton, string textToCopy,
+        string copiedResourceKey)
+    {
+        DataPackage dataPackage = new();
+        dataPackage.SetText(textToCopy);
+        Clipboard.SetContent(dataPackage);
+        try
+        {
+            Clipboard.Flush();
+        }
+        catch
+        {
+        }
+
+        if (contactButton == null)
+        {
+            return;
+        }
+
+        var originalContent = contactButton.Content;
+        contactButton.Content = copiedResourceKey.GetLocalized();
+        contactButton.IsEnabled = false;
+        try
+        {
+            await Task.Delay(2000);
+        }
+        finally
+        {
+            contactButton.Content = originalContent;
+            contactButton.IsEnabled = true;
         }
     }
 

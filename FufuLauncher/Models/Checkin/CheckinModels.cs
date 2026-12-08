@@ -13,6 +13,8 @@ public class UnifiedCheckinResult
     private IEnumerable<CheckinTypeResult> ExecutedResults =>
         new[] { GameResult, CommunityResult, CloudGameResult }.Where(r => r.Executed);
 
+    public bool HasNewCheckinResults => ExecutedResults.Any(r => !r.Success || r.SuccessCount > 0 || r.FailCount > 0);
+
     public bool OverallSuccess
     {
         get
@@ -193,18 +195,6 @@ public class AccountCredentials
         set;
     } = "";
 
-    public string Stoken
-    {
-        get;
-        set;
-    } = "";
-
-    public string Mid
-    {
-        get;
-        set;
-    } = "";
-
     public string Nickname
     {
         get;
@@ -223,5 +213,4 @@ public class AccountCredentials
         set;
     } = "";
 
-    public string GetStokenCookie() => $"stuid={Stuid};stoken={Stoken};mid={Mid}";
 }

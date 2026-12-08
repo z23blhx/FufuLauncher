@@ -30,8 +30,11 @@ public partial class App
 
             GetService<ILocalSettingsService>().StartBackgroundLoad();
 
+            await TelemetryOptIn.ResolveEnabledAsync(GetService<ILocalSettingsService>());
+
             await GetService<LightweightPluginService>().InitializeAsync();
             await GetService<ConstraintService>().InitializeAsync();
+            await GetService<QuickFpsHotkeyService>().InitializeAsync();
 
             await VerifyResourceFilesAsync();
 
@@ -57,6 +60,8 @@ public partial class App
                     {
                         await SetDefaultThemeAsync();
                         await RefreshPluginConfigBaselineAsync();
+                        _ = Task.Run(RegisterOrUpdateDeviceFingerprintAsync);
+                        (MainWindow as MainWindow)?.StartMiyousheShopPlans();
                     });
                 });
             }
@@ -92,6 +97,10 @@ public partial class App
                                            !(MainWindow is MainWindow mw && mw.IsAgreementShowing);
             if (shouldRunBackgroundTasks)
             {
+                _ = Task.Run(RegisterOrUpdateDeviceFingerprintAsync);
+
+                (MainWindow as MainWindow)?.StartMiyousheShopPlans();
+
                 _ = Task.Run(RefreshPluginConfigBaselineAsync);
 
                 _ = Task.Run(PlayStartupSoundDelayedAsync);
@@ -104,6 +113,8 @@ public partial class App
 
                 _ = Task.Run(CheckStoragePathsAsync);
 
+                _ = Task.Run(ReportAccountStorageWarningAsync);
+
                 _ = Task.Run(SyncStartupRegistrationAsync);
 
                 ProcessStartupLaunchArguments();
@@ -115,8 +126,46 @@ public partial class App
         {
             DebugLog.Info("App.Startup", $"Startup failed: {ex.Message}");
             LogException(ex, "OnLaunched (启动流程异常)");
-            ShowCrashDialog("应用启动流程异常", ex);
+            ShowCrashDialog("Crash_Source_AppStartup".GetLocalized(), ex);
             Environment.Exit(-1);
+        }
+    }
+
+    private static async Task RegisterOrUpdateDeviceFingerprintAsync()
+    {
+        try
+        {
+            var result = await GetService<Services.MiHoYo.Fingerprint.DeviceFpService>()
+                .WaitStartupSyncAsync();
+
+            if (result.Outcome is not Services.MiHoYo.Fingerprint.DeviceFpService.FingerprintSyncOutcome.Failed)
+            {
+                return;
+            }
+
+            DebugLog.Info("App.Startup",
+                $"[DeviceFp] Startup sync failed (hadFingerprint={result.HadFingerprint}): {result.Error}");
+            var notificationService = GetService<INotificationService>();
+            if (result.HadFingerprint)
+            {
+                notificationService.Show(
+                    "DeviceFp_UpdateFailedTitle".GetLocalized(),
+                    "DeviceFp_UpdateFailedMessage".GetLocalized(),
+                    Messages.NotificationType.Warning,
+                    8000);
+            }
+            else
+            {
+                notificationService.Show(
+                    "DeviceFp_RegisterFailedTitle".GetLocalized(),
+                    "DeviceFp_RegisterFailedMessage".GetLocalized(),
+                    Messages.NotificationType.Error,
+                    8000);
+            }
+        }
+        catch (Exception ex)
+        {
+            DebugLog.Info("App.Startup", $"[DeviceFp] Startup registration/update failed: {ex.Message}");
         }
     }
 
@@ -129,6 +178,33 @@ public partial class App
         catch (Exception ex)
         {
             DebugLog.Info("App.Startup", $"[PluginConfigGuard] Baseline refresh failed: {ex.Message}");
+        }
+    }
+
+    private async Task ReportAccountStorageWarningAsync()
+    {
+        try
+        {
+            var warning = GetService<AccountManager>().StorageWarning;
+            if (warning == null)
+                return;
+
+            DebugLog.Warn("App.Startup",
+                $"[AccountManager] Account storage unavailable: {warning.Path} ({warning.Reason})");
+
+            var notification = new Messages.NotificationMessage(
+                "AccountStorage_UnavailableTitle".GetLocalized(),
+                string.Format("AccountStorage_UnavailableMessage".GetLocalized(), warning.Path),
+                Messages.NotificationType.Warning,
+                0);
+
+            await Task.Delay(1200);
+
+            _mainDispatcherQueue.TryEnqueue(() => WeakReferenceMessenger.Default.Send(notification));
+        }
+        catch (Exception ex)
+        {
+            DebugLog.Info("App.Startup", $"[AccountManager] Startup account storage report failed: {ex.Message}");
         }
     }
 

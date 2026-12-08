@@ -276,8 +276,8 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <Button x:Name="AccountNavButton"
-                            Width="40"
-                            Height="40"
+                            Width="42"
+                            Height="42"
                             Padding="0"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Center"
@@ -285,7 +285,7 @@
                             VerticalContentAlignment="Center"
                             Background="Transparent"
                             BorderThickness="0"
-                            CornerRadius="20"
+                            CornerRadius="21"
                             Click="AccountNavButton_Click"
                             AutomationProperties.Name="{helpers:Loc Key=Account_MenuTitle}"
                             ToolTipService.ToolTip="{helpers:Loc Key=Account_MenuTitle}">
@@ -321,9 +321,20 @@
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
-                                                <PersonPicture x:Name="AccountFlyoutAvatar"
-                                                               Width="52"
-                                                               Height="52" />
+                                                <Grid Width="69" Height="69">
+                                                    <PersonPicture x:Name="AccountFlyoutAvatar"
+                                                                   Width="52"
+                                                                   Height="52"
+                                                                   HorizontalAlignment="Center"
+                                                                   VerticalAlignment="Center" />
+                                                    <Image x:Name="AccountFlyoutPendant"
+                                                           Width="69"
+                                                           Height="69"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"
+                                                           IsHitTestVisible="False"
+                                                           Stretch="Uniform" />
+                                                </Grid>
                                                 <TextBlock x:Name="AccountFlyoutNickname"
                                                            Grid.Column="1"
                                                            VerticalAlignment="Center"
@@ -486,6 +497,19 @@
                             </Grid>
                         </Grid>
                     </Button>
+                    <Grid Grid.Column="0"
+                          Width="42"
+                          Height="42"
+                          HorizontalAlignment="Left"
+                          VerticalAlignment="Center">
+                        <Image x:Name="AccountNavPendant"
+                               Width="42"
+                               Height="42"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               IsHitTestVisible="False"
+                               Stretch="Uniform" />
+                    </Grid>
                     <TextBlock x:Name="AccountNavText"
                                Grid.Column="1"
                                Margin="8,0,0,0"
@@ -626,10 +650,12 @@
               VerticalAlignment="Top"
               Canvas.ZIndex="1000"
               Margin="80,0,140,0"
-              IsHitTestVisible="False">
+              ColumnDefinitions="*,Auto"
+              Loaded="AppTitleBar_Loaded">
 
             <Border HorizontalAlignment="Left"
                     VerticalAlignment="Center"
+                    IsHitTestVisible="False"
                     CornerRadius="8"
                     Padding="8,4,12,4"
                     Background="{ThemeResource IosGlassBrush}"
@@ -654,6 +680,22 @@
                                Visibility="Collapsed" />
                 </StackPanel>
             </Border>
+
+            <Button x:Name="MinimizeToTrayButton"
+                    Grid.Column="1"
+                    Width="46"
+                    Height="32"
+                    Padding="0"
+                    CornerRadius="0"
+                    VerticalAlignment="Top"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    Style="{StaticResource SubtleButtonStyle}"
+                    AutomationProperties.Name="{helpers:Loc Key=LaunchConfig_PostLaunch_MinimizeToTray}"
+                    ToolTipService.ToolTip="{helpers:Loc Key=LaunchConfig_PostLaunch_MinimizeToTray}"
+                    Click="MinimizeToTrayButton_Click">
+                <PathIcon Data="F0 M0,0 H12 L6,8 Z M2,1 H10 L6,6.333 Z" />
+            </Button>
         </Grid>
     </Grid>
 </windowex:WindowEx>

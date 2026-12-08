@@ -50,6 +50,7 @@ public sealed partial class MainWindow : WindowEx
     private Microsoft.UI.Xaml.Media.Animation.Storyboard? _pageOverlayStoryboard;
     private bool _isAcrylicOverlayEnabled;
     private bool _isPageOverlaySemiTransparent;
+    private bool _isOnboardingBackdrop;
     private double _pageOverlayTargetOpacity = 1.0;
     private bool _isHamburgerButtonEnabled;
     private NotificationPosition _notificationPosition;
@@ -77,7 +78,6 @@ public sealed partial class MainWindow : WindowEx
 
     private bool _isSuspended;
 
-    private readonly Dictionary<string, bool> _navItemVisibility = new();
 
     public bool IsAgreementShowing
     {
@@ -141,7 +141,7 @@ public sealed partial class MainWindow : WindowEx
                     tcs.SetException(ex);
                 }
             }))
-            tcs.SetException(new InvalidOperationException("主窗口的 UI 调度队列已关闭"));
+            tcs.SetException(new InvalidOperationException("MainWindow_DispatcherClosed".GetLocalized()));
         return tcs.Task;
     }
 
@@ -372,6 +372,15 @@ public sealed partial class MainWindow : WindowEx
             dispatcherQueue.TryEnqueue(RefreshAccountMenu);
         });
 
+        WeakReferenceMessenger.Default.Register<AccountAvatarChangedMessage>(this, (_, m) =>
+        {
+            dispatcherQueue.TryEnqueue(() =>
+            {
+                if (m.PendantEnabled is bool enabled) _showAccountAvatarPendant = enabled;
+                RefreshAccountMenu();
+            });
+        });
+
         WeakReferenceMessenger.Default.Register<GameRoleChangedMessage>(this, (_, _) =>
         {
             dispatcherQueue.TryEnqueue(RefreshAccountMenu);
@@ -395,11 +404,6 @@ public sealed partial class MainWindow : WindowEx
         WeakReferenceMessenger.Default.Register<MinimizeToTrayChangedMessage>(this, (_, m) =>
         {
             _minimizeToTray = m.Value;
-        });
-
-        WeakReferenceMessenger.Default.Register<NavigationVisibilityChangedMessage>(this, (_, m) =>
-        {
-            dispatcherQueue.TryEnqueue(() => ApplyNavItemVisibility(m.Value));
         });
 
         WeakReferenceMessenger.Default.Register<MinWindowSizeLimitChangedMessage>(this, (_, m) =>

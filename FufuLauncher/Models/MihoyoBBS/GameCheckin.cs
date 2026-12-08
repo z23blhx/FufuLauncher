@@ -52,8 +52,8 @@ public abstract class GameCheckin
     protected readonly string CheckinRewardsUrl = ApiEndpoints.MihoyoBbsCheckinRewardsUrl;
     protected readonly string IsSignUrl = ApiEndpoints.MihoyoBbsIsSignUrl;
     protected readonly string SignUrl = ApiEndpoints.MihoyoBbsSignUrl;
-    protected readonly string ResignInfoUrl = ApiEndpoints.LunaEventApiBase + "/resign_info";
-    protected readonly string ResignUrl = ApiEndpoints.LunaEventApiBase + "/resign";
+    protected readonly string ResignInfoUrl = ApiEndpoints.LunaResignInfoUrl;
+    protected readonly string ResignUrl = ApiEndpoints.LunaResignUrl;
 
     protected GameCheckin(string gameId, string gameName, string actId, string playerName = "玩家")
     {
@@ -73,7 +73,7 @@ public abstract class GameCheckin
     {
         try
         {
-            var url = $"{ApiEndpoints.LunaEventApiBase}/home?act_id={ActId}&lang=zh-cn";
+            var url = $"{CheckinRewardsUrl}?act_id={ActId}&lang=zh-cn";
             using (var request = new HttpRequestMessage(HttpMethod.Get, url))
             {
                 AddHeadersToRequest(request);
@@ -220,7 +220,8 @@ public abstract class GameCheckin
             {
                 AddHeadersToRequest(request);
 
-                var response = await HttpClient.SendAsync(request);
+                using var response = await HttpClient.SendAsync(request);
+                response.EnsureSuccessStatusCode();
                 var responseText = await response.Content.ReadAsStringAsync();
 
                 var result = JsonSerializer.Deserialize<ApiResponse<IsSignData>>(responseText);
@@ -425,7 +426,7 @@ public abstract class GameCheckin
                 isFirstActive = false;
 
             var isData = await IsSignAsync(account.Region, account.GameUid);
-            if (isData == null)
+            if (isData == null || isData is { FirstBind: false, IsSign: null })
             {
                 returnData += "\n" + account.Nickname + "Checkin_GetInfoFailed".GetLocalized();
                 if (!string.IsNullOrEmpty(LastApiError))
@@ -444,7 +445,7 @@ public abstract class GameCheckin
 
             var signDays = isData.TotalSignDay - 1;
 
-            if (isData.IsSign)
+            if (isData.IsSign == true)
             {
                 if (CheckinRewards != null && CheckinRewards.Count > signDays)
                 {

@@ -21,6 +21,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
     private readonly AccountManager _accountManager;
     private readonly IHoyolabRoleResolverService _hoyolabRoleResolverService;
     private readonly MiyousheGameCheckinService _miyousheGameCheckinService;
+    private readonly SemaphoreSlim _executionGate = new(1);
 
     public UnifiedCheckinService(
         ILocalSettingsService localSettingsService,
@@ -42,6 +43,19 @@ public class UnifiedCheckinService : IUnifiedCheckinService
 
     public async Task<UnifiedCheckinResult> ExecuteAllCheckinsAsync(IProgress<string>? progress = null)
     {
+        await _executionGate.WaitAsync();
+        try
+        {
+            return await ExecuteAllCoreAsync(progress);
+        }
+        finally
+        {
+            _executionGate.Release();
+        }
+    }
+
+    private async Task<UnifiedCheckinResult> ExecuteAllCoreAsync(IProgress<string>? progress)
+    {
         var result = new UnifiedCheckinResult();
 
         var store = new CheckinSettingsStore(_localSettingsService);
@@ -58,8 +72,6 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                 continue;
 
             string cookieStr = string.Join("; ", cookies.Select(kv => $"{kv.Key}={kv.Value}"));
-            cookies.TryGetValue("stoken", out var stoken);
-            cookies.TryGetValue("mid", out var mid);
 
 
             string cloudTokenKey = $"CloudComboToken_{entry.Stuid}";
@@ -71,8 +83,6 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                 Uid = entry.Stuid,
                 Cookie = cookieStr,
                 Stuid = entry.Stuid,
-                Stoken = stoken ?? "",
-                Mid = mid ?? "",
                 Nickname = entry.Nickname ?? string.Format("Checkin_DefaultUser".GetLocalized(), entry.Stuid),
                 ConfigPath = entry.Id,
                 CloudComboToken = cloudComboToken
@@ -188,6 +198,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                         bool isOs = account.ConfigPath.StartsWith("os_");
                         string signResult;
                         bool success;
+                        bool newlySigned = false;
 
                         if (isOs)
                         {
@@ -205,6 +216,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                                 var osSignResult = await os.SignAccountWithResultAsync(account.Cookie, disabledUids);
                                 signResult = osSignResult.Message;
                                 success = osSignResult.Success;
+                                newlySigned = osSignResult.NewlySignedCount > 0;
                                 result.GameSignDays = HoyolabCheckinService.LastSignDays.ToString();
                                 result.GameRewardItem = HoyolabCheckinService.LastRewardItem;
                             }
@@ -215,7 +227,7 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                                 () => RefreshCheckinCookieAsync(account), progress, enabledGames);
                             success = roleResults.All(r => r.Success != false);
                             if (!success) result.GameResult.FailCount++;
-                            else if (roleResults.Any(r => r.Success == true)) result.GameResult.SuccessCount++;
+                            else if (roleResults.Any(r => r.NewlySigned)) result.GameResult.SuccessCount++;
                             else result.GameResult.SkippedCount++;
                             result.AccountResults.Add(new AccountCheckinDetail
                             {
@@ -238,8 +250,9 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                             continue;
                         }
 
-                        if (success) result.GameResult.SuccessCount++;
-                        else result.GameResult.FailCount++;
+                        if (!success) result.GameResult.FailCount++;
+                        else if (newlySigned) result.GameResult.SuccessCount++;
+                        else result.GameResult.SkippedCount++;
 
                         result.AccountResults.Add(new AccountCheckinDetail
                         {
@@ -308,30 +321,24 @@ public class UnifiedCheckinService : IUnifiedCheckinService
                     }
 
                     Report($"[{account.Nickname}] {"Checkin_CommunityCheckinProgress".GetLocalized()}");
-                    var communityResult = await _communityCheckinService.ExecuteCheckinAsync(
-                        account, true, options.IsCommunityReadEnabled, options.IsCommunityLikeEnabled,
-                        options.IsCommunityShareEnabled);
+                    var communityResult = await _communityCheckinService.ExecuteCheckinAsync(account);
 
                     result.CommunityResult.SuccessCount += communityResult.SuccessCount;
                     result.CommunityResult.FailCount += communityResult.FailCount;
                     result.CommunityResult.SkippedCount += communityResult.SkippedCount;
                     result.CommunityResult.Details.AddRange(communityResult.Details);
 
-                    bool success = communityResult.Success;
-                    if (!success && communityResult.FailCount == 0) result.CommunityResult.FailCount++;
+                    bool completed = communityResult.Success || communityResult.SkippedCount > 0;
+                    if (!completed && communityResult.FailCount == 0) result.CommunityResult.FailCount++;
                     var detail = result.AccountResults.FirstOrDefault(a => a.Nickname == account.Nickname);
+                    var item = ("Checkin_CommunityCheckin".GetLocalized(), (bool?)completed, communityResult.Message);
                     if (detail != null)
-                        detail.Items.Add(("Checkin_CommunityCheckin".GetLocalized(), success,
-                            success ? "Status_Completed".GetLocalized() : "Status_Failure".GetLocalized()));
+                        detail.Items.Add(item);
                     else
                         result.AccountResults.Add(new AccountCheckinDetail
                         {
                             Nickname = account.Nickname,
-                            Items =
-                            {
-                                ("Checkin_CommunityCheckin".GetLocalized(), success,
-                                    success ? "Status_Completed".GetLocalized() : "Status_Failure".GetLocalized())
-                            }
+                            Items = { item }
                         });
                 }
 
@@ -400,18 +407,17 @@ public class UnifiedCheckinService : IUnifiedCheckinService
 
                         bool success = cloudResult.Success;
                         if (!success && cloudResult.FailCount == 0) result.CloudGameResult.FailCount++;
+                        string itemMessage = success ? "Status_Completed".GetLocalized() : cloudResult.Message;
                         var cdd = result.AccountResults.FirstOrDefault(a => a.Nickname == account.Nickname);
                         if (cdd != null)
-                            cdd.Items.Add(("Checkin_CloudGameCheckin".GetLocalized(), success,
-                                success ? "Status_Completed".GetLocalized() : "Status_Failure".GetLocalized()));
+                            cdd.Items.Add(("Checkin_CloudGameCheckin".GetLocalized(), success, itemMessage));
                         else
                             result.AccountResults.Add(new AccountCheckinDetail
                             {
                                 Nickname = account.Nickname,
                                 Items =
                                 {
-                                    ("Checkin_CloudGameCheckin".GetLocalized(), success,
-                                        success ? "Status_Completed".GetLocalized() : "Status_Failure".GetLocalized())
+                                    ("Checkin_CloudGameCheckin".GetLocalized(), success, itemMessage)
                                 }
                             });
                     }
@@ -460,10 +466,12 @@ public class UnifiedCheckinService : IUnifiedCheckinService
 
         var refreshed = await refreshService.RefreshCookieAsync(cookies, forceRefresh: true);
         if (refreshed == null) return null;
-        await _accountManager.UpdateCookiesAsync(account.ConfigPath, refreshed);
+        if (!await _accountManager.UpdateCookiesAsync(account.ConfigPath, cookies, refreshed))
+        {
+            refreshed = await _accountManager.LoadCookiesAsync(account.ConfigPath);
+            if (refreshed == null || refreshed.Count == 0) return null;
+        }
         account.Cookie = string.Join("; ", refreshed.Select(kv => $"{kv.Key}={kv.Value}"));
-        account.Stoken = refreshed.GetValueOrDefault("stoken", account.Stoken);
-        account.Mid = refreshed.GetValueOrDefault("mid", account.Mid);
         return account.Cookie;
     }
 

@@ -18,7 +18,7 @@ public sealed partial class LoginQrWindow
     {
         _currentSession?.Cancel();
 
-        UpdateStatus("正在加载通行证登录页面...", true);
+        UpdateStatus("LoginQR_LoadingPassportPage".GetLocalized(), true);
         try
         {
             await PassportWebView.EnsureCoreWebView2Async();
@@ -47,16 +47,15 @@ public sealed partial class LoginQrWindow
             PassportWebView.CoreWebView2.NavigationCompleted += CoreWebView2_NavigationCompleted;
 
             long timestamp = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-            string url =
-                $"{ApiEndpoints.UserMihoyoLoginPlatformUrl}?app_id=dw9y09jqjpxc&theme=passport&token_type=4&game_biz=plat_cn&ux_mode=popup&iframe_level=1&t={timestamp}#/login";
+            string url = ApiEndpoints.GetWebPassportLoginUrl(timestamp);
             await Task.Delay(100);
             PassportWebView.CoreWebView2.Navigate(url);
 
-            UpdateStatus("请在网页中完成登录验证", false, true);
+            UpdateStatus("LoginQR_CompleteWebLogin".GetLocalized(), false, true);
         }
         catch (Exception ex)
         {
-            UpdateStatus($"加载通行证网页失败: {ex.Message}", false);
+            UpdateStatus(string.Format("LoginQR_LoadPassportFailed_Format".GetLocalized(), ex.Message), false);
         }
     }
 
@@ -99,9 +98,9 @@ public sealed partial class LoginQrWindow
         {
             string uri = e.Request.Uri;
 
-            if (uri.Contains("/ma-cn-passport/web/loginByPassword") ||
-                uri.Contains("/ma-cn-passport/web/loginByMobileCaptcha") ||
-                uri.Contains("/ma-cn-passport/web/queryQRLoginStatus"))
+            if (uri.Contains(ApiEndpoints.PassportWebLoginByPasswordPath) ||
+                uri.Contains(ApiEndpoints.PassportWebLoginByMobileCaptchaPath) ||
+                uri.Contains(ApiEndpoints.PassportWebQueryQrLoginStatusPath))
             {
                 if (e.Response.StatusCode == 200)
                 {
@@ -116,7 +115,7 @@ public sealed partial class LoginQrWindow
 
                     bool hasLoginToken = cookieDict.ContainsKey("cookie_token") ||
                                          cookieDict.ContainsKey("cookie_token_v2");
-                    bool hasAccountId = cookieDict.ContainsKey("ltuid") || cookieDict.ContainsKey("stuid");
+                    bool hasAccountId = Services.MiHoYo.AccountCookieIdentity.GetUid(cookieDict) != null;
 
                     if (hasLoginToken && hasAccountId)
                     {
@@ -133,12 +132,12 @@ public sealed partial class LoginQrWindow
                         {
                             try
                             {
-                                UpdateStatus("凭证提取成功", true);
+                                UpdateStatus("LoginQR_ExtractSuccess".GetLocalized(), true);
                                 OnLoginSuccess(cookieDict, "cn");
                             }
                             catch (Exception ex)
                             {
-                                UpdateStatus($"处理失败: {ex.Message}", false);
+                                UpdateStatus(string.Format("LoginQR_ProcessFailed_Format".GetLocalized(), ex.Message), false);
                             }
                         });
 
@@ -151,7 +150,7 @@ public sealed partial class LoginQrWindow
                     else if (hasLoginToken && !hasAccountId)
                     {
                         DebugLog.Info("LoginQrWindow.WebPassport",
-                            "WebView2 cookie missing account ID (ltuid/stuid), waiting for subsequent events...");
+                                "WebView2 cookies do not identify a single account, waiting for subsequent events...");
                     }
                 }
             }

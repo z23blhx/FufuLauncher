@@ -541,12 +541,25 @@ public sealed class McpHostService
         return true;
     }
 
+    public string GetLocalEndpoint() => ApiEndpoints.GetMcpLocalEndpointUrl(Port);
+
+    public bool IsLocalhostOnly
+    {
+        get
+        {
+            lock (_stateLock)
+            {
+                return _ipFilterEnabled && _ipAllowMode && _ipRules.Count == 0;
+            }
+        }
+    }
+
     public string GetPrimaryEndpoint()
     {
         var lanAddresses = GetLanAddresses();
         return lanAddresses.Count > 0
-            ? $"http://{lanAddresses[0]}:{Port}/mcp"
-            : $"http://127.0.0.1:{Port}/mcp";
+            ? ApiEndpoints.GetMcpEndpointUrl(lanAddresses[0], Port)
+            : ApiEndpoints.GetMcpLocalEndpointUrl(Port);
     }
 
     private async Task LoadSettingsAsync()

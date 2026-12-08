@@ -38,27 +38,19 @@ public sealed class AccountIdentityService
                 $"[AccountIdentity] No cookies found for account {accountId}, returning empty ctx");
         }
 
-        var device = await _deviceFpService.GetOrRegisterAsync(token).ConfigureAwait(false);
-        if (string.IsNullOrEmpty(device.DeviceFp))
+        var deviceIdentity = await GetDeviceAsync(token).ConfigureAwait(false);
+        if (string.IsNullOrEmpty(deviceIdentity.DeviceFp))
         {
-            throw new InvalidOperationException("设备指纹不可用（注册失败）");
+            throw new InvalidOperationException("Account_DeviceFpUnavailable".GetLocalized());
         }
 
         var profile = _deviceService.Device;
         var serverType = ServerTypeExtensions.ParseServerType(ExtractServerType(accountId));
         var accountIdentity = new AccountIdentity(
-            Stuid: ExtractStuid(cookies, serverType),
-            Mid: cookies.GetValueOrDefault("mid") ?? "");
+            Stuid: AccountCookieIdentity.GetUid(cookies) ?? "",
+            Mid: cookies.GetValueOrDefault("mid") ?? cookies.GetValueOrDefault("account_mid_v2") ??
+                 cookies.GetValueOrDefault("ltmid_v2") ?? "");
 
-
-        var deviceIdentity = new DeviceIdentity(
-            DeviceId: device.DeviceId,
-            BbsDeviceId: device.BbsDeviceId,
-            DeviceFp: device.DeviceFp,
-            DeviceName: profile.ResolvedDisplayName,
-            SysVersion: profile.OsVersion,
-            Model: profile.Model,
-            FpLastUpdate: DateTimeOffset.UtcNow);
 
         var ua = new UserAgent(
             Mobile: string.Format(
@@ -78,29 +70,18 @@ public sealed class AccountIdentityService
             UserAgent: ua);
     }
 
+    internal async Task<DeviceIdentity> GetDeviceAsync(CancellationToken token = default)
+    {
+        var device = await _deviceFpService.GetOrRegisterAsync(token).ConfigureAwait(false);
+        var profile = _deviceService.Device;
+        return new DeviceIdentity(device.DeviceId, device.BbsDeviceId, device.DeviceFp,
+            profile.ResolvedDisplayName, profile.OsVersion, profile.Model, DateTimeOffset.UtcNow);
+    }
+
     private static string ExtractServerType(string accountId)
     {
         var idx = accountId.IndexOf('_');
         return idx > 0 ? accountId[..idx] : "cn";
     }
 
-    private static string ExtractStuid(Dictionary<string, string> cookies, ServerType serverType)
-    {
-        if (serverType == ServerType.Cn)
-        {
-            if (cookies.TryGetValue("ltuid", out var ltuid) && !string.IsNullOrEmpty(ltuid))
-                return ltuid;
-            if (cookies.TryGetValue("stuid", out var stuid) && !string.IsNullOrEmpty(stuid))
-                return stuid;
-        }
-        else
-        {
-            if (cookies.TryGetValue("ltuid_v2", out var ltuidV2) && !string.IsNullOrEmpty(ltuidV2))
-                return ltuidV2;
-            if (cookies.TryGetValue("stuid", out var stuid) && !string.IsNullOrEmpty(stuid))
-                return stuid;
-        }
-
-        return "";
-    }
 }

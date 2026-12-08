@@ -41,12 +41,12 @@ namespace FufuLauncher.Views
                     return;
                 }
 
-                await MapWebView.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(@"
-                    if (window.location.hostname === 'act.mihoyo.com') {
-                        localStorage.setItem('user-guide-passed', 'true');
-                        localStorage.setItem('async-announcement-hidden-ts', Date.now().toString());  
-                    }
-                ");
+                await MapWebView.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync($$"""
+                          if (window.location.hostname === '{{ApiEndpoints.ActMihoyoHost}}') {
+                              localStorage.setItem('user-guide-passed', 'true');
+                              localStorage.setItem('async-announcement-hidden-ts', Date.now().toString());
+                          }
+                      """);
                 MapWebView.NavigationStarting += MapWebView_NavigationStarting;
                 MapWebView.NavigationCompleted += MapWebView_NavigationCompleted;
                 MapWebView.Source = new Uri(ApiEndpoints.InteractiveMapUrl);
@@ -61,7 +61,7 @@ namespace FufuLauncher.Views
         private async void MapWebView_NavigationStarting(WebView2 sender,
             Microsoft.Web.WebView2.Core.CoreWebView2NavigationStartingEventArgs args)
         {
-            if (args.Uri.Contains("act.mihoyo.com"))
+            if (args.Uri.Contains(ApiEndpoints.ActMihoyoHost))
             {
                 string setStorageScript = @"
                     localStorage.setItem('user-guide-passed', 'true');
@@ -215,7 +215,7 @@ namespace FufuLauncher.Views
             {
                 bool isTop = TopMostToggle.IsChecked == true;
                 presenter.IsAlwaysOnTop = isTop;
-                TopMostToggle.Content = isTop ? "窗口置顶 (开)" : "窗口置顶 (关)";
+                TopMostToggle.Content = isTop ? "MapPage_TopMostOn".GetLocalized() : "MapPage_TopMostOff".GetLocalized();
             }
         }
 
@@ -225,7 +225,7 @@ namespace FufuLauncher.Views
 
             MapWebView.IsHitTestVisible = !isLocked;
 
-            LockMapToggle.Content = isLocked ? "锁定地图 (开)" : "锁定地图 (关)";
+            LockMapToggle.Content = isLocked ? "MapPage_LockMapOn".GetLocalized() : "MapPage_LockMapOff".GetLocalized();
         }
     }
 }

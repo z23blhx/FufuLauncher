@@ -73,6 +73,7 @@ public partial class App
                 services.AddTransient<Views.CycleChallengePage>();
 
                 services.AddSingleton<LaunchConfigurationViewModel>();
+                services.AddSingleton<QuickFpsConfigurationViewModel>();
                 services.AddTransient<SettingsViewModel>();
                 services.AddTransient<SettingsPage>();
                 services.AddTransient<ImageSourceViewModel>();
@@ -103,6 +104,7 @@ public partial class App
                 services.AddTransient<OtherPage>();
                 services.AddSingleton<IAutoClickerService, AutoClickerService>();
                 services.AddSingleton<IScreenshotService, ScreenshotService>();
+                services.AddSingleton<QuickFpsHotkeyService>();
                 services.AddTransient<LanguageSelectionViewModel>();
                 services.AddTransient<LanguageSelectionPage>();
                 services.AddTransient<AgreementViewModel>();
@@ -122,6 +124,10 @@ public partial class App
                 services.AddSingleton<Services.MiHoYo.MiHoYoDeviceStore>();
                 services.AddSingleton<Services.MiHoYo.Fingerprint.DeviceFpService>();
                 services.AddSingleton<Services.MiHoYo.AccountIdentityService>();
+                services.AddSingleton<Services.MiHoYo.Record.GameRecordWarmUpService>();
+                services.AddSingleton<Services.Miyoushe.MiyousheShopClient>();
+                services.AddSingleton<Services.Miyoushe.MiyousheShopPlans>();
+                services.AddSingleton<Services.Miyoushe.MiyousheShopExecution>();
                 services.AddSingleton<IBbsRequestBuilder, Services.MiHoYo.Transport.BbsRequestBuilder>();
 
                 services.AddSingleton<GeetestService>();
@@ -164,6 +170,7 @@ public partial class App
                 services.AddSingleton<Services.Mcp.McpInstallJobService>();
                 services.AddSingleton<Services.Mcp.McpToolInvoker>();
                 services.AddSingleton<Services.Mcp.McpHostService>();
+                services.AddSingleton<Services.Mcp.McpAgentConfigService>();
                 services.AddSingleton<Services.PluginMirror.MirrorSiteProvider>();
                 services.AddSingleton<Services.PluginMirror.PluginMirrorDownloadService>();
                 services.AddSingleton<PluginStoreViewModel>();
@@ -181,6 +188,8 @@ public partial class App
                 services.AddSingleton<DeveloperAuthorizationService>();
                 services.AddSingleton<Services.CodeSigning.CodeSigningTrustService>();
                 services.AddSingleton<Services.CodeSigning.ModTrustGate>();
+                services.AddSingleton<ICloudSyncService, CloudSyncService>();
+                services.AddSingleton<IHutaoCloudService, HutaoCloudService>();
 
                 services.Configure<LocalSettingsOptions>(
                     context.Configuration.GetSection(nameof(LocalSettingsOptions)));

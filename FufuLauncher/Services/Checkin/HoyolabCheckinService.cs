@@ -167,7 +167,7 @@ public class HoyolabCheckinService
             try
             {
                 var query = $"act_id={ActId}&lang=zh-cn";
-                var url = $"{BaseApi}/event/sol/home?{query}";
+                var url = $"{BaseApi}{ApiEndpoints.OverseaSignHomePath}?{query}";
                 using var req = new HttpRequestMessage(HttpMethod.Get, url);
                 AddHeaders(req);
                 var resp = await _httpClient.SendAsync(req);
@@ -191,7 +191,7 @@ public class HoyolabCheckinService
         try
         {
             var query = $"act_id={ActId}&lang=zh-cn";
-            var url = $"{BaseApi}/event/sol/home?{query}";
+            var url = $"{BaseApi}{ApiEndpoints.OverseaSignHomePath}?{query}";
             using var req = new HttpRequestMessage(HttpMethod.Get, url);
             AddHeaders(req);
             var resp = await _httpClient.SendAsync(req);
@@ -223,7 +223,7 @@ public class HoyolabCheckinService
         try
         {
             var query = $"act_id={ActId}&lang=zh-cn&region={region}&uid={uid}";
-            var url = $"{BaseApi}/event/sol/resign_info?{query}";
+            var url = $"{BaseApi}{ApiEndpoints.OverseaSignResignInfoPath}?{query}";
             using var req = new HttpRequestMessage(HttpMethod.Get, url);
             AddHeaders(req);
             var resp = await _httpClient.SendAsync(req);
@@ -248,7 +248,8 @@ public class HoyolabCheckinService
             var body = new { act_id = ActId, region, uid };
             var jsonBody = JsonSerializer.Serialize(body);
 
-            using var req = new HttpRequestMessage(HttpMethod.Post, $"{BaseApi}/event/sol/resign?lang=zh-cn");
+            using var req = new HttpRequestMessage(HttpMethod.Post,
+                $"{BaseApi}{ApiEndpoints.OverseaSignResignPath}?lang=zh-cn");
             foreach (var h in _headers)
                 AddHeader(req, h.Key, h.Value);
             req.Content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
@@ -275,7 +276,7 @@ public class HoyolabCheckinService
         }
         catch (Exception ex)
         {
-            return (false, string.Format("Checkin_ResignFailed".GetLocalized(), "异常", ex.Message));
+            return (false, string.Format("Checkin_ResignFailed".GetLocalized(), "Common_Exception".GetLocalized(), ex.Message));
         }
     }
 
@@ -284,10 +285,11 @@ public class HoyolabCheckinService
         try
         {
             var query = $"act_id={ActId}&lang=zh-cn&region={region}&uid={uid}";
-            var url = $"{BaseApi}/event/sol/info?{query}";
+            var url = $"{BaseApi}{ApiEndpoints.OverseaSignInfoPath}?{query}";
             using var req = new HttpRequestMessage(HttpMethod.Get, url);
             AddHeaders(req);
-            var resp = await _httpClient.SendAsync(req);
+            using var resp = await _httpClient.SendAsync(req);
+            resp.EnsureSuccessStatusCode();
             var text = await resp.Content.ReadAsStringAsync();
             var result = JsonSerializer.Deserialize<OsApiResponse<OsIsSignData>>(text);
             if (result != null && result.RetCode == 0 && result.Data != null)
@@ -314,7 +316,7 @@ public class HoyolabCheckinService
                 var body = new { act_id = ActId, region = account.Region, uid = account.GameUid };
                 var jsonBody = JsonSerializer.Serialize(body);
 
-                using var req = new HttpRequestMessage(HttpMethod.Post, $"{BaseApi}/event/sol/sign");
+                using var req = new HttpRequestMessage(HttpMethod.Post, $"{BaseApi}{ApiEndpoints.OverseaSignPostPath}");
                 foreach (var h in headers)
                     AddHeader(req, h.Key, h.Value);
 
@@ -379,7 +381,7 @@ public class HoyolabCheckinService
             await Task.Delay(new Random().Next(2000, 8000));
 
             var isData = await IsSignAsync(account.Region, account.GameUid);
-            if (isData == null)
+            if (isData == null || isData is { FirstBind: false, IsSign: null })
             {
                 message += "\n" + account.Nickname + "Checkin_GetInfoFailed".GetLocalized();
                 if (!string.IsNullOrEmpty(LastApiError))
@@ -397,7 +399,7 @@ public class HoyolabCheckinService
 
             var signDays = isData.TotalSignDay;
 
-            if (isData.IsSign)
+            if (isData.IsSign == true)
             {
                 message += "\n" + account.Nickname + "Checkin_AlreadySignedToday".GetLocalized();
                 var idx = signDays - 1;
@@ -438,6 +440,7 @@ public class HoyolabCheckinService
 
                 if (data.RetCode == 0 && data.Data?.Code == "ok")
                 {
+                    signResult.NewlySignedCount++;
                     signDays++;
                     message += "\n" + account.Nickname + "Checkin_SignSuccess".GetLocalized();
                 }

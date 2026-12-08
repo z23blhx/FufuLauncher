@@ -5,6 +5,7 @@
     xmlns:bg="using:FufuLauncher.Services.Background"
     xmlns:models="using:FufuLauncher.Models"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:constants="using:FufuLauncher.Constants"
     xmlns:helpers="using:FufuLauncher.Helpers"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewModels="using:FufuLauncher.ViewModels"
@@ -374,66 +375,177 @@
                             </Grid>
                         </Grid>
 
-                        <Pivot
-                            x:Name="InfoCardPivot"
+                        <Grid
+                            x:Name="InfoCardContentPanel"
                             Grid.Row="1"
                             Margin="2,0,2,2"
+                            IsHitTestVisible="False"
                             Opacity="0">
-                            <Pivot.RenderTransform>
-                                <TranslateTransform x:Name="InfoCardPivotTranslate" Y="10" />
-                            </Pivot.RenderTransform>
-                            <Pivot.Resources>
-                                <SolidColorBrush x:Key="PivotHeaderItemForeground"
-                                                 Color="{ThemeResource TextFillColorSecondary}" />
-                                <SolidColorBrush x:Key="PivotHeaderItemForegroundSelected"
-                                                 Color="{ThemeResource TextFillColorPrimary}" />
-                                <SolidColorBrush x:Key="PivotHeaderItemForegroundPointerOver"
-                                                 Color="{ThemeResource TextFillColorPrimary}" />
-                                <SolidColorBrush x:Key="PivotHeaderItemForegroundPressed"
-                                                 Color="{ThemeResource TextFillColorTertiary}" />
+                            <Grid.RenderTransform>
+                                <TranslateTransform x:Name="InfoCardContentTranslate" Y="10" />
+                            </Grid.RenderTransform>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
 
-                                <Style TargetType="PivotHeaderItem">
-                                    <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
-                                    <Setter Property="CornerRadius" Value="{ThemeResource PivotHeaderItemSelectedPipeCornerRadius}" />
-                                    <Setter Property="FontSize" Value="13" />
-                                    <Setter Property="FontWeight" Value="SemiBold" />
-                                    <Setter Property="Margin" Value="0" />
-                                    <Setter Property="Padding" Value="12,0" />
-                                    <Setter Property="MinHeight" Value="32" />
-                                    <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
-                                </Style>
-                            </Pivot.Resources>
+                            <NavigationView
+                                x:Name="InfoCardNavView"
+                                Grid.Row="0"
+                                Margin="4,0,4,0"
+                                AlwaysShowHeader="False"
+                                IsBackButtonVisible="Collapsed"
+                                IsSettingsVisible="False"
+                                PaneDisplayMode="Top"
+                                SelectionChanged="InfoCardNavView_SelectionChanged">
+                                <NavigationView.Resources>
+                                    <x:Double x:Key="NavigationViewTopPaneHeight">42</x:Double>
+                                    <x:Double x:Key="TopNavigationViewPaneCustomContentMinWidth">0</x:Double>
+                                    <Thickness x:Key="NavigationViewBorderThickness">0</Thickness>
+                                    <Thickness x:Key="TopNavigationViewContentGridBorderThickness">0</Thickness>
+                                    <Thickness x:Key="TopNavigationViewContentMargin">0</Thickness>
+                                    <Thickness x:Key="NavigationViewContentGridBorderThickness">0</Thickness>
+                                    <Thickness x:Key="NavigationViewContentMargin">0</Thickness>
+                                    <CornerRadius x:Key="NavigationViewContentGridCornerRadius">0</CornerRadius>
+                                    <SolidColorBrush x:Key="NavigationViewContentBackground" Color="Transparent" />
+                                    <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="Transparent" />
+                                    <SolidColorBrush x:Key="TopNavigationViewItemBackgroundPointerOver"
+                                                     Color="Transparent" />
+                                    <SolidColorBrush x:Key="TopNavigationViewItemBackgroundPressed" Color="Transparent" />
+                                    <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelected"
+                                                     Color="Transparent" />
+                                    <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelectedPointerOver"
+                                                     Color="Transparent" />
+                                    <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelectedPressed"
+                                                     Color="Transparent" />
+                                    <SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver"
+                                                     Color="Transparent" />
+                                    <SolidColorBrush x:Key="NavigationViewItemBackgroundPressed" Color="Transparent" />
+                                    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="Transparent" />
+                                    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver"
+                                                     Color="Transparent" />
+                                    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPressed"
+                                                     Color="Transparent" />
+                                    <Style TargetType="NavigationViewItem">
+                                        <Setter Property="FontFamily" Value="{StaticResource AppGlobalFont}" />
+                                        <Setter Property="FontSize" Value="14" />
+                                    </Style>
+                                </NavigationView.Resources>
+                                <NavigationView.MenuItems>
+                                    <NavigationViewItem
+                                        Content="{helpers:Loc Key=HomeTab_Events}"
+                                        IsSelected="True"
+                                        Tag="Events" />
+                                    <NavigationViewItem
+                                        Content="{helpers:Loc Key=HomeTab_Announcements}"
+                                        Tag="Announcements" />
+                                    <NavigationViewItem
+                                        Content="{helpers:Loc Key=HomeTab_News}"
+                                        Tag="News" />
+                                </NavigationView.MenuItems>
+                            </NavigationView>
 
-                            <PivotItem Header="{helpers:Loc Key=HomeTab_Events}">
-                                <Grid>
+                            <Grid
+                                x:Name="InfoCardNewsViewport"
+                                Grid.Row="1"
+                                SizeChanged="InfoCardNewsViewport_SizeChanged">
+                                <Grid x:Name="EventsTabPanel">
+                                    <Grid.RenderTransform>
+                                        <TranslateTransform x:Name="EventsListTranslate" X="0" />
+                                    </Grid.RenderTransform>
                                     <ListView
+                                        x:Name="EventsListView"
                                         Padding="4,0,4,4"
                                         ItemTemplate="{StaticResource NewsItemTemplate}"
                                         ItemsSource="{x:Bind ViewModel.ActivityPosts}"
-                                        SelectionMode="None" />
+                                        SelectionMode="None"
+                                        Visibility="{x:Bind ViewModel.ActivityListVisibility, Mode=OneWay}">
+                                        <ListView.ItemContainerTransitions>
+                                            <TransitionCollection />
+                                        </ListView.ItemContainerTransitions>
+                                    </ListView>
+                                    <StackPanel
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        IsHitTestVisible="False"
+                                        Spacing="4"
+                                        Visibility="{x:Bind ViewModel.ActivityEmptyVisibility, Mode=OneWay}">
+                                        <TextBlock
+                                            HorizontalAlignment="Center"
+                                            helpers:TrimmedToolTip.IsEnabled="False"
+                                            FontSize="11"
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            Opacity="0.65"
+                                            Text="( ˘•ω•˘ )"
+                                            TextTrimming="None" />
+                                    </StackPanel>
                                 </Grid>
-                            </PivotItem>
 
-                            <PivotItem Header="{helpers:Loc Key=HomeTab_Announcements}">
-                                <Grid>
+                                <Grid x:Name="AnnouncementsTabPanel" Visibility="Collapsed">
+                                    <Grid.RenderTransform>
+                                        <TranslateTransform x:Name="AnnouncementsListTranslate" X="0" />
+                                    </Grid.RenderTransform>
                                     <ListView
+                                        x:Name="AnnouncementsListView"
                                         Padding="4,0,4,4"
                                         ItemTemplate="{StaticResource NewsItemTemplate}"
                                         ItemsSource="{x:Bind ViewModel.AnnouncementPosts}"
-                                        SelectionMode="None" />
+                                        SelectionMode="None"
+                                        Visibility="{x:Bind ViewModel.AnnouncementListVisibility, Mode=OneWay}">
+                                        <ListView.ItemContainerTransitions>
+                                            <TransitionCollection />
+                                        </ListView.ItemContainerTransitions>
+                                    </ListView>
+                                    <StackPanel
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        IsHitTestVisible="False"
+                                        Spacing="4"
+                                        Visibility="{x:Bind ViewModel.AnnouncementEmptyVisibility, Mode=OneWay}">
+                                        <TextBlock
+                                            HorizontalAlignment="Center"
+                                            helpers:TrimmedToolTip.IsEnabled="False"
+                                            FontSize="11"
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            Opacity="0.65"
+                                            Text="( ˘•ω•˘ )"
+                                            TextTrimming="None" />
+                                    </StackPanel>
                                 </Grid>
-                            </PivotItem>
 
-                            <PivotItem Header="{helpers:Loc Key=HomeTab_News}">
-                                <Grid>
+                                <Grid x:Name="NewsTabPanel" Visibility="Collapsed">
+                                    <Grid.RenderTransform>
+                                        <TranslateTransform x:Name="NewsListTranslate" X="0" />
+                                    </Grid.RenderTransform>
                                     <ListView
+                                        x:Name="NewsListView"
                                         Padding="4,0,4,4"
                                         ItemTemplate="{StaticResource NewsItemTemplate}"
                                         ItemsSource="{x:Bind ViewModel.InfoPosts}"
-                                        SelectionMode="None" />
+                                        SelectionMode="None"
+                                        Visibility="{x:Bind ViewModel.InfoListVisibility, Mode=OneWay}">
+                                        <ListView.ItemContainerTransitions>
+                                            <TransitionCollection />
+                                        </ListView.ItemContainerTransitions>
+                                    </ListView>
+                                    <StackPanel
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        IsHitTestVisible="False"
+                                        Spacing="4"
+                                        Visibility="{x:Bind ViewModel.InfoEmptyVisibility, Mode=OneWay}">
+                                        <TextBlock
+                                            HorizontalAlignment="Center"
+                                            helpers:TrimmedToolTip.IsEnabled="False"
+                                            FontSize="11"
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            Opacity="0.65"
+                                            Text="( ˘•ω•˘ )"
+                                            TextTrimming="None" />
+                                    </StackPanel>
                                 </Grid>
-                            </PivotItem>
-                        </Pivot>
+                            </Grid>
+                        </Grid>
 
                         <Grid
                             x:Name="NewsSkeletonPanel"
@@ -643,13 +755,14 @@
                                     Padding="0"
                                     Background="{ThemeResource CardButtonBackgroundBrush}"
                                     BorderThickness="0"
-                                    Click="RefreshTokenButton_Click"
+                                    Click="OpenCheckinCalendar_Click"
                                     CornerRadius="4"
-                                    ToolTipService.ToolTip="{helpers:Loc Key=Home_RefreshCookie}">
+                                    ToolTipService.ToolTip="{helpers:Loc Key=Home_RewardsCalendar}">
                                     <FontIcon
-                                        FontSize="11"
+                                        FontFamily="{StaticResource FluentIconsFont}"
+                                        FontSize="14"
                                         Foreground="{ThemeResource TextFillColorPrimaryBrush}"
-                                        Glyph="&#xE72C;" />
+                                        Glyph="&#xF213;" />
                                 </Button>
                                 <Button
                                     Grid.Column="2"
@@ -683,15 +796,8 @@
                             </Grid>
 
                             <Grid Grid.Row="1" Margin="0,0,0,10">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-
                                 <TextBlock
                                     x:Name="CheckinEmptyText"
-                                    Grid.Column="0"
-                                    Margin="0,0,12,0"
                                     VerticalAlignment="Center"
                                     FontSize="12"
                                     Foreground="{ThemeResource TextFillColorPrimaryBrush}"
@@ -701,22 +807,39 @@
                                     TextTrimming="CharacterEllipsis"
                                     TextWrapping="Wrap" />
 
-                                <StackPanel
+                                <Grid
                                     x:Name="CheckinDataPanel"
-                                    Grid.Column="0"
-                                    Margin="0,0,12,0"
                                     VerticalAlignment="Center"
                                     IsHitTestVisible="False"
-                                    Opacity="0"
-                                    Spacing="2">
+                                    Opacity="0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
                                     <TextBlock
-                                        FontSize="12"
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        FontSize="14"
                                         Foreground="{ThemeResource TextFillColorPrimaryBrush}"
-                                        MaxLines="2"
+                                        MaxLines="1"
                                         Text="{Binding CheckinStatusText}"
                                         TextTrimming="CharacterEllipsis"
-                                        TextWrapping="Wrap" />
+                                        TextWrapping="NoWrap" />
+
+                                    <Rectangle
+                                        Grid.Column="1"
+                                        Width="1"
+                                        Height="12"
+                                        Margin="6,0"
+                                        VerticalAlignment="Center"
+                                        Fill="{ThemeResource TextFillColorPrimaryBrush}"
+                                        Opacity="0.25" />
+
                                     <TextBlock
+                                        Grid.Column="2"
+                                        VerticalAlignment="Center"
                                         FontSize="11"
                                         Foreground="{ThemeResource TextFillColorPrimaryBrush}"
                                         MaxLines="2"
@@ -724,43 +847,51 @@
                                         Text="{Binding CheckinSummary}"
                                         TextTrimming="CharacterEllipsis"
                                         TextWrapping="Wrap" />
-                                </StackPanel>
+                                </Grid>
+                            </Grid>
+
+                            <Grid Grid.Row="2" ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
 
                                 <Button
-                                    Grid.Column="1"
-                                    Width="28"
-                                    Height="28"
+                                    x:Name="CheckinRefreshButton"
+                                    Grid.Column="0"
+                                    Width="30"
+                                    Height="30"
                                     Padding="0"
-                                    HorizontalAlignment="Right"
                                     VerticalAlignment="Center"
                                     Background="{ThemeResource CardButtonBackgroundBrush}"
                                     BorderThickness="0"
-                                    Click="OpenCheckinCalendar_Click"
-                                    CornerRadius="6"
-                                    ToolTipService.ToolTip="{helpers:Loc Key=Home_RewardsCalendar}">
-                                    <FontIcon FontFamily="{StaticResource FluentIconsFont}"
-                                        FontSize="16.25"
+                                    Click="RefreshTokenButton_Click"
+                                    CornerRadius="10"
+                                    ToolTipService.ToolTip="{helpers:Loc Key=Home_RefreshCookie}">
+                                    <FontIcon
+                                        FontSize="14"
                                         Foreground="{ThemeResource TextFillColorPrimaryBrush}"
-                                        Glyph="&#xF213;" />
+                                        Glyph="&#xE72C;" />
+                                </Button>
+
+                                <Button
+                                    Grid.Column="1"
+                                    Padding="8,6"
+                                    HorizontalAlignment="Stretch"
+                                    Background="{ThemeResource CardButtonBackgroundBrush}"
+                                    BorderThickness="0"
+                                    Command="{Binding ExecuteCheckinCommand}"
+                                    CornerRadius="16"
+                                    Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                                    IsEnabled="{Binding IsCheckinButtonEnabled, Mode=OneWay}"
+                                    SizeChanged="CheckinButton_SizeChanged">
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        Text="{Binding CheckinButtonText}"
+                                        TextTrimming="CharacterEllipsis"
+                                        TextWrapping="NoWrap" />
                                 </Button>
                             </Grid>
-
-                            <Button
-                                Grid.Row="2"
-                                Padding="8,6"
-                                HorizontalAlignment="Stretch"
-                                Background="{ThemeResource CardButtonBackgroundBrush}"
-                                BorderThickness="0"
-                                Command="{Binding ExecuteCheckinCommand}"
-                                CornerRadius="4"
-                                Foreground="{ThemeResource TextFillColorPrimaryBrush}"
-                                IsEnabled="{Binding IsCheckinButtonEnabled, Mode=OneWay}">
-                                <TextBlock
-                                    HorizontalAlignment="Center"
-                                    Text="{Binding CheckinButtonText}"
-                                    TextTrimming="CharacterEllipsis"
-                                    TextWrapping="NoWrap" />
-                            </Button>
                         </Grid>
                     </Grid>
 
@@ -849,7 +980,7 @@
                                         <Image
                                             Width="24"
                                             Height="24"
-                                            Source="https://webstatic.mihoyo.com/app/community-game-records/images/logo-1.cd77560a.png"
+                                            Source="{x:Bind helpers:EndpointImage.Create(constants:ApiEndpoints.DailyNoteResinLogoUrl)}"
                                             Stretch="Uniform" />
                                         <StackPanel
                                             Grid.Column="1"
@@ -882,7 +1013,7 @@
                                         <Image
                                             Width="24"
                                             Height="24"
-                                            Source="https://webstatic.mihoyo.com/app/community-game-records/images/logo-3.786c15d1.png"
+                                            Source="{x:Bind helpers:EndpointImage.Create(constants:ApiEndpoints.DailyNoteDailyTasksLogoUrl)}"
                                             Stretch="Uniform" />
                                         <StackPanel
                                             Grid.Column="1"
@@ -915,7 +1046,7 @@
                                         <Image
                                             Width="24"
                                             Height="24"
-                                            Source="https://webstatic.mihoyo.com/app/community-game-records/images/logo-2.e5225a21.png"
+                                            Source="{x:Bind helpers:EndpointImage.Create(constants:ApiEndpoints.DailyNoteHomeCoinLogoUrl)}"
                                             Stretch="Uniform" />
                                         <StackPanel
                                             Grid.Column="1"
@@ -940,7 +1071,8 @@
                                         </StackPanel>
                                     </Grid>
 
-                                    <Grid ColumnSpacing="8" Visibility="{x:Bind ViewModel.ShowExpeditions, Mode=OneWay}">
+                                    <Grid ColumnSpacing="8"
+                                          Visibility="{x:Bind ViewModel.ShowExpeditions, Mode=OneWay}">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />
@@ -948,7 +1080,7 @@
                                         <Image
                                             Width="24"
                                             Height="24"
-                                            Source="https://webstatic.mihoyo.com/app/community-game-records/images/logo-4.835b640a.png"
+                                            Source="{x:Bind helpers:EndpointImage.Create(constants:ApiEndpoints.DailyNoteExpeditionsLogoUrl)}"
                                             Stretch="Uniform" />
                                         <StackPanel
                                             Grid.Column="1"
@@ -973,7 +1105,8 @@
                                         </StackPanel>
                                     </Grid>
 
-                                    <Grid ColumnSpacing="8" Visibility="{x:Bind ViewModel.ShowTransformer, Mode=OneWay}">
+                                    <Grid ColumnSpacing="8"
+                                          Visibility="{x:Bind ViewModel.ShowTransformer, Mode=OneWay}">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />
@@ -981,7 +1114,7 @@
                                         <Image
                                             Width="24"
                                             Height="24"
-                                            Source="https://webstatic.mihoyo.com/app/community-game-records/images/logo-5.5feb0161.png"
+                                            Source="{x:Bind helpers:EndpointImage.Create(constants:ApiEndpoints.DailyNoteTransformerLogoUrl)}"
                                             Stretch="Uniform" />
                                         <StackPanel
                                             Grid.Column="1"
@@ -1225,9 +1358,9 @@
                             </Flyout>
                         </Button.Flyout>
                         <FontIcon FontFamily="{StaticResource FluentIconsFont}"
-                            FontSize="22.5"
-                            Foreground="{ThemeResource TextFillColorPrimaryBrush}"
-                            Glyph="&#xE9E9;" />
+                                  FontSize="22.5"
+                                  Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                                  Glyph="&#xE9E9;" />
                     </Button>
                 </StackPanel>
             </Border>
@@ -1278,7 +1411,7 @@
                                 ToolTipService.ToolTip="{helpers:Loc Key=Home_WidgetGacha}"
                                 Visibility="{x:Bind ViewModel.WidgetGachaVisibility, Mode=OneWay}">
                                 <Image
-                                    Source="https://act-upload.mihoyo.com/ys-obc/2025/01/21/73740358/4e65638b8b81ca7556f0fd42612d0be2_6482084243159257686.png" />
+                                    Source="{x:Bind helpers:EndpointImage.Create(constants:ApiEndpoints.WidgetIconGachaUrl)}" />
                             </Button>
                             <Button
                                 x:Name="BtnWidgetAchievement"
@@ -1293,7 +1426,7 @@
                                 ToolTipService.ToolTip="{helpers:Loc Key=Home_WidgetAchievement}"
                                 Visibility="{x:Bind ViewModel.WidgetAchievementVisibility, Mode=OneWay}">
                                 <Image
-                                    Source="https://act-upload.mihoyo.com/ys-obc/2025/01/21/73740358/b097c597c8e957e5c29ebba956be7b77_3600296528699504897.png" />
+                                    Source="{x:Bind helpers:EndpointImage.Create(constants:ApiEndpoints.WidgetIconAchievementUrl)}" />
                             </Button>
                             <Button
                                 x:Name="BtnWidgetInventory"
@@ -1308,7 +1441,7 @@
                                 ToolTipService.ToolTip="{helpers:Loc Key=Home_WidgetInventory}"
                                 Visibility="{x:Bind ViewModel.WidgetInventoryVisibility, Mode=OneWay}">
                                 <Image
-                                    Source="https://act-upload.mihoyo.com/ys-obc/2025/01/21/73740358/746e735b9968d0a7496393809653bf9b_3827123919585554136.png" />
+                                    Source="{x:Bind helpers:EndpointImage.Create(constants:ApiEndpoints.WidgetIconInventoryUrl)}" />
                             </Button>
                             <Button
                                 x:Name="BtnWidgetPlayerRole"
@@ -1323,7 +1456,7 @@
                                 ToolTipService.ToolTip="{helpers:Loc Key=Home_WidgetPlayerRole}"
                                 Visibility="{x:Bind ViewModel.WidgetPlayerRoleVisibility, Mode=OneWay}">
                                 <Image
-                                    Source="https://act-upload.mihoyo.com/ys-obc/2025/01/21/73740358/816696c690ea7d95d8c13e67f794c807_6317738625095616930.png" />
+                                    Source="{x:Bind helpers:EndpointImage.Create(constants:ApiEndpoints.WidgetIconPlayerRoleUrl)}" />
                             </Button>
                             <Button
                                 x:Name="BtnWidgetDailyNote"
@@ -1338,7 +1471,7 @@
                                 ToolTipService.ToolTip="{helpers:Loc Key=Home_WidgetNotes}"
                                 Visibility="{x:Bind ViewModel.WidgetDailyNoteWindowVisibility, Mode=OneWay}">
                                 <Image
-                                    Source="https://act-upload.mihoyo.com/ys-obc/2025/01/21/73740358/35990ccaac57819dbaf39a47db133a59_6427418972247587857.png" />
+                                    Source="{x:Bind helpers:EndpointImage.Create(constants:ApiEndpoints.WidgetIconDailyNoteUrl)}" />
                             </Button>
                             <Button
                                 x:Name="BtnWidgetVideo"
@@ -1353,7 +1486,7 @@
                                 ToolTipService.ToolTip="{helpers:Loc Key=Home_WidgetVideo}"
                                 Visibility="{x:Bind ViewModel.WidgetVideoVisibility, Mode=OneWay}">
                                 <Image
-                                    Source="https://act-upload.mihoyo.com/ys-obc/2025/01/21/73740358/6ba109a0c67067ce3f16c18147c91f03_2613518829063232490.png" />
+                                    Source="{x:Bind helpers:EndpointImage.Create(constants:ApiEndpoints.WidgetIconVideoUrl)}" />
                             </Button>
                             <Button
                                 x:Name="BtnWidgetBBS"
@@ -1368,7 +1501,7 @@
                                 ToolTipService.ToolTip="{helpers:Loc Key=Home_WidgetBBS}"
                                 Visibility="{x:Bind ViewModel.WidgetBBSVisibility, Mode=OneWay}">
                                 <Image
-                                    Source="https://act-upload.mihoyo.com/ys-obc/2025/01/21/73740358/aae53df95bd8d8f437729545e3a287ab_8614980669390833989.png" />
+                                    Source="{x:Bind helpers:EndpointImage.Create(constants:ApiEndpoints.WidgetIconBbsUrl)}" />
                             </Button>
 
                             <Button
@@ -1514,81 +1647,102 @@
                 </Border>
             </StackPanel>
 
-            <Button
-                x:Name="LaunchButton"
+            <Grid
                 Grid.Row="1"
                 Grid.Column="1"
                 Margin="0,0,32,32"
-                Padding="0"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Bottom"
-                Background="Transparent"
-                BorderThickness="0"
-                Command="{x:Bind ViewModel.LaunchGameCommand}"
-                CornerRadius="24"
-                IsEnabled="{x:Bind ViewModel.IsLaunchButtonEnabled, Mode=OneWay}"
-                Translation="0,0,48"
-                PointerEntered="LaunchButton_PointerEntered"
-                PointerExited="LaunchButton_PointerExited">
+                ColumnDefinitions="Auto,Auto">
+                <Button
+                    x:Name="PredownloadButton"
+                    Width="40"
+                    Height="40"
+                    Margin="0,0,8,0"
+                    Padding="0"
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="{helpers:Loc Key=PreDownload_Start}"
+                    Background="{ThemeResource IosGlassBrush}"
+                    Command="{x:Bind ViewModel.HomePredownloadCommand}"
+                    CornerRadius="20"
+                    ToolTipService.ToolTip="{helpers:Loc Key=PreDownload_Start}"
+                    Visibility="{x:Bind ViewModel.ShowPredownloadButton, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <FontIcon FontSize="16" Glyph="&#xE896;" />
+                </Button>
 
-                <Button.ContextFlyout>
-                    <MenuFlyout>
-                        <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}"
-                            Click="SwitchToBilibili_Click"
-                            Icon="Switch"
-                            Text="{helpers:Loc Key=Home_SwitchBilibili}" />
-                        <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}"
-                            Click="SwitchToOfficial_Click"
-                            Icon="Switch"
-                            Text="{helpers:Loc Key=Home_SwitchOfficial}" />
-                    </MenuFlyout>
-                </Button.ContextFlyout>
+                <Button
+                    x:Name="LaunchButton"
+                    Grid.Column="1"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Command="{x:Bind ViewModel.HomeGameCommand}"
+                    CornerRadius="24"
+                    IsEnabled="{x:Bind ViewModel.IsLaunchButtonEnabled, Mode=OneWay}"
+                    Translation="0,0,48"
+                    PointerEntered="LaunchButton_PointerEntered"
+                    PointerExited="LaunchButton_PointerExited">
 
-                <Button.Shadow>
-                    <ThemeShadow />
-                </Button.Shadow>
+                    <Button.ContextFlyout>
+                        <MenuFlyout>
+                            <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}"
+                                            Click="SwitchToBilibili_Click"
+                                            Icon="Switch"
+                                            Text="{helpers:Loc Key=Home_SwitchBilibili}" />
+                            <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}"
+                                            Click="SwitchToOfficial_Click"
+                                            Icon="Switch"
+                                            Text="{helpers:Loc Key=Home_SwitchOfficial}" />
+                        </MenuFlyout>
+                    </Button.ContextFlyout>
 
-                <Grid>
-                    <Border
-                        Background="{ThemeResource LaunchButtonBackgroundBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
-                        CornerRadius="24" />
+                    <Button.Shadow>
+                        <ThemeShadow />
+                    </Button.Shadow>
 
-                    <Border
-                        x:Name="LaunchButtonHoverLayer"
-                        Background="{ThemeResource LaunchButtonHoverBrush}"
-                        CornerRadius="24"
-                        Opacity="0"
-                        IsHitTestVisible="False" />
+                    <Grid>
+                        <Border
+                            Background="{ThemeResource LaunchButtonBackgroundBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="24" />
 
-                    <Border
-                        x:Name="LaunchButtonOverlayBorder"
-                        Background="{x:Bind ViewModel.LaunchButtonOverlayBrush, Mode=OneWay}"
-                        CornerRadius="24" />
+                        <Border
+                            x:Name="LaunchButtonHoverLayer"
+                            Background="{ThemeResource LaunchButtonHoverBrush}"
+                            CornerRadius="24"
+                            Opacity="0"
+                            IsHitTestVisible="False" />
 
-                    <StackPanel
-                        Padding="36,18"
-                        Orientation="Horizontal"
-                        Spacing="12">
-                        <ProgressRing
-                            Width="20"
-                            Height="20"
-                            IsActive="{x:Bind ViewModel.IsGameLaunching, Mode=OneWay}"
-                            Visibility="{x:Bind ViewModel.IsGameLaunching, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
-                        <FontIcon
-                            FontSize="20"
-                            Foreground="{x:Bind ViewModel.LaunchButtonTextBrush, Mode=OneWay}"
-                            Glyph="{x:Bind ViewModel.LaunchButtonIcon, Mode=OneWay}" />
-                        <TextBlock
-                            VerticalAlignment="Center"
-                            FontSize="16"
-                            FontWeight="SemiBold"
-                            Foreground="{x:Bind ViewModel.LaunchButtonTextBrush, Mode=OneWay}"
-                            Text="{x:Bind ViewModel.LaunchButtonText, Mode=OneWay}" />
-                    </StackPanel>
-                </Grid>
-            </Button>
+                        <Border
+                            x:Name="LaunchButtonOverlayBorder"
+                            Background="{x:Bind ViewModel.LaunchButtonOverlayBrush, Mode=OneWay}"
+                            CornerRadius="24" />
+
+                        <StackPanel
+                            Padding="36,18"
+                            Orientation="Horizontal"
+                            Spacing="12">
+                            <ProgressRing
+                                Width="20"
+                                Height="20"
+                                IsActive="{x:Bind ViewModel.IsGameLaunching, Mode=OneWay}"
+                                Visibility="{x:Bind ViewModel.IsGameLaunching, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                            <FontIcon
+                                MinWidth="20"
+                                FontSize="{x:Bind ViewModel.LaunchButtonIconSize, Mode=OneWay}"
+                                Foreground="{x:Bind ViewModel.LaunchButtonTextBrush, Mode=OneWay}"
+                                Glyph="{x:Bind ViewModel.LaunchButtonIcon, Mode=OneWay}" />
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="16"
+                                FontWeight="SemiBold"
+                                Foreground="{x:Bind ViewModel.LaunchButtonTextBrush, Mode=OneWay}"
+                                Text="{x:Bind ViewModel.LaunchButtonText, Mode=OneWay}" />
+                        </StackPanel>
+                    </Grid>
+                </Button>
+            </Grid>
         </Grid>
     </Grid>
 </Page>

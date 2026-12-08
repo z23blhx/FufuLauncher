@@ -3,8 +3,9 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:windowex="using:WinUIEx"
+    xmlns:constants="using:FufuLauncher.Constants"
     xmlns:helpers="using:FufuLauncher.Helpers"
-    Title="Support FufuLauncher">
+    Title="{helpers:Loc Key=StarPrompt_Title}">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -13,7 +14,7 @@
         </Grid.RowDefinitions>
 
         <Grid x:Name="AppTitleBar" Grid.Row="0" IsHitTestVisible="False" Margin="16,0,0,0">
-            <TextBlock Text="Support FufuLauncher" VerticalAlignment="Center" FontSize="12"
+            <TextBlock Text="{helpers:Loc Key=StarPrompt_Title}" VerticalAlignment="Center" FontSize="12"
                        Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
         </Grid>
 
@@ -34,7 +35,7 @@
                 <TextBlock Text="{helpers:Loc Key=StarPrompt_Message}"
                            TextWrapping="Wrap" LineHeight="24" FontSize="14" Opacity="0.9" />
                 <HyperlinkButton Content="{helpers:Loc Key=StarPrompt_GoToGitHub}"
-                                 NavigateUri="https://github.com/FufuLauncher/FufuLauncher"
+                                 NavigateUri="{x:Bind constants:ApiEndpoints.ToUri(constants:ApiEndpoints.GithubRepoUrl)}"
                                  Margin="0,16,0,0" />
             </StackPanel>
 

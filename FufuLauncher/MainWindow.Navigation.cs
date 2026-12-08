@@ -3,32 +3,27 @@ Copyright (c) FufuLauncher Dev Team. All rights reserved.
 Licensed under the MIT License.
 */
 
-using System.Diagnostics;
 using System.Numerics;
-using CommunityToolkit.Mvvm.Messaging;
-using FufuLauncher.Contracts.Services;
 using FufuLauncher.Helpers;
 using FufuLauncher.Messages;
 using FufuLauncher.Models;
 using FufuLauncher.Services;
 using FufuLauncher.ViewModels;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Hosting;
-using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
-using Microsoft.UI.Xaml.Media.Imaging;
 
 namespace FufuLauncher;
 
 public sealed partial class MainWindow
 {
-    private Action? _accountFlyoutClosedAction;
-    private string? _accountAvatarUrl;
-    private BitmapImage? _navAvatarImage;
-
-    private static readonly Uri DefaultAccountAvatarUri = new("ms-appx:///Assets/DefaultAvatar.png");
+    private const string HomeNavTag = "FufuLauncher.ViewModels.MainViewModel";
+    private const string SettingsNavTag = "FufuLauncher.ViewModels.SettingsViewModel";
+    private const string GameSettingsNavTag = "FufuLauncher.ViewModels.GameSettingsViewModel";
+    private const string ToolboxNavTag = "FufuLauncher.ViewModels.ControlPanelViewModel";
+    private Task<IReadOnlyList<NavItemConfig>>? _navItemsTask;
 
     #region Navigation & Layout
 
@@ -76,8 +71,16 @@ public sealed partial class MainWindow
             await LoadMinimizeToTraySettingAsync();
             await LoadMinWindowSizeLimitSettingAsync();
             await LoadNotificationPositionAsync();
-            await LoadNavItemVisibilityAsync();
+            await GetSidebarSettingsAsync();
+            var pendantSetting = await _localSettingsService.ReadSettingAsync(AccountAvatarPendant.SettingKey);
+            _showAccountAvatarPendant = bool.TryParse(pendantSetting?.ToString(), out var enabled) && enabled;
             ShowMainContent();
+
+            _ = Task.Run(async () =>
+            {
+                await AccountAvatarPendantCache.PruneAsync();
+                await SyncAccountAvatarPendantAsync(forceRefreshUrl: false);
+            });
 
             _ = Task.Run(async () =>
             {
@@ -91,16 +94,16 @@ public sealed partial class MainWindow
                 {
                     var accountManager = App.GetService<AccountManager>();
                     var activeId = accountManager.ActiveAccountId;
-                    if (activeId != null)
+                    if (activeId != null && !activeId.StartsWith("os", StringComparison.OrdinalIgnoreCase))
                     {
                         var cookies = await accountManager.LoadCookiesAsync(activeId);
                         if (cookies != null && cookies.Count > 0)
                         {
-                            var refreshService = new TokenRefreshService();
+                            using var refreshService = new TokenRefreshService();
                             var newCookies = await refreshService.RefreshCookieAsync(cookies);
                             if (newCookies != null)
                             {
-                                await accountManager.UpdateCookiesAsync(activeId, newCookies);
+                                await accountManager.UpdateCookiesAsync(activeId, cookies, newCookies);
                             }
                         }
                     }
@@ -174,6 +177,9 @@ public sealed partial class MainWindow
 
     private async void ShowMainContent()
     {
+        _isOnboardingBackdrop = false;
+        UpdateBackgroundOverlayTheme();
+
         AgreementFrame.Visibility = Visibility.Collapsed;
         NavigationView.Visibility = Visibility.Visible;
         RefreshAccountMenu();
@@ -217,7 +223,7 @@ public sealed partial class MainWindow
         {
             var viewModelTag = selectedItem.Tag?.ToString();
 
-            if (viewModelTag == "FufuLauncher.ViewModels.SettingsViewModel")
+            if (viewModelTag == SettingsNavTag)
             {
                 var anim = new DoubleAnimation
                 {
@@ -263,266 +269,9 @@ public sealed partial class MainWindow
         }
     }
 
-    private void AccountNavButton_Click(object sender, RoutedEventArgs e)
-    {
-        RefreshAccountMenu();
-    }
-
-    private void RefreshAccountMenu()
-    {
-        AccountNavText.Visibility = NavigationView.IsPaneOpen ? Visibility.Visible : Visibility.Collapsed;
-        var entry = _accountManager.GetActiveAccountEntry();
-        if (entry == null)
-        {
-            _accountAvatarUrl = null;
-            ResetNavAvatar();
-            AccountNavText.Text = "Account_MenuTitle".GetLocalized();
-            AccountFlyoutProfilePanel.Visibility = Visibility.Collapsed;
-            AccountFlyoutGuestPanel.Visibility = Visibility.Visible;
-            return;
-        }
-
-        var role = GameRoleSelection.Current(entry);
-        var nickname = entry.Nickname;
-        if (string.IsNullOrWhiteSpace(nickname))
-            nickname = role?.nickname ?? string.Empty;
-        if (string.IsNullOrWhiteSpace(nickname))
-            nickname = string.Format("Account_User_Format".GetLocalized(), entry.Stuid);
-
-        if (_navAvatarImage == null ||
-            !string.Equals(_accountAvatarUrl, entry.AvatarUrl, StringComparison.Ordinal))
-        {
-            _accountAvatarUrl = entry.AvatarUrl;
-            ShowNavAvatar(entry.AvatarUrl);
-            ApplyFlyoutAvatar(entry.AvatarUrl);
-        }
-
-        AccountNavText.Text = nickname;
-        AccountFlyoutNickname.Text = nickname;
-        AccountFlyoutCommunityUid.Text = FormatAccountValue(entry.Stuid);
-        AccountFlyoutGameUid.Text = FormatAccountValue(role?.game_uid ?? entry.GameUid);
-        var regionName = role?.region_name;
-        AccountFlyoutServer.Text = !string.IsNullOrWhiteSpace(regionName)
-            ? regionName
-            : (entry.ServerType == "os" || entry.Id.StartsWith("os_", StringComparison.Ordinal)
-                ? "Account_Server_Global".GetLocalized()
-                : "Account_Server_CN".GetLocalized());
-        AccountFlyoutLevel.Text = role != null && role.level > 0
-            ? role.level.ToString()
-            : "Common_None".GetLocalized();
-        AccountFlyoutProfilePanel.Visibility = Visibility.Visible;
-        AccountFlyoutGuestPanel.Visibility = Visibility.Collapsed;
-    }
-
-    private static string FormatAccountValue(string? value) =>
-        string.IsNullOrWhiteSpace(value) ? "Common_None".GetLocalized() : value;
-
-    private static Uri ResolveAccountAvatarUri(string? avatarUrl)
-    {
-        if (!string.IsNullOrWhiteSpace(avatarUrl) &&
-            Uri.TryCreate(avatarUrl, UriKind.Absolute, out var parsed))
-        {
-            return parsed;
-        }
-
-        return DefaultAccountAvatarUri;
-    }
-
-    private void ShowNavAvatar(string? avatarUrl)
-    {
-        DetachNavAvatarImage();
-
-        var image = new BitmapImage();
-        image.ImageOpened += OnNavAvatarImageOpened;
-        image.ImageFailed += OnNavAvatarImageFailed;
-        _navAvatarImage = image;
-
-        AccountNavPlaceholderIcon.Visibility = Visibility.Visible;
-        AccountNavAvatar.Source = image;
-
-        image.UriSource = ResolveAccountAvatarUri(avatarUrl);
-    }
-
-    private void ApplyFlyoutAvatar(string? avatarUrl)
-    {
-        var image = new BitmapImage();
-        image.ImageFailed += (_, _) =>
-        {
-            if (!ReferenceEquals(AccountFlyoutAvatar.ProfilePicture, image)) return;
-            if (image.UriSource != DefaultAccountAvatarUri)
-                image.UriSource = DefaultAccountAvatarUri;
-        };
-
-        AccountFlyoutAvatar.ProfilePicture = image;
-        image.UriSource = ResolveAccountAvatarUri(avatarUrl);
-    }
-
-    private void OnNavAvatarImageOpened(object sender, RoutedEventArgs e)
-    {
-        if (ReferenceEquals(sender, _navAvatarImage))
-            AccountNavPlaceholderIcon.Visibility = Visibility.Collapsed;
-    }
-
-    private void OnNavAvatarImageFailed(object sender, ExceptionRoutedEventArgs e)
-    {
-        if (sender is not BitmapImage image || !ReferenceEquals(image, _navAvatarImage))
-            return;
-
-        if (image.UriSource != DefaultAccountAvatarUri)
-        {
-            image.UriSource = DefaultAccountAvatarUri;
-            return;
-        }
-
-        DebugLog.Info("MainWindow.Navigation", $"[NavAvatar] Avatar image failed to load: {e.ErrorMessage}");
-        ResetNavAvatar();
-    }
-
-    private void ResetNavAvatar()
-    {
-        DetachNavAvatarImage();
-
-        AccountNavAvatar.Source = null;
-        AccountNavPlaceholderIcon.Visibility = Visibility.Visible;
-    }
-
-    private void DetachNavAvatarImage()
-    {
-        if (_navAvatarImage == null)
-            return;
-
-        _navAvatarImage.ImageOpened -= OnNavAvatarImageOpened;
-        _navAvatarImage.ImageFailed -= OnNavAvatarImageFailed;
-        _navAvatarImage = null;
-    }
-
-    private void AccountSwitchButton_Click(object sender, RoutedEventArgs e)
-    {
-        _accountFlyoutClosedAction = ShowAccountSwitchFlyout;
-        AccountFlyout.Hide();
-    }
-
-    private void RoleSwitchButton_Click(object sender, RoutedEventArgs e)
-    {
-        _accountFlyoutClosedAction = ShowRoleSwitchFlyout;
-        AccountFlyout.Hide();
-    }
-
-    private void ShowAccountSwitchFlyout()
-    {
-        var flyout = new MenuFlyout
-        {
-            Placement = FlyoutPlacementMode.RightEdgeAlignedBottom
-        };
-        var activeId = _accountManager.ActiveAccountId;
-        foreach (var account in _accountManager.GetAllAccounts())
-        {
-            var nickname = string.IsNullOrWhiteSpace(account.Nickname) ? account.Stuid : account.Nickname;
-            var item = new RadioMenuFlyoutItem
-            {
-                FontFamily = (Microsoft.UI.Xaml.Media.FontFamily)Application.Current.Resources["AppGlobalFont"],
-                Text = $"{nickname} · {account.Stuid}",
-                GroupName = "AccountSwitch",
-                IsChecked = account.Id == activeId
-            };
-            item.Click += async (_, _) => await SwitchAccountAsync(account);
-            flyout.Items.Add(item);
-        }
-
-        if (flyout.Items.Count == 0)
-            flyout.Items.Add(new MenuFlyoutItem
-            {
-                FontFamily = (Microsoft.UI.Xaml.Media.FontFamily)Application.Current.Resources["AppGlobalFont"],
-                Text = "Account_NotLoggedIn".GetLocalized(),
-                IsEnabled = false
-            });
-
-        flyout.ShowAt(AccountNavButton);
-    }
-
-    private async Task SwitchAccountAsync(AccountEntry account)
-    {
-        if (account.Id == _accountManager.ActiveAccountId) return;
-        try
-        {
-            await _accountManager.SwitchAccountAsync(account.Id);
-            WeakReferenceMessenger.Default.Send(new AccountChangedMessage());
-            RefreshAccountMenu();
-            await RefreshAccountPageAsync(accountChanged: true);
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("MainWindow.Navigation", $"[AccountSwitch] {ex.Message}");
-        }
-    }
-
-    private void ShowRoleSwitchFlyout()
-    {
-        var flyout = new MenuFlyout
-        {
-            Placement = FlyoutPlacementMode.RightEdgeAlignedBottom
-        };
-        var entry = _accountManager.GetActiveAccountEntry();
-        var roles = entry == null
-            ? new List<GameRoleInfo>()
-            : GameRoleSelection.Filter(entry.GameRoles ?? [], entry.ServerType);
-        var current = entry == null ? null : GameRoleSelection.Current(entry);
-
-        foreach (var role in roles)
-        {
-            var label = string.IsNullOrWhiteSpace(role.nickname)
-                ? role.game_uid
-                : $"{role.nickname} · {role.region_name} · {role.game_uid}";
-            var item = new RadioMenuFlyoutItem
-            {
-                FontFamily = (Microsoft.UI.Xaml.Media.FontFamily)Application.Current.Resources["AppGlobalFont"],
-                Text = label,
-                GroupName = "RoleSwitch",
-                IsChecked = current != null && role.game_uid == current.game_uid && role.region == current.region
-            };
-            item.Click += async (_, _) => await SwitchRoleAsync(entry!.Id, role);
-            flyout.Items.Add(item);
-        }
-
-        if (roles.Count == 0)
-            flyout.Items.Add(new MenuFlyoutItem
-            {
-                FontFamily = (Microsoft.UI.Xaml.Media.FontFamily)Application.Current.Resources["AppGlobalFont"],
-                Text = "Account_NoCharacters".GetLocalized(),
-                IsEnabled = false
-            });
-
-        flyout.ShowAt(AccountNavButton);
-    }
-
-    private async Task SwitchRoleAsync(string accountId, GameRoleInfo role)
-    {
-        try
-        {
-            await App.GetService<GameRoleService>().SelectAsync(accountId, role);
-            RefreshAccountMenu();
-            await RefreshAccountPageAsync(accountChanged: false);
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("MainWindow.Navigation", $"[RoleSwitch] {ex.Message}");
-        }
-    }
-
-    private async Task RefreshAccountPageAsync(bool accountChanged)
-    {
-        if (ContentFrame.Content is Views.AccountPage accountPage)
-            await accountPage.RefreshForSidebarSwitchAsync(accountChanged);
-    }
-
-    private async void AccountFlyoutGoToAccount_Click(object sender, RoutedEventArgs e)
-    {
-        AccountFlyout.Hide();
-        await NavigateToAccountPageAsync();
-    }
-
     internal async void NavigateToPage(string viewModelTag, bool force = false)
     {
+        viewModelTag = GetCurrentNavTag(viewModelTag);
         if (!force && !IsNavItemVisible(viewModelTag))
         {
             ShowNotification(new NotificationMessage("HiddenFeatureTitle".GetLocalized(),
@@ -535,14 +284,12 @@ public sealed partial class MainWindow
 
         var pageType = viewModelTag switch
         {
-            "FufuLauncher.ViewModels.MainViewModel" => typeof(Views.MainPage),
-            "FufuLauncher.ViewModels.GameSettingsViewModel" or "FufuLauncher.ViewModels.BlankViewModel" =>
-                typeof(Views.GameSettingsPage),
-            "FufuLauncher.ViewModels.SettingsViewModel" => typeof(Views.SettingsPage),
+            HomeNavTag => typeof(Views.MainPage),
+            GameSettingsNavTag => typeof(Views.GameSettingsPage),
+            SettingsNavTag => typeof(Views.SettingsPage),
             "FufuLauncher.ViewModels.AccountViewModel" => typeof(Views.AccountPage),
             "FufuLauncher.ViewModels.OtherViewModel" => typeof(Views.OtherPage),
-            "FufuLauncher.ViewModels.ControlPanelViewModel" or "FufuLauncher.ViewModels.ControlPanelModel" =>
-                typeof(Views.ControlPanelPage),
+            ToolboxNavTag => typeof(Views.ControlPanelPage),
             "FufuLauncher.ViewModels.PluginViewModel" => typeof(Views.PluginPage),
             "FufuLauncher.ViewModels.PluginStoreViewModel" => typeof(Views.PluginStorePage),
             "FufuLauncher.ViewModels.PluginSettingsViewModel" => typeof(Views.PluginSettingsPage),
@@ -579,7 +326,7 @@ public sealed partial class MainWindow
             if (isMainPage)
             {
                 var mainItem = GetAllNavItems()
-                    .FirstOrDefault(i => i.Tag?.ToString() == "FufuLauncher.ViewModels.MainViewModel");
+                    .FirstOrDefault(i => i.Tag is HomeNavTag);
                 if (mainItem != null)
                     NavigationView.SelectedItem = mainItem;
             }
@@ -744,16 +491,13 @@ public sealed partial class MainWindow
         if (_isExit) return;
 
         var item = GetAllNavItems()
-            .FirstOrDefault(i =>
-                i.Tag?.ToString() == "FufuLauncher.ViewModels.GameSettingsViewModel" ||
-                i.Tag?.ToString() == "FufuLauncher.ViewModels.BlankViewModel");
+            .FirstOrDefault(i => i.Tag is GameSettingsNavTag);
 
-        if (item != null && (IsNavItemVisible("FufuLauncher.ViewModels.GameSettingsViewModel") ||
-                             IsNavItemVisible("FufuLauncher.ViewModels.BlankViewModel")))
+        if (item is { Visibility: Visibility.Visible })
         {
             if (NavigationView.SelectedItem == item)
             {
-                NavigateToPage("FufuLauncher.ViewModels.GameSettingsViewModel");
+                NavigateToPage(GameSettingsNavTag);
             }
             else
             {
@@ -763,7 +507,7 @@ public sealed partial class MainWindow
         else
         {
             NavigationView.SelectedItem = null;
-            NavigateToPage("FufuLauncher.ViewModels.GameSettingsViewModel", force: true);
+            NavigateToPage(GameSettingsNavTag, force: true);
         }
     }
 
@@ -791,55 +535,87 @@ public sealed partial class MainWindow
 
     public Task NavigateToBlankPageAsync() => NavigateToGameSettingsPageAsync();
 
-    public async Task LoadNavItemVisibilityAsync()
+    internal Task<IReadOnlyList<NavItemConfig>> GetSidebarSettingsAsync()
     {
-        var settings = App.GetService<ILocalSettingsService>();
-        var allKeys = new[]
+        if (_navItemsTask == null || _navItemsTask.IsFaulted)
         {
-            "MainViewModel", "PluginSettingsViewModel", "ControlPanelViewModel", "ControlPanelModel",
-            "GameSettingsViewModel", "BlankViewModel", "AccountViewModel", "OtherViewModel",
-            "PluginViewModel", "PluginStoreViewModel", "HelpViewModel",
-            "SettingsViewModel"
-        };
-
-        foreach (var key in allKeys)
-        {
-            var val = await settings.ReadSettingAsync($"NavVisible_{key}");
-            bool visible = val is bool b ? b : (val is string s && bool.TryParse(s, out var p) ? p : true);
-            _navItemVisibility[$"FufuLauncher.ViewModels.{key}"] = visible;
+            _navItemsTask = LoadSidebarSettingsAsync();
         }
 
+        return _navItemsTask;
+    }
 
+    private async Task<IReadOnlyList<NavItemConfig>> LoadSidebarSettingsAsync()
+    {
+        var configs = new List<NavItemConfig>();
         foreach (var item in GetAllNavItems())
         {
-            var tag = item.Tag?.ToString();
-            if (tag != null && _navItemVisibility.TryGetValue(tag, out var visible))
+            var key = item.Tag as string ?? item.Name;
+            if (string.IsNullOrWhiteSpace(key)) continue;
+
+            var displayName = item.Content as string ?? AutomationProperties.GetName(item);
+            var config = new NavItemConfig
             {
-                item.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
-            }
-        }
-    }
+                DisplayName = string.IsNullOrWhiteSpace(displayName) ? key : displayName,
+                IsForceVisible = key is HomeNavTag or SettingsNavTag
+            };
 
-    private bool IsNavItemVisible(string viewModelKey)
-    {
-        return _navItemVisibility.TryGetValue(viewModelKey, out var visible) ? visible : true;
-    }
-
-    internal bool CanNavigateToPage(string viewModelKey) => IsNavItemVisible(viewModelKey);
-
-    private void ApplyNavItemVisibility(NavItemConfig config)
-    {
-        _navItemVisibility[config.ViewModelKey] = config.IsUserVisible;
-
-        foreach (var item in GetAllNavItems())
-        {
-            if (item.Tag?.ToString() == config.ViewModelKey)
+            if (!config.IsForceVisible)
             {
-                item.Visibility = config.IsUserVisible ? Visibility.Visible : Visibility.Collapsed;
-                break;
+                var settingKey = GetNavVisibilitySettingKey(key);
+                var value = await _localSettingsService.ReadSettingAsync(settingKey);
+                if (value == null)
+                {
+                    // Before these pages were renamed, their visibility used these keys.
+                    var legacyKey = key switch
+                    {
+                        GameSettingsNavTag => "NavVisible_BlankViewModel",
+                        ToolboxNavTag => "NavVisible_ControlPanelModel",
+                        _ => null
+                    };
+                    if (legacyKey != null)
+                        value = await _localSettingsService.ReadSettingAsync(legacyKey);
+                }
+
+                config.IsUserVisible = bool.TryParse(value?.ToString(), out var visible)
+                    ? visible
+                    : item.Visibility == Visibility.Visible;
+                config.VisibilityChanged += async (_, _) =>
+                {
+                    var isVisible = config.IsUserVisible;
+                    item.Visibility = isVisible ? Visibility.Visible : Visibility.Collapsed;
+                    await _localSettingsService.SaveSettingAsync(settingKey, isVisible);
+                };
             }
+
+            item.Visibility = config.IsUserVisible ? Visibility.Visible : Visibility.Collapsed;
+            configs.Add(config);
         }
+
+        return configs;
     }
+
+    private static string GetNavVisibilitySettingKey(string tag)
+    {
+        const string viewModelPrefix = "FufuLauncher.ViewModels.";
+        var key = tag.StartsWith(viewModelPrefix, StringComparison.Ordinal) ? tag[viewModelPrefix.Length..] : tag;
+        return $"NavVisible_{key}";
+    }
+
+    private static string GetCurrentNavTag(string tag) => tag switch
+    {
+        "FufuLauncher.ViewModels.BlankViewModel" => GameSettingsNavTag,
+        "FufuLauncher.ViewModels.ControlPanelModel" => ToolboxNavTag,
+        _ => tag
+    };
+
+    private bool IsNavItemVisible(string tag)
+    {
+        var item = GetAllNavItems().FirstOrDefault(i => i.Tag as string == tag);
+        return item?.Visibility != Visibility.Collapsed;
+    }
+
+    internal bool CanNavigateToPage(string viewModelKey) => IsNavItemVisible(GetCurrentNavTag(viewModelKey));
 
     private IEnumerable<NavigationViewItem> GetAllNavItems()
     {

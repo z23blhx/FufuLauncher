@@ -327,7 +327,7 @@ public sealed partial class AccountPage : Page
                 result.OverallSuccess
                     ? "Account_CheckinComplete".GetLocalized()
                     : "Account_CheckinFailed".GetLocalized(),
-                result.SummaryMessage,
+                result.OverallSuccess ? result.SummaryMessage : result.GetDetailedSummary(),
                 result.OverallSuccess ? NotificationType.Success : NotificationType.Warning,
                 5000);
         }
@@ -360,7 +360,7 @@ public sealed partial class AccountPage : Page
         if (BtnGrid == null || ProfileCard == null) return;
 
         const int maxSpacing = 28;
-        const int buttonCount = 10;
+        int buttonCount = BtnGrid.RowDefinitions.Count;
         const double titleBarOffset = 40;
         const double outerMargin = 36;
         const double safetyMargin = 16;

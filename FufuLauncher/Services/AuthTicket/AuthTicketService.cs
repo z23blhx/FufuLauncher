@@ -10,6 +10,7 @@ using System.Text.Json;
 using FufuLauncher.Constants;
 using FufuLauncher.Constants.MiHoYo;
 using FufuLauncher.Services.MiHoYo.Passport;
+using FufuLauncher.Services.MiHoYo.Transport;
 using FufuLauncher.Helpers;
 
 namespace FufuLauncher.Services.AuthTicket;
@@ -32,7 +33,7 @@ public sealed class AuthTicketService : IAuthTicketService
             var cookies = await _accountManager.LoadCookiesAsync(accountId);
             if (cookies == null || cookies.Count == 0)
             {
-                result.ErrorMessage = "账号未登录";
+                result.ErrorMessage = "AuthTicket_NotLoggedIn".GetLocalized();
                 return result;
             }
 
@@ -43,13 +44,13 @@ public sealed class AuthTicketService : IAuthTicketService
 
             if (string.IsNullOrEmpty(stoken))
             {
-                result.ErrorMessage = "账号登录状态已失效";
+                result.ErrorMessage = "AuthTicket_SessionExpired".GetLocalized();
                 return result;
             }
 
             if (string.IsNullOrEmpty(mid))
             {
-                result.ErrorMessage = "账号登录状态已失效";
+                result.ErrorMessage = "AuthTicket_SessionExpired".GetLocalized();
                 return result;
             }
 
@@ -75,7 +76,7 @@ public sealed class AuthTicketService : IAuthTicketService
 
                 if (string.IsNullOrEmpty(stuid) || !int.TryParse(stuid, CultureInfo.InvariantCulture, out var uid))
                 {
-                    result.ErrorMessage = "账号登录状态已失效";
+                    result.ErrorMessage = "AuthTicket_SessionExpired".GetLocalized();
                     return result;
                 }
 
@@ -103,26 +104,26 @@ public sealed class AuthTicketService : IAuthTicketService
 
             if (!response.IsSuccessStatusCode)
             {
-                result.ErrorMessage = $"请求失败 (HTTP {(int)response.StatusCode})";
+                result.ErrorMessage = string.Format("AuthTicket_HttpError_Format".GetLocalized(), (int)response.StatusCode);
                 return result;
             }
 
             var apiResponse = JsonSerializer.Deserialize<MihoyoApiResponse<AuthTicketData>>(responseBody);
             if (apiResponse == null)
             {
-                result.ErrorMessage = "响应解析失败";
+                result.ErrorMessage = "AuthTicket_ParseError".GetLocalized();
                 return result;
             }
 
             if (apiResponse.RetCode != 0)
             {
-                result.ErrorMessage = $"API 错误: [{apiResponse.RetCode}] {apiResponse.Message}";
+                result.ErrorMessage = string.Format("AuthTicket_ApiError_Format".GetLocalized(), apiResponse.RetCode, apiResponse.Message);
                 return result;
             }
 
             if (apiResponse.Data == null || string.IsNullOrEmpty(apiResponse.Data.Ticket))
             {
-                result.ErrorMessage = "未获取到有效的凭证";
+                result.ErrorMessage = "AuthTicket_NoTicket".GetLocalized();
                 return result;
             }
 
@@ -134,7 +135,7 @@ public sealed class AuthTicketService : IAuthTicketService
         catch (Exception ex)
         {
             DebugLog.Info("AuthTicketService", $"[AuthTicket] Exception: {ex.Message}");
-            result.ErrorMessage = $"请求异常: {ex.Message}";
+            result.ErrorMessage = string.Format("AuthTicket_RequestException_Format".GetLocalized(), ex.Message);
             return result;
         }
     }
@@ -158,36 +159,10 @@ public sealed class AuthTicketService : IAuthTicketService
             request.Headers.Add(HeaderNames.RpcAppId, AppIds.GameCombo);
             request.Headers.Add(HeaderNames.RpcClientType, "3");
 
-            string cookieStr = BuildLTokenCookie(cookies);
+            string cookieStr = BbsRequestBuilder.BuildCookieString(cookies, BbsRequestBuilder.CookieMode.CnWeb);
             if (!string.IsNullOrEmpty(cookieStr))
                 request.Headers.Add(HeaderNames.Cookie, cookieStr);
         }
-    }
-
-    private static string BuildLTokenCookie(IReadOnlyDictionary<string, string> cookies)
-    {
-        var pairs = new List<string>();
-        if (TryFirstPair(cookies, "account_id", "account_id_v2") is { } aid)
-            pairs.Add($"{aid.Key}={aid.Value}");
-        if (TryFirstPair(cookies, "cookie_token", "cookie_token_v2") is { } ct)
-            pairs.Add($"{ct.Key}={ct.Value}");
-        if (TryFirstPair(cookies, "ltoken", "ltoken_v2") is { } lt)
-            pairs.Add($"{lt.Key}={lt.Value}");
-        if (TryFirstPair(cookies, "ltuid", "ltuid_v2") is { } lu)
-            pairs.Add($"{lu.Key}={lu.Value}");
-        return string.Join(";", pairs);
-    }
-
-    private static (string Key, string Value)? TryFirstPair(IReadOnlyDictionary<string, string> dict,
-        params string[] keys)
-    {
-        foreach (var key in keys)
-        {
-            if (dict.TryGetValue(key, out var value) && !string.IsNullOrEmpty(value))
-                return (key, value);
-        }
-
-        return null;
     }
 
     private static string GetFirstNonEmpty(IReadOnlyDictionary<string, string> dict, params string[] keys)

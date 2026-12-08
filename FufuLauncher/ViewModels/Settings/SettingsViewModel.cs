@@ -206,7 +206,7 @@ public partial class SettingsViewModel : ObservableRecipient
 
     [ObservableProperty] private bool _isCaptchaNoticeEnabled = true;
 
-    [ObservableProperty] private bool _isTelemetryEnabled = true;
+    [ObservableProperty] private bool _isTelemetryEnabled;
 
     public IAsyncRelayCommand SelectScreenshotFolderCommand
     {
@@ -237,9 +237,6 @@ public partial class SettingsViewModel : ObservableRecipient
     private bool _isBatchCheckinEnabled;
 
     [ObservableProperty] private bool _isCommunityCheckinEnabled = true;
-    [ObservableProperty] private bool _isCommunityLikeEnabled;
-    [ObservableProperty] private bool _isCommunityReadEnabled;
-    [ObservableProperty] private bool _isCommunityShareEnabled;
     [ObservableProperty] private bool _isCloudGameCheckinEnabled;
     [ObservableProperty] private ObservableCollection<CheckinAccountItem> _checkinAccounts = new();
 

@@ -209,7 +209,7 @@
                     </Grid>
                 </DataTemplate>
 
-                <!-- 卡片格子视图：单个抽卡角色/武器卡片 -->
+
                 <DataTemplate x:Key="GachaCardTemplate" x:DataType="models:GachaDisplayItem">
                     <Grid Width="118" Height="178" Margin="6">
                         <Grid.Shadow>
@@ -476,6 +476,7 @@
                                 </StackPanel>
                             </Grid>
                         </Button>
+
                     </StackPanel>
                 </ScrollViewer>
 
@@ -535,39 +536,45 @@
                             </StackPanel>
                             <Button.Flyout>
                                 <MenuFlyout Placement="Bottom">
-                                    <MenuFlyoutSubItem FontFamily="{StaticResource AppGlobalFont}" Text="{helpers:Loc Key=GachaAnalysis_GetViaMiyoushe}">
+                                    <MenuFlyoutSubItem FontFamily="{StaticResource AppGlobalFont}"
+                                                       Text="{helpers:Loc Key=GachaAnalysis_GetViaMiyoushe}">
                                         <MenuFlyoutSubItem.Icon>
                                             <FontIcon Glyph="&#xE77B;" FontSize="14" />
                                         </MenuFlyoutSubItem.Icon>
-                                        <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="{helpers:Loc Key=GachaAnalysis_IncrementalUpdate}"
+                                        <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}"
+                                                        Text="{helpers:Loc Key=GachaAnalysis_IncrementalUpdate}"
                                                         Click="OnMiYouSheIncrementalUpdateClick"
-                                                        ToolTipService.ToolTip="仅获取本地没有的新增祈愿记录，速度快，推荐日常使用">
+                                                        ToolTipService.ToolTip="{helpers:Loc Key=GachaAnalysis_IncrementalTooltip}">
                                             <MenuFlyoutItem.Icon>
                                                 <FontIcon Glyph="&#xE710;" FontSize="14" />
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
-                                        <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="{helpers:Loc Key=GachaAnalysis_FullUpdate}"
+                                        <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}"
+                                                        Text="{helpers:Loc Key=GachaAnalysis_FullUpdate}"
                                                         Click="OnMiYouSheFullUpdateClick"
-                                                        ToolTipService.ToolTip="重新拉取全部祈愿记录，耗时较长，可用于修复缺失的数据">
+                                                        ToolTipService.ToolTip="{helpers:Loc Key=GachaAnalysis_FullFetchTooltip}">
                                             <MenuFlyoutItem.Icon>
                                                 <FontIcon Glyph="&#xE72C;" FontSize="14" />
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
                                     </MenuFlyoutSubItem>
-                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="{helpers:Loc Key=GachaAnalysis_GetViaGame}"
+                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}"
+                                                    Text="{helpers:Loc Key=GachaAnalysis_GetViaGame}"
                                                     Click="OnGameCacheFetchClick">
                                         <MenuFlyoutItem.Icon>
                                             <FontIcon Glyph="&#xE7FC;" FontSize="14" />
                                         </MenuFlyoutItem.Icon>
                                     </MenuFlyoutItem>
-                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="{helpers:Loc Key=GachaAnalysis_GetViaUrl}"
+                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}"
+                                                    Text="{helpers:Loc Key=GachaAnalysis_GetViaUrl}"
                                                     Click="OnUrlFetchClick">
                                         <MenuFlyoutItem.Icon>
                                             <FontIcon Glyph="&#xE71B;" FontSize="14" />
                                         </MenuFlyoutItem.Icon>
                                     </MenuFlyoutItem>
                                     <MenuFlyoutSeparator />
-                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="{helpers:Loc Key=GachaAnalysis_ImportUigf}"
+                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}"
+                                                    Text="{helpers:Loc Key=GachaAnalysis_ImportUigf}"
                                                     Command="{x:Bind ViewModel.ImportUigfCommand}">
                                         <MenuFlyoutItem.Icon>
                                             <FontIcon Glyph="&#xE8B5;" FontSize="14" />
@@ -584,25 +591,25 @@
                             </StackPanel>
                             <DropDownButton.Flyout>
                                 <MenuFlyout Placement="Bottom">
-                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="Export as v4.2"
+                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="{helpers:Loc Key=GachaAnalysis_ExportAsV42}"
                                                     Command="{x:Bind ViewModel.ExportUigfCommand}"
                                                     CommandParameter="v4.2" />
-                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="Export as v4.1"
+                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="{helpers:Loc Key=GachaAnalysis_ExportAsV41}"
                                                     Command="{x:Bind ViewModel.ExportUigfCommand}"
                                                     CommandParameter="v4.1" />
-                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="Export as v4.0"
+                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="{helpers:Loc Key=GachaAnalysis_ExportAsV40}"
                                                     Command="{x:Bind ViewModel.ExportUigfCommand}"
                                                     CommandParameter="v4.0" />
-                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="Export as v3.0"
+                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="{helpers:Loc Key=GachaAnalysis_ExportAsV30}"
                                                     Command="{x:Bind ViewModel.ExportUigfCommand}"
                                                     CommandParameter="v3.0" />
-                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="Export as v2.4"
+                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="{helpers:Loc Key=GachaAnalysis_ExportAsV24}"
                                                     Command="{x:Bind ViewModel.ExportUigfCommand}"
                                                     CommandParameter="v2.4" />
-                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="Export as v2.3"
+                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="{helpers:Loc Key=GachaAnalysis_ExportAsV23}"
                                                     Command="{x:Bind ViewModel.ExportUigfCommand}"
                                                     CommandParameter="v2.3" />
-                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="Export as v2.2"
+                                    <MenuFlyoutItem FontFamily="{StaticResource AppGlobalFont}" Text="{helpers:Loc Key=GachaAnalysis_ExportAsV22}"
                                                     Command="{x:Bind ViewModel.ExportUigfCommand}"
                                                     CommandParameter="v2.2" />
                                 </MenuFlyout>
@@ -622,6 +629,7 @@
                                 <TextBlock Text="{helpers:Loc Key=GachaAnalysis_DeleteRecords}" />
                             </StackPanel>
                         </Button>
+
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" Orientation="Vertical" Spacing="4" Margin="16,0,0,0"
@@ -1135,7 +1143,7 @@
                               Visibility="{Binding ViewModel.ShowOverviewCards, Converter={StaticResource BoolToVisibilityConverter}}">
                     <StackPanel x:Name="OverviewCardRoot" Spacing="20">
 
-                        <!-- 角色活动 -->
+
                         <StackPanel Spacing="12">
                             <Grid Padding="20,16" CornerRadius="14"
                                   Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"

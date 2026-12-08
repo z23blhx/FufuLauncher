@@ -5,15 +5,18 @@ Licensed under the MIT License.
 
 using System.Globalization;
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using FufuLauncher.Helpers;
+using FufuLauncher.Models;
 
 namespace FufuLauncher.Services;
 
-public sealed class GamePlayTimeStore
+public sealed partial class GamePlayTimeStore
 {
-    public const int CurrentSchemaVersion = 1;
+    public const int CurrentSchemaVersion = 2;
     public const string StorageIdentifier = "fufu.game-play-time";
+    public const string CloudPlayTimeVersion = "v1.0";
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -22,11 +25,23 @@ public sealed class GamePlayTimeStore
         PropertyNameCaseInsensitive = true
     };
 
+    private static readonly JsonSerializerOptions CompactCloudJsonOptions = new()
+    {
+        WriteIndented = false,
+        PropertyNameCaseInsensitive = true,
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+    };
+
     private readonly object _sync = new();
     private readonly SemaphoreSlim _writeLock = new(1, 1);
     private readonly Dictionary<string, long> _dailyPlayTimeSeconds = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, long> _legacyDailySeconds = new(StringComparer.Ordinal);
+    private readonly List<PlayTimeSegment> _segments = new();
     private string? _lastPlayDate;
     private bool _hasVerifiedStorageIdentity;
+    private bool _isLoaded;
+
+    public event EventHandler? PlayTimeChanged;
 
     public IReadOnlyDictionary<string, long> GetDailyPlayTimeSnapshot()
     {
@@ -36,11 +51,71 @@ public sealed class GamePlayTimeStore
         }
     }
 
+    public async Task EnsureInitializedAsync(CancellationToken cancellationToken = default)
+    {
+        lock (_sync)
+        {
+            if (_isLoaded) return;
+        }
+
+        await _writeLock.WaitAsync(cancellationToken);
+        try
+        {
+            lock (_sync)
+            {
+                if (_isLoaded) return;
+            }
+
+            await LoadCoreAsync(cancellationToken);
+        }
+        finally
+        {
+            _writeLock.Release();
+        }
+    }
+
+    public async Task<PlayTimeLocalSummary> GetSummaryAsync(CancellationToken cancellationToken = default)
+    {
+        await EnsureInitializedAsync(cancellationToken);
+        lock (_sync)
+        {
+            var segSeconds = SumSegmentSeconds(_segments);
+            var totalSeconds = _dailyPlayTimeSeconds.Values.Sum();
+            var legacySeconds = _legacyDailySeconds.Values.Sum();
+            var activeDays = _dailyPlayTimeSeconds.Count(kv => kv.Value > 0);
+            return new PlayTimeLocalSummary
+            {
+                TotalDays = activeDays,
+                TotalSeconds = totalSeconds,
+                SegmentCount = _segments.Count,
+                SegmentedSeconds = segSeconds,
+                LegacySeconds = legacySeconds
+            };
+        }
+    }
+
     public async Task LoadAsync(CancellationToken cancellationToken = default)
+    {
+        await _writeLock.WaitAsync(cancellationToken);
+        try
+        {
+            await LoadCoreAsync(cancellationToken);
+        }
+        finally
+        {
+            _writeLock.Release();
+        }
+
+        PlayTimeChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    private async Task LoadCoreAsync(CancellationToken cancellationToken)
     {
         lock (_sync)
         {
             _dailyPlayTimeSeconds.Clear();
+            _legacyDailySeconds.Clear();
+            _segments.Clear();
             _lastPlayDate = null;
             _hasVerifiedStorageIdentity = false;
         }
@@ -50,6 +125,11 @@ public sealed class GamePlayTimeStore
         {
             if (await TryLoadAsync(storagePath, cancellationToken))
             {
+                lock (_sync)
+                {
+                    _isLoaded = true;
+                }
+
                 if (_hasVerifiedStorageIdentity)
                 {
                     await RetireMigratedLegacyAsync(cancellationToken);
@@ -61,19 +141,48 @@ public sealed class GamePlayTimeStore
             BackupCorruptStorage(storagePath);
         }
 
-        await MigrateLegacyAsync(cancellationToken);
+        await MigrateLegacyCoreAsync(cancellationToken);
+        lock (_sync)
+        {
+            _isLoaded = true;
+        }
     }
 
     public void AddPlayTime(DateTime localDate, long secondsToAdd)
     {
         if (secondsToAdd <= 0) return;
 
+        var endUnix = Math.Max(secondsToAdd, ToDateTimeOffset(localDate).ToUnixTimeSeconds());
+        var startUnix = Math.Max(0, endUnix - secondsToAdd);
         var dateKey = localDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+
         lock (_sync)
         {
-            _dailyPlayTimeSeconds.TryGetValue(dateKey, out var existingSeconds);
-            _dailyPlayTimeSeconds[dateKey] = existingSeconds + secondsToAdd;
-            _lastPlayDate = dateKey;
+            if (_segments.Count > 0)
+            {
+                var last = _segments[^1];
+                if (endUnix >= last.End - 5 && endUnix <= last.End + secondsToAdd + 25)
+                {
+                    last.End += secondsToAdd;
+                }
+                else
+                {
+                    _segments.Add(new PlayTimeSegment { Start = startUnix, End = endUnix });
+                    ReplaceSegmentsNormalizedLocked(_segments);
+                }
+            }
+            else
+            {
+                _segments.Add(new PlayTimeSegment { Start = startUnix, End = endUnix });
+            }
+
+            var deltaDateKey = dateKey;
+            RecalculateDailyTotalsLocked(beforeDailyFloor: null);
+
+            if (string.IsNullOrEmpty(_lastPlayDate) || string.CompareOrdinal(deltaDateKey, _lastPlayDate) > 0)
+            {
+                _lastPlayDate = deltaDateKey;
+            }
         }
     }
 
@@ -82,26 +191,43 @@ public sealed class GamePlayTimeStore
         await _writeLock.WaitAsync(cancellationToken);
         try
         {
-            GamePlayTimeDocument document;
-            lock (_sync)
-            {
-                document = new GamePlayTimeDocument
-                {
-                    SchemaVersion = CurrentSchemaVersion,
-                    StorageKey = StorageIdentifier,
-                    LastPlayDate = _lastPlayDate,
-                    UpdatedAt = DateTimeOffset.Now,
-                    DailyPlayTimeSeconds = new Dictionary<string, long>(_dailyPlayTimeSeconds,
-                        StringComparer.Ordinal)
-                };
-            }
-
-            var json = JsonSerializer.Serialize(document, JsonOptions);
-            await WriteAtomicallyAsync(AppPaths.GamePlayTimeFile, json, cancellationToken);
+            var document = BuildDocumentSnapshot();
+            await SaveDocumentCoreAsync(document, cancellationToken);
         }
         finally
         {
             _writeLock.Release();
+        }
+    }
+
+    private GamePlayTimeDocument BuildDocumentSnapshot()
+    {
+        lock (_sync)
+        {
+            return new GamePlayTimeDocument
+            {
+                SchemaVersion = CurrentSchemaVersion,
+                StorageKey = StorageIdentifier,
+                LastPlayDate = _lastPlayDate,
+                UpdatedAt = DateTimeOffset.Now,
+                DailyPlayTimeSeconds = new Dictionary<string, long>(_dailyPlayTimeSeconds, StringComparer.Ordinal),
+                LegacyDailySeconds = new Dictionary<string, long>(_legacyDailySeconds, StringComparer.Ordinal),
+                Segments = _segments.Select(s => new PlayTimeSegment { Start = s.Start, End = s.End }).ToList()
+            };
+        }
+    }
+
+    private static async Task SaveDocumentCoreAsync(GamePlayTimeDocument document, CancellationToken cancellationToken)
+    {
+        var json = JsonSerializer.Serialize(document, JsonOptions);
+        await WriteAtomicallyAsync(AppPaths.GamePlayTimeFile, json, cancellationToken);
+    }
+
+    private bool IsLoadedFlag()
+    {
+        lock (_sync)
+        {
+            return _isLoaded;
         }
     }
 
@@ -117,19 +243,48 @@ public sealed class GamePlayTimeStore
             lock (_sync)
             {
                 _dailyPlayTimeSeconds.Clear();
+                _legacyDailySeconds.Clear();
+                _segments.Clear();
+
+                if (document.Segments != null)
+                {
+                    ReplaceSegmentsNormalizedLocked(document.Segments);
+                }
+
+                var segDaily = ComputeSegmentDailySeconds(_segments);
+                if (document.LegacyDailySeconds != null)
+                {
+                    foreach (var entry in document.LegacyDailySeconds)
+                    {
+                        if (!IsValidDateKey(entry.Key) || entry.Value <= 0) continue;
+                        _legacyDailySeconds[entry.Key] = entry.Value;
+                    }
+                }
+
+                var loadedDaily = new Dictionary<string, long>(StringComparer.Ordinal);
                 if (dailySeconds != null)
                 {
                     foreach (var entry in dailySeconds)
                     {
-                        if (string.IsNullOrWhiteSpace(entry.Key) || entry.Value < 0) continue;
-                        _dailyPlayTimeSeconds[entry.Key] = entry.Value;
+                        if (!IsValidDateKey(entry.Key) || entry.Value < 0) continue;
+                        loadedDaily[entry.Key] = entry.Value;
+
+                        var segCovered = segDaily.GetValueOrDefault(entry.Key);
+                        if (entry.Value > segCovered && document.LegacyDailySeconds == null)
+                        {
+                            _legacyDailySeconds[entry.Key] = Math.Max(
+                                _legacyDailySeconds.GetValueOrDefault(entry.Key),
+                                entry.Value - segCovered);
+                        }
                     }
                 }
 
                 _lastPlayDate = document.LastPlayDate;
+                RecalculateDailyTotalsLocked(loadedDaily);
+
                 _hasVerifiedStorageIdentity =
                     string.Equals(document.StorageKey, StorageIdentifier, StringComparison.Ordinal) &&
-                    document.SchemaVersion == CurrentSchemaVersion;
+                    document.SchemaVersion is 1 or CurrentSchemaVersion;
             }
 
             return true;
@@ -139,160 +294,6 @@ public sealed class GamePlayTimeStore
             DebugLog.Info("GamePlayTimeStore",
                 $"Failed to load {Path.GetFileName(path)}: {ex.Message}");
             return false;
-        }
-    }
-
-    private async Task MigrateLegacyAsync(CancellationToken cancellationToken)
-    {
-        var legacyPath = AppPaths.LegacyFufuConfigFile;
-        if (!File.Exists(legacyPath)) return;
-
-        LegacyGamePlayTimeConfig? legacy;
-        try
-        {
-            var json = await File.ReadAllTextAsync(legacyPath, cancellationToken);
-            legacy = JsonSerializer.Deserialize<LegacyGamePlayTimeConfig>(json, JsonOptions);
-        }
-        catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
-        {
-            DebugLog.Info("GamePlayTimeStore",
-                $"Failed to read legacy {Path.GetFileName(legacyPath)}: {ex.Message}");
-            return;
-        }
-
-        if (legacy == null) return;
-
-        lock (_sync)
-        {
-            if (legacy.GamePlayTimeData != null)
-            {
-                foreach (var entry in legacy.GamePlayTimeData)
-                {
-                    if (string.IsNullOrWhiteSpace(entry.Key) || entry.Value < 0) continue;
-                    _dailyPlayTimeSeconds[entry.Key] = entry.Value;
-                }
-            }
-
-            _lastPlayDate = string.IsNullOrWhiteSpace(legacy.LastPlayDate) ? null : legacy.LastPlayDate;
-        }
-
-        try
-        {
-            await SaveAsync(cancellationToken);
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("GamePlayTimeStore",
-                $"Failed to write migrated game time data; legacy config retained: {ex.Message}");
-            return;
-        }
-
-        if (!await VerifyMigratedStorageAsync(cancellationToken))
-        {
-            DebugLog.Info("GamePlayTimeStore",
-                "Migrated game time storage verification failed; legacy config retained");
-            return;
-        }
-
-        TryDeleteLegacyConfig(legacyPath);
-        DebugLog.Info("GamePlayTimeStore",
-            $"Migrated legacy game time data to {Path.GetFileName(AppPaths.GamePlayTimeFile)}");
-    }
-
-    private async Task RetireMigratedLegacyAsync(CancellationToken cancellationToken)
-    {
-        var legacyPath = AppPaths.LegacyFufuConfigFile;
-        if (!File.Exists(legacyPath)) return;
-
-        LegacyGamePlayTimeConfig? legacy;
-        try
-        {
-            var json = await File.ReadAllTextAsync(legacyPath, cancellationToken);
-            legacy = JsonSerializer.Deserialize<LegacyGamePlayTimeConfig>(json, JsonOptions);
-        }
-        catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
-        {
-            DebugLog.Info("GamePlayTimeStore",
-                $"Failed to read legacy {Path.GetFileName(legacyPath)}; legacy config retained: {ex.Message}");
-            return;
-        }
-
-        if (legacy == null) return;
-
-        lock (_sync)
-        {
-            if (legacy.GamePlayTimeData != null)
-            {
-                foreach (var entry in legacy.GamePlayTimeData)
-                {
-                    if (string.IsNullOrWhiteSpace(entry.Key) || entry.Value <= 0) continue;
-                    if (!_dailyPlayTimeSeconds.TryGetValue(entry.Key, out var migratedSeconds) ||
-                        migratedSeconds < entry.Value)
-                    {
-                        DebugLog.Info("GamePlayTimeStore",
-                            "Legacy game time config retained because the new storage does not contain all legacy data");
-                        return;
-                    }
-                }
-            }
-        }
-
-        TryDeleteLegacyConfig(legacyPath);
-        DebugLog.Info("GamePlayTimeStore",
-            "Retired legacy game time config after confirming the new storage contains its data");
-    }
-
-    private async Task<bool> VerifyMigratedStorageAsync(CancellationToken cancellationToken)
-    {
-        try
-        {
-            var json = await File.ReadAllTextAsync(AppPaths.GamePlayTimeFile, cancellationToken);
-            var document = JsonSerializer.Deserialize<GamePlayTimeDocument>(json, JsonOptions);
-            if (document == null) return false;
-            if (!string.Equals(document.StorageKey, StorageIdentifier, StringComparison.Ordinal)) return false;
-            if (document.SchemaVersion != CurrentSchemaVersion) return false;
-
-            var persistedDailySeconds = document.DailyPlayTimeSeconds;
-            if (persistedDailySeconds == null) return false;
-
-            lock (_sync)
-            {
-                if (!string.Equals(document.LastPlayDate, _lastPlayDate, StringComparison.Ordinal)) return false;
-                if (persistedDailySeconds.Count != _dailyPlayTimeSeconds.Count) return false;
-
-                foreach (var entry in _dailyPlayTimeSeconds)
-                {
-                    if (!persistedDailySeconds.TryGetValue(entry.Key, out var persistedSeconds) ||
-                        persistedSeconds != entry.Value)
-                    {
-                        return false;
-                    }
-                }
-            }
-
-            return true;
-        }
-        catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
-        {
-            DebugLog.Info("GamePlayTimeStore",
-                $"Failed to verify migrated game time storage: {ex.Message}");
-            return false;
-        }
-    }
-
-    private static void TryDeleteLegacyConfig(string path)
-    {
-        try
-        {
-            if (!File.Exists(path)) return;
-            File.Delete(path);
-            DebugLog.Info("GamePlayTimeStore",
-                $"Deleted legacy game time config after successful migration: {Path.GetFileName(path)}");
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("GamePlayTimeStore",
-                $"Failed to delete legacy game time config; file retained: {ex.Message}");
         }
     }
 
@@ -353,6 +354,18 @@ internal sealed class GamePlayTimeDocument
         get;
         set;
     } = new();
+
+    public Dictionary<string, long>? LegacyDailySeconds
+    {
+        get;
+        set;
+    }
+
+    public List<PlayTimeSegment>? Segments
+    {
+        get;
+        set;
+    }
 }
 
 internal sealed class LegacyGamePlayTimeConfig
