@@ -191,7 +191,14 @@ internal sealed class DualGameDailyCheckinService
                     continue;
                 }
 
-                if (info.Data.IsSign)
+                if (info.Data.IsSign is not bool alreadySigned)
+                {
+                    allSucceeded = false;
+                    messages.Add($"{role.Nickname} 签到状态未知，请稍后重试");
+                    continue;
+                }
+
+                if (alreadySigned)
                 {
                     messages.Add($"{role.Nickname} 今日已领取");
                     continue;
