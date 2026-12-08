@@ -20,6 +20,7 @@ public sealed partial class MainWindow
     private const int AdditiveMaximumNotifications = 20;
     private readonly object _additiveNotificationRecipient = new();
     private readonly DualGameDailyCheckinService _additiveCheckinService = new();
+    private readonly EndfieldDailyCheckinService _additiveEndfield = new();
     private Grid? _additiveLayout;
     private Border? _additiveNotificationCard;
     private StackPanel? _additiveNotificationPanel;
@@ -64,7 +65,7 @@ public sealed partial class MainWindow
             }));
 
         ContentFrame.Navigated += AdditiveContentFrame_Navigated;
-        UpdateAdditiveCardVisibility(ContentFrame.CurrentSourcePageType == typeof(Views.MainPage));
+        UpdateAdditiveHome(ContentFrame.CurrentSourcePageType == typeof(Views.MainPage));
     }
 
     private void InjectAdditiveLayout()
@@ -121,7 +122,7 @@ public sealed partial class MainWindow
 
         _additiveCheckinButton = new Button
         {
-            Content = "原神 + 绝区零签到",
+            Content = "一键签到",
             FontSize = 12,
             Padding = new Thickness(10, 4, 10, 4),
             Margin = new Thickness(4, 0, 4, 0)
@@ -129,11 +130,23 @@ public sealed partial class MainWindow
         _additiveCheckinButton.Click += async (_, _) =>
         {
             _additiveCheckinButton.IsEnabled = false;
-            try { await _additiveCheckinService.RunManuallyAsync(); }
+            try { await Task.WhenAll(_additiveCheckinService.RunManuallyAsync(), _additiveEndfield.RunAsync(false)); }
             finally { _additiveCheckinButton.IsEnabled = true; }
         };
-        Grid.SetColumn(_additiveCheckinButton, 2);
-        header.Children.Add(_additiveCheckinButton);
+        var checkinMenu = new DropDownButton { Content = "签到设置", FontSize = 12, Padding = new Thickness(6, 4, 6, 4) };
+        var login = new MenuFlyoutItem { Text = "终末地登录" };
+        login.Click += async (_, _) => await ShowEndfieldLoginAsync();
+        var manual = new MenuFlyoutItem { Text = "仅签到终末地" };
+        manual.Click += async (_, _) => await _additiveEndfield.RunAsync(false);
+        var menu = new MenuFlyout();
+        menu.Items.Add(login);
+        menu.Items.Add(manual);
+        checkinMenu.Flyout = menu;
+        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+        actions.Children.Add(_additiveCheckinButton);
+        actions.Children.Add(checkinMenu);
+        Grid.SetColumn(actions, 2);
+        header.Children.Add(actions);
 
         var clearButton = new Button
         {
@@ -189,15 +202,78 @@ public sealed partial class MainWindow
         };
     }
 
-    private void AdditiveContentFrame_Navigated(object sender, NavigationEventArgs e)
+    private void AdditiveContentFrame_Navigated(object sender, NavigationEventArgs e) =>
+        UpdateAdditiveHome(e.SourcePageType == typeof(Views.MainPage));
+
+    private void UpdateAdditiveHome(bool isMainPage)
     {
-        bool isMainPage = e.SourcePageType == typeof(Views.MainPage);
         UpdateAdditiveCardVisibility(isMainPage);
         if (isMainPage && !_additiveAutoCheckinStarted)
         {
             _additiveAutoCheckinStarted = true;
             _ = _additiveCheckinService.RunAutomaticallyOnceTodayAsync();
+            _ = _additiveEndfield.RunAsync(true);
         }
+    }
+
+    private async Task ShowEndfieldLoginAsync()
+    {
+        var phone = new TextBox { Header = "鹰角通行证手机号", MaxLength = 11 };
+        var code = new PasswordBox { Header = "短信验证码", MaxLength = 8 };
+        var send = new Button { Content = "发送验证码" };
+        var status = new TextBlock { Text = "仅用于登录已有账号。登录会话加密保存在此电脑，不保存手机号和验证码。", TextWrapping = TextWrapping.Wrap };
+        var fields = new StackPanel { Spacing = 10, Children = { status, phone, send, code } };
+        var dialog = new ContentDialog
+        {
+            XamlRoot = NavigationView.XamlRoot, Title = "终末地 · 森空岛登录", Content = fields,
+            PrimaryButtonText = "登录并签到", CloseButtonText = "取消", IsPrimaryButtonEnabled = false
+        };
+        bool busy = false;
+        DateTimeOffset nextSms = DateTimeOffset.MinValue;
+        send.Click += async (_, _) =>
+        {
+            if (busy) return;
+            if (phone.Text is not { Length: 11 } number || !number.All(char.IsAsciiDigit))
+            {
+                status.Text = "请输入 11 位手机号。";
+                return;
+            }
+            if (DateTimeOffset.UtcNow < nextSms)
+            {
+                status.Text = "请至少间隔 60 秒再发送。";
+                return;
+            }
+            busy = true;
+            phone.IsEnabled = send.IsEnabled = dialog.IsPrimaryButtonEnabled = false;
+            try
+            {
+                await _additiveEndfield.SendCodeAsync(number);
+                nextSms = DateTimeOffset.UtcNow.AddSeconds(60);
+                status.Text = "已发送，请在这里输入收到的验证码。";
+                dialog.IsPrimaryButtonEnabled = true;
+            }
+            catch (Exception ex) { status.Text = EndfieldDailyCheckinService.UserMessage(ex); }
+            finally { busy = false; phone.IsEnabled = send.IsEnabled = true; }
+        };
+        phone.TextChanged += (_, _) => { dialog.IsPrimaryButtonEnabled = false; code.Password = string.Empty; };
+        dialog.Closing += (_, args) => { if (busy) args.Cancel = true; };
+        dialog.PrimaryButtonClick += async (_, args) =>
+        {
+            if (busy || code.Password.Length < 4 || !code.Password.All(char.IsAsciiDigit))
+            {
+                args.Cancel = true;
+                status.Text = "请输入收到的短信验证码。";
+                return;
+            }
+            var deferral = args.GetDeferral();
+            busy = true;
+            phone.IsEnabled = send.IsEnabled = code.IsEnabled = false;
+            try { await _additiveEndfield.SignInAsync(phone.Text, code.Password); }
+            catch (Exception ex) { args.Cancel = true; status.Text = EndfieldDailyCheckinService.UserMessage(ex); }
+            finally { busy = false; phone.IsEnabled = send.IsEnabled = code.IsEnabled = true; deferral.Complete(); }
+        };
+        if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+            await _additiveEndfield.RunAsync(false);
     }
 
     private void UpdateAdditiveCardVisibility(bool isMainPage)

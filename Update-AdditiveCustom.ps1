@@ -85,10 +85,45 @@ function Update-DesktopShortcut {
 
     $shell = New-Object -ComObject WScript.Shell
     $shortcut = $shell.CreateShortcut($shortcutPath)
-    $shortcut.TargetPath = $executablePath
+    if ($shortcut.TargetPath -and (Split-Path -Leaf $shortcut.TargetPath) -ne 'FufuLauncher.exe') {
+        if ($shortcut.WorkingDirectory -ne $outputDirectory) {
+            throw 'The existing desktop shortcut uses a custom launcher and the build path changed. Update its launch target manually.'
+        }
+        Write-Host 'Keeping the existing custom shortcut target and arguments.'
+    }
+    else {
+        $shortcut.TargetPath = $executablePath
+    }
     $shortcut.WorkingDirectory = $outputDirectory
     $shortcut.IconLocation = "$executablePath,0"
     $shortcut.Save()
+}
+
+function Backup-UserData {
+    $appRoot = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'FufuLauncher'
+    $settings = Join-Path $appRoot 'Settings'
+    $data = Join-Path $appRoot 'Data'
+    $paths = Join-Path $settings 'paths.json'
+    if (Test-Path -LiteralPath $paths) {
+        $config = Get-Content -LiteralPath $paths -Raw | ConvertFrom-Json
+        if ($config.DataDir) { $data = $config.DataDir }
+    }
+    $backupRoot = Join-Path (Split-Path -Parent $appRoot) ('FufuLauncher-Backups\' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
+    New-Item -ItemType Directory -Path $backupRoot -Force | Out-Null
+    foreach ($entry in @(@{Source=$data; Name='Data'}, @{Source=$settings; Name='Settings'}, @{Source=(Join-Path $appRoot 'ApplicationData'); Name='ApplicationData'})) {
+        if (Test-Path -LiteralPath $entry.Source) {
+            $destination = Join-Path $backupRoot $entry.Name
+            Copy-Item -LiteralPath $entry.Source -Destination $destination -Recurse -Force
+            foreach ($file in (Get-ChildItem -LiteralPath $entry.Source -File -Recurse -Force)) {
+                $relative = $file.FullName.Substring($entry.Source.TrimEnd('\').Length).TrimStart('\')
+                $copy = Join-Path $destination $relative
+                if ((Get-FileHash -LiteralPath $file.FullName).Hash -ne (Get-FileHash -LiteralPath $copy).Hash) {
+                    throw 'User data backup verification failed.'
+                }
+            }
+        }
+    }
+    Write-Host "Local user data backup: $backupRoot"
 }
 
 Set-Location -LiteralPath $repoRoot
@@ -106,6 +141,10 @@ try {
     Write-Step 'Stopping the locally built FufuLauncher'
     Get-Process -Name FufuLauncher -ErrorAction SilentlyContinue | Stop-Process -Force
     Get-Process -Name FufuLauncher -ErrorAction SilentlyContinue | Wait-Process -Timeout 10 -ErrorAction SilentlyContinue
+    if (Get-Process -Name FufuLauncher -ErrorAction SilentlyContinue) { throw 'FufuLauncher is still running. Exit it before updating.' }
+
+    Write-Step 'Backing up local account and settings data'
+    Backup-UserData
 
     Write-Step 'Merging the latest official repository without modifying official files'
     Invoke-Git -Arguments @('fetch', 'upstream', 'master')
@@ -132,7 +171,7 @@ try {
 
     if (-not $NoLaunch) {
         Write-Step 'Starting FufuLauncher'
-        Start-Process -FilePath $executablePath -WorkingDirectory $outputDirectory
+        Start-Process -FilePath $shortcutPath
     }
 
     Write-Host "`nThe additive-only custom version is up to date." -ForegroundColor Green
