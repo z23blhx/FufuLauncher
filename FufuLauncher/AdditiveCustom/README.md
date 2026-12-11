@@ -11,6 +11,8 @@ The extension performs three tasks at runtime:
 2. Adds a button that checks in the active mainland-China miHoYo account for
    Genshin Impact and Zenless Zone Zero, and a separately linked Skland account
    for Arknights: Endfield. Either provider can run independently of the other.
+   The miHoYo workflow reuses upstream's game check-in service, including its
+   login-expiry detection and regional cookie renewal.
 3. Attempts check-in on the first home-page visit of the day. Endfield tracks
    successful runs separately using the Asia/Shanghai calendar date, so a failed
    run can be retried on the next launch.
